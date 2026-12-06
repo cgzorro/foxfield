@@ -6037,20 +6037,23 @@ function renderDefinitions() {
       var changed=false;
       list.forEach(function(it){
         if(!it.sku) return;
-        if(it.name && it.name!==it.sku && it.img) return;
-        var r=window.fxResolveSku(it.sku);
-        if(r){
-          if(r.name) it.name=r.name;
-          if(r.img) it.img=r.img;
-          if(r.size) it.size=r.size;
-          if(r.price) it.price=r.price;
+        var record=window.fxResolveSku(it.sku);
+        if(!record) return;
+        if(record.img && record.img!==it.img){
+          it.img=record.img;
+          changed=true;
+        }
+        if(!it.name || it.name===it.sku){
+          if(record.name) it.name=record.name;
+          if(record.size) it.size=record.size;
+          if(record.price) it.price=record.price;
           changed=true;
         }
       });
-      if(changed){ save(); syncFab(); if(overlay.classList.contains("open")) renderPanel(); }
+      if(changed) save();
       return changed;
     }
-    window.fxHydrateList=hydrate;
+    window.fxHydrateList=function(){ if(hydrate() && overlay.classList.contains("open")) renderPanel(); };
     function payload(){ return list.map(function(i){return (i.sku||"")+"."+(i.qty||1);}).filter(function(s){return s.charAt(0)!=="."}).join("_"); }
     function listUrl(){ return location.origin+location.pathname+"?list="+encodeURIComponent(payload()); }
     var toast;
@@ -6091,6 +6094,7 @@ function renderDefinitions() {
       return '<div class="fx-saved"><div class="fx-saved-h">Saved lists</div>'+rows+'</div>';
     }
     function renderPanel(){
+      hydrate();
       if(!list.length){
         panel.innerHTML='<h2>My List</h2><p class="fx-sub">Plants you save show up here.</p><div class="fx-empty">Your list is empty \u2014 tap \u201cAdd to list\u201d on any plant.</div>'+savedListsHtml()+'<div class="fx-actions"><button type="button" class="fx-close-btn">Close</button></div>';
         return;
@@ -6098,7 +6102,7 @@ function renderDefinitions() {
       var items=list.map(function(i){
         var meta=[i.size,i.price].filter(Boolean).join(" \u00b7 "); if(i.sku) meta+=(meta?" \u00b7 ":"")+"SKU "+i.sku;
         var k=String(keyOf(i)).replace(/"/g,"&quot;");
-        var thumb=i.img?'<img src="'+i.img+'" alt="">':'<div class="fx-thumb"></div>';
+        var thumb=i.img?'<img src="'+escapeHtml(i.img)+'" alt="" onerror="this.hidden=true">':'<div class="fx-thumb"></div>';
         return '<div class="fx-item">'+thumb+'<div class="fx-item-main"><div class="fx-item-name">'+(i.name||i.sku||"Plant")+'</div><div class="fx-item-meta">'+meta+'</div><div class="fx-qty"><button type="button" class="fx-step fx-dec" data-key="'+k+'" aria-label="Decrease quantity">\u2212</button><span class="fx-qn">'+(i.qty||1)+'</span><button type="button" class="fx-step fx-inc" data-key="'+k+'" aria-label="Increase quantity">+</button></div></div><button type="button" class="fx-rm" data-key="'+k+'">Remove</button></div>';
       }).join("");
       panel.innerHTML='<h2>My List</h2><p class="fx-sub">Show this at the counter, print it, or save it for later.</p>'+items+
@@ -6115,7 +6119,7 @@ function renderDefinitions() {
       function abs(u){ try{ return new URL(u, document.baseURI).href; }catch(e){ return u||""; } }
       function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
       var rows=list.map(function(i){
-        var thumb=i.img?'<img class="pt" src="'+abs(i.img)+'" alt="">':'<span class="pt pt-e"></span>';
+        var thumb=i.img?'<img class="pt" src="'+escapeHtml(abs(i.img))+'" alt="" onerror="this.hidden=true">':'<span class="pt pt-e"></span>';
         return '<tr><td class="qc">'+(i.qty||1)+'</td><td><div class="pc">'+thumb+'<span class="pn">'+esc(i.name||i.sku||"Plant")+'</span></div></td><td>'+esc(i.sku||"")+'</td><td>'+esc(i.size||"")+'</td><td>'+esc(i.price||"")+'</td></tr>';
       }).join("");
       var qurl="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data="+encodeURIComponent(listUrl());
