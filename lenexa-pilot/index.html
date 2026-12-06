@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lenexa Plant Finder Pilot | Suburban Lawn &amp; Garden</title>
+  <title>Plant Finder · Lenexa | Suburban Lawn &amp; Garden</title>
   <meta name="robots" content="noindex,nofollow">
   <script>
     function fxTrack() {}
@@ -1185,7 +1185,7 @@
 
     .kiosk-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 340px;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 44%);
       gap: 16px;
     }
 
@@ -1489,6 +1489,104 @@
     svg g[data-zone-group="sun-perennials"] text.map-label { font-size: 18px !important; }
     svg g[data-zone-group="between123"] text.map-label { font-size: 13px !important; }
 .map-you-text.map-you-text-sm { font-size: 12px !important; letter-spacing: .02em; }
+
+/* Flag navigation */
+.map-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.map-head h2 { margin: 0; }
+.map-store-badge { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pilot-red, #C8161E); border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; transform: translateY(-3px); }
+.map-head-lead { color: var(--text-muted); margin: 6px 0 14px; }
+.map-fixed-flag.flag-link { cursor: pointer; pointer-events: all; }
+.map-fixed-flag.flag-link .map-fixed-flag-inner { transition: transform .18s ease; }
+.map-fixed-flag.flag-link:hover, .map-fixed-flag.flag-link:focus-visible, .map-fixed-flag.nav-active { opacity: 1; outline: none; }
+.map-fixed-flag.flag-link:hover .map-fixed-flag-inner, .map-fixed-flag.flag-link:focus-visible .map-fixed-flag-inner, .map-fixed-flag.nav-active .map-fixed-flag-inner { transform: scale(1.22); }
+.map-fixed-flag.nav-active .map-flag-glow { opacity: .38; }
+.legend-disclosure > summary { display: none; }
+.flag-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; scroll-margin-top: 90px; }
+.flag-nav-chip { cursor: pointer; font: inherit; font-weight: 700; gap: 8px; padding: 8px 10px 8px 12px; position: relative; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.flag-nav-chip:hover { border-color: var(--flag); transform: translateY(-1px); }
+.flag-nav-chip.open { border-color: var(--flag); background: color-mix(in srgb, var(--flag) 14%, var(--bg-soft)); }
+.flag-chip-count { font-size: .78rem; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.flag-plus { width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%; background: color-mix(in srgb, var(--flag) 22%, transparent); position: relative; }
+.flag-plus::before, .flag-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 2px; border-radius: 2px; background: var(--text); transform: translate(-50%, -50%); transition: transform .22s ease; }
+.flag-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.flag-nav-chip.open .flag-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+.flag-panel { margin-top: 12px; border: 1px solid var(--border); border-top: 4px solid var(--flag); border-radius: 16px; background: var(--bg-soft); padding: 16px 18px 14px; box-shadow: 0 10px 28px rgba(0,0,0,.08); }
+.flag-panel[hidden] { display: none !important; }
+.flag-panel.reveal { animation: flagPanelIn .28s ease-out; }
+@keyframes flagPanelIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.flag-panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--text); }
+.flag-panel-swatch { width: 0; height: 0; border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 22px solid var(--flag); filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); flex: 0 0 auto; }
+.flag-panel-title { display: flex; flex-direction: column; line-height: 1.2; }
+.flag-panel-title strong { font-size: 1.12rem; }
+.flag-panel-place { color: var(--text-muted); font-weight: 600; font-size: .92rem; }
+.flag-panel-count { margin-left: auto; color: var(--text-muted); font-size: .9rem; white-space: nowrap; }
+.flag-panel-count b { color: var(--text); font-variant-numeric: tabular-nums; }
+.flag-panel-close { background: none; border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px; font: inherit; font-weight: 700; color: var(--text); cursor: pointer; }
+.flag-panel-close:hover { border-color: var(--text-muted); }
+.flag-filter { display: block; margin: 0 0 12px; }
+.flag-filter-input { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 12px; background: var(--bg, transparent); color: var(--text); font: inherit; padding: 10px 14px; }
+.flag-filter-input:focus { outline: 2px solid color-mix(in srgb, var(--flag) 60%, transparent); outline-offset: 1px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.flag-index-list { list-style: none; margin: 0 0 10px; padding: 0; columns: 3 220px; column-gap: 22px; }
+.flag-plant { break-inside: avoid; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 5px 0; border-bottom: 1px dashed color-mix(in srgb, var(--border) 70%, transparent); }
+.flag-index-item { background: none; border: 0; padding: 0; text-align: left; color: var(--text); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.flag-index-item:hover { color: var(--pilot-solid, #2f5235); text-decoration: underline; text-underline-offset: 3px; }
+html[data-theme="dark"] .flag-index-item:hover { color: #cfe3a6; }
+.flag-sizes { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.flag-size { font: inherit; font-size: .72rem; font-weight: 700; color: var(--text-muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; cursor: pointer; }
+.flag-size:hover { border-color: var(--flag); color: var(--text); }
+.flag-index-more { font: inherit; font-weight: 700; color: var(--text); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.flag-index-more:hover { border-color: var(--flag); }
+.flag-empty-note { color: var(--text-muted); margin: 4px 0 8px; }
+@media (max-width: 760px) {
+  .flag-index-list { columns: 1; }
+  .flag-panel { padding: 14px; }
+  .flag-panel-head { flex-wrap: wrap; }
+  .flag-panel-count { margin-left: 0; order: 4; width: 100%; }
+  .flag-panel-close { margin-left: auto; }
+}
+.pilot-location { display: flex; align-items: center; gap: 10px; }
+.pilot-store { font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pilot-red, #C8161E); border: 1px solid currentColor; border-radius: 999px; padding: 2px 9px; }
+.tag.size-tag { font-variant-numeric: tabular-nums; }
+.card { transition: transform .18s ease, box-shadow .18s ease; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
+.pilot-store { display: inline-block; width: auto !important; max-width: fit-content; align-self: flex-start; flex: 0 0 auto; }
+.flag-panel-title { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 760px) {
+  .pilot-location { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .flag-nav { gap: 6px; }
+  .flag-nav-chip { padding: 6px 8px 6px 10px; font-size: .9rem; gap: 6px; }
+}
+.kiosk-card.has-thumb { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px 16px 12px 12px; }
+.kiosk-thumb { width: 104px; height: 104px; border-radius: 16px; overflow: hidden; background: var(--bg-soft); position: relative; display: block; }
+.kiosk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kiosk-thumb.empty { background: color-mix(in srgb, var(--flag) 14%, var(--bg-soft)); }
+.kiosk-thumb.empty::after { content: ""; position: absolute; inset: 0; margin: auto; width: 38px; height: 38px; opacity: .55;
+  background: var(--flag); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7.9-2.3c.5.2 1 .3 1.4.3C19 20 22 3 22 3c-1 2-8 2.3-13 3.3S2 11.5 2 13.5s1.8 3.8 1.8 3.8C7 8 17 8 17 8z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7.9-2.3c.5.2 1 .3 1.4.3C19 20 22 3 22 3c-1 2-8 2.3-13 3.3S2 11.5 2 13.5s1.8 3.8 1.8 3.8C7 8 17 8 17 8z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.kiosk-card-body { display: grid; gap: 6px; min-width: 0; }
+.kiosk-card-body .topline { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.kiosk-card-body h3 { margin: 0 0 4px; }
+.kiosk-card-body .kiosk-meta { display: block; }
+.kiosk-flag { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .85rem; color: var(--text-muted); white-space: nowrap; }
+@media (max-width: 760px) {
+  .kiosk-card.has-thumb { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; padding: 10px 12px 10px 10px; }
+  .kiosk-thumb { width: 68px; height: 68px; border-radius: 12px; }
+  .kiosk-thumb.empty::after { width: 26px; height: 26px; }
+  .kiosk-card-body .topline { flex-direction: column; gap: 4px; }
+}
+.kiosk-photo { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; border: 0; padding: 0; margin: 0 0 14px; border-radius: 18px; overflow: hidden; background: var(--bg-soft); cursor: zoom-in; }
+.kiosk-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.kiosk-photo:hover img { transform: scale(1.03); }
+.kiosk-photo-hint { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.photo-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(12,16,12,.86); display: grid; place-items: center; padding: 24px; opacity: 0; transition: opacity .18s ease; }
+.photo-lightbox[hidden] { display: none; }
+.photo-lightbox.open { opacity: 1; }
+.photo-lightbox figure { margin: 0; max-width: min(92vw, 1000px); text-align: center; }
+.photo-lightbox img { max-width: 100%; max-height: 78vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #222; }
+.photo-lightbox figcaption { color: #fff; font-weight: 700; margin-top: 12px; font-size: 1.1rem; }
+.photo-lightbox-close { position: absolute; top: 18px; right: 18px; background: #fff; color: #1d2430; border: 0; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 800; cursor: pointer; }
+.size-pill { display: inline-block; vertical-align: 2px; font-size: .7rem; font-weight: 800; letter-spacing: .02em; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; margin-left: 4px; }
+.kiosk-grid { align-items: start; }
 .map-door { fill: var(--pilot-solid, #2f5235); opacity: .85; }
     .map-aisle-label { fill: var(--map-text); opacity: .8; font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
     .map-road {
@@ -2585,6 +2683,8 @@ body .container {max-width:1380px;margin:auto;padding:0 28px 30px}
 .pilot-brand {display:grid;place-items:center;border-radius:8px;padding:3px 8px;flex-shrink:0;background:#fff}
 .pilot-brand img {display:block;width:139px;height:auto}
 .pilot-location {display:grid;gap:3px;padding-left:18px;border-left:1px solid var(--border);white-space:nowrap}
+.pilot-location {justify-items:start}
+.pilot-location .pilot-store {color:var(--pilot-red,#C8161E);font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 9px}
 .pilot-location span,.pilot-footer {color:var(--text-muted);font-size:.875rem}
 .pilot-header .hero-actions {margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .pilot-header .view-tabs-shell,.pilot-header .view-tabs {background:none;border:0;box-shadow:none;padding:0}
@@ -2772,6 +2872,81 @@ body.kiosk-mode #kioskView .kiosk-card h3 {font-size:1.3rem}
 body.kiosk-mode #kioskView .kiosk-demo-card p, body.kiosk-mode #kioskView .demo-step span {font-size:1.08rem}
 body.kiosk-mode .handoff-phone, body.kiosk-mode html body .handoff .handoff-add {min-height:60px;font-size:1.15rem}
 body.kiosk-mode .handoff-qr img {width:220px;height:220px}
+/* Kiosk on a tablet: everything on one screen */
+@media (min-width:700px){
+  body.kiosk-mode .pilot-header {padding-top:6px;padding-bottom:6px}
+  body.kiosk-mode #kioskView .kiosk-shell {padding:14px 16px}
+  body.kiosk-mode #kioskView .kiosk-demo-card {display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:12px 18px;margin-bottom:10px}
+  body.kiosk-mode #kioskView .kiosk-demo-card h2 {margin:0;font-size:1.6rem}
+  body.kiosk-mode #kioskView .kiosk-demo-card > p:not(.kiosk-scope-note) {display:none}
+  body.kiosk-mode #kioskView .kiosk-demo-card .kiosk-scope-note {margin:0;font-size:.95rem}
+  body.kiosk-mode #kioskView .demo-steps {display:flex;gap:8px;width:100%;margin:0}
+  body.kiosk-mode #kioskView .demo-step {flex:1;padding:8px 12px;flex-direction:row;gap:8px;display:flex;align-items:baseline}
+  body.kiosk-mode #kioskView .demo-step span {font-size:.95rem}
+  body.kiosk-mode #kioskView .kiosk-field label {display:none}
+  body.kiosk-mode #kioskSearch {min-height:60px}
+  body.kiosk-mode #kioskActions {margin:10px 0 12px;gap:8px}
+  body.kiosk-mode #kioskView .kiosk-btn {min-height:50px;padding:10px 18px;font-size:1.05rem}
+  body.kiosk-mode #kioskView .kiosk-grid {grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;align-items:stretch;height:var(--kiosk-grid-h,auto);min-height:420px}
+  body.kiosk-mode #kioskView .kiosk-grid > .panel, body.kiosk-mode #kioskView .kiosk-side {overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0}
+  body.kiosk-mode #kioskView .kiosk-side {display:flex;flex-direction:column;gap:12px}
+  body.kiosk-mode #kioskView .kiosk-side > * {flex-shrink:0}
+  body.kiosk-mode #kioskView:has(.kiosk-card) .kiosk-demo-card {display:none}
+  body.kiosk-mode #kioskView .kiosk-photo {float:right;width:38%;aspect-ratio:1;max-height:none;margin:0 0 10px 14px}
+  body.kiosk-mode #kioskView .kiosk-photo-hint {font-size:.7rem;padding:3px 8px;right:6px;bottom:6px}
+  body.kiosk-mode #kioskDetailPanel::after {content:"";display:block;clear:both}
+  body.kiosk-mode #kioskView .kiosk-card h3 {font-size:1.15rem}
+  body.kiosk-mode #kioskView .kiosk-card.has-thumb {grid-template-columns:84px minmax(0,1fr)}
+  body.kiosk-mode #kioskView .kiosk-thumb {width:84px;height:84px}
+}
+@media (min-width:1000px) and (orientation:landscape){
+  body.kiosk-mode #kioskView .kiosk-grid {grid-template-columns:minmax(0,.82fr) minmax(0,2fr) !important}
+  body.kiosk-mode #kioskView .kiosk-side {display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;overflow:hidden}
+  body.kiosk-mode #kioskView .kiosk-side > .panel {overflow-y:auto;overscroll-behavior:contain;min-height:0}
+  body.kiosk-mode #kioskView .kiosk-photo {float:none;width:100%;aspect-ratio:4/3;margin:0 0 12px}
+  body.kiosk-mode #kioskView .kiosk-card.has-thumb {grid-template-columns:72px minmax(0,1fr);gap:12px}
+  body.kiosk-mode #kioskView .kiosk-thumb {width:72px;height:72px}
+  body.kiosk-mode #kioskView .kiosk-card-body .topline {flex-direction:column;gap:2px}
+  body.kiosk-mode #kioskView .kiosk-card h3 {font-size:1.08rem}
+  body.kiosk-mode #kioskMapPanel .flag-nav-chip {font-size:.85rem;padding:5px 8px}
+  body.kiosk-mode #kioskMapPanel > h2 {font-size:1.25rem;margin-bottom:6px}
+  body.kiosk-mode #kioskMapPanel > .kiosk-lead, body.kiosk-mode #kioskMapPanel .you-are-here-note {display:none}
+  body.kiosk-mode #kioskView .kiosk-photo {aspect-ratio:16/10}
+  body.kiosk-mode #kioskDetailPanel h2 {font-size:1.45rem}
+}
+
+</style>
+<script>
+/* Loyalty program settings. Each garden center sets its own; set enabled:false to hide. */
+window.FX_REWARDS = {
+  enabled: true,
+  programName: "Suburban Rewards",
+  earnLine: "5% back in Suburban Rewards Dollars on qualifying purchases",
+  checkoutLine: "Give your phone number at the register",
+  joinUrl: "https://suburbanlg.com/loyalty-program/",
+  joinLabel: "Join free",
+  finePrint: "Free to join. Rewards are ready the next day and never expire."
+};
+window.fxRewardsUrl = function (ctx) {
+  var R = window.FX_REWARDS || {}; if (!R.joinUrl) return "";
+  var sep = R.joinUrl.indexOf("?") === -1 ? "?" : "&";
+  return R.joinUrl + sep + "utm_source=plant-finder&utm_medium=" + encodeURIComponent(ctx || "app") + "&utm_campaign=lenexa-pilot";
+};
+window.fxRewardsClick = function (ctx) { try { if (typeof fxTrack === "function") fxTrack("rewards_join_click", { context: ctx }); } catch (e) {} };
+</script>
+<style id="rewards-style">
+.fx-rewards { display:flex; gap:14px; align-items:center; margin-top:16px; padding:14px 16px; border-radius:14px; border:1px solid rgba(200,22,30,.28); background:linear-gradient(135deg, rgba(200,22,30,.07), rgba(200,22,30,.02)); color:var(--text, inherit); }
+.fx-rewards-badge { flex:none; width:44px; height:44px; border-radius:50%; background:#C8161E; color:#fff; display:grid; place-items:center; font:800 15px/1 -apple-system,Segoe UI,Roboto,sans-serif; letter-spacing:-.02em; }
+.fx-rewards-text { flex:1; min-width:0; font-size:14px; line-height:1.4; }
+.fx-rewards-text strong { display:block; font-size:15px; margin-bottom:2px; }
+.fx-rewards-fine { display:block; font-size:12px; opacity:.7; margin-top:3px; }
+.fx-rewards-join { flex:none; display:inline-block; text-decoration:none; background:#C8161E; color:#fff !important; font-weight:800; font-size:14px; padding:10px 16px; border-radius:999px; white-space:nowrap; }
+.fx-rewards-join:hover { background:#a8121a; }
+.fx-rewards-qr { flex:none; width:118px; height:118px; background:#fff; padding:6px; border-radius:10px; }
+#fxListPanel .fx-rewards { color:inherit; }
+.fx-rewards-banner { position:relative; margin:0 0 16px; }
+.fx-rewards-banner .fx-rewards-x { position:absolute; top:6px; right:8px; background:none; border:0; font-size:20px; line-height:1; cursor:pointer; color:inherit; opacity:.55; }
+@media (max-width:600px){ .fx-rewards { flex-wrap:wrap; } .fx-rewards-join { width:100%; text-align:center; } }
 </style>
 </head>
 <body>
@@ -2791,7 +2966,7 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
   <div class="container">
     <header class="pilot-header">
       <a class="pilot-brand" href="https://suburbanlg.com/" target="_blank" rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAD6CAMAAABK88kiAAAC+lBMVEX+8fH3naD//v7zcnfsISnyZGrsIyv//f3sICj71db//PzuOkH/+vr94+T4q671j5PsIir/+/z0gYXtJy/tLDTsJCz+9PXtJi76x8n+9vf+8vLtKTDsIyr+9/f+9fb++PjtMTjtJS3wSE/++fn97e3tKC/96+ztKzP/+/vuMTn5ubvtMDftLjXvRkz4qKv3o6b+9PT83+H819nuNDv83d782Nr96uv1iIz4rK/95ufuMjrvP0X+8/PuO0L7ztD95ebxVlztKjHwS1H95ubuMzrxWmD95+j+7/DwU1nvPkXvR030eX76xcftLzb+8PH96erya3H0g4j4r7L6wML7z9DxX2XuOED5tbj4rbDvQUjyY2j70tT1jJDwSlHuNz7wT1b1hIj0fYL7y83tKjL2mJzwUVf0eX383N32j5PuPEPzdHn97OzvR073pKf1jZH7zc/2lpnwTlX82tv4srT+7u/yaG36v8H2lJj+7e73n6PvQ0r96On1iY36xsj1hor3oaTyaW7uNTz94uPxVVv2kZX6w8XxXWPvQEb3oqX709X2mZ35tLf83t/wUljzbnP1hYn70NH5vsDwVFr2k5fzdXryYmfxWF73pqnyYWf71NXvRUvzcXb2lprxV13uOUDxW2H6ycv0en/5ur395OX5t7rzcHX0gof5u77zdnv1io7vQEf70dPzb3T5s7X6xMbzbHL6ycryam/5uLr3naH0gIT5s7b2lZnvPUTyYGb6wcP0eH35vL/3panwSVD4qazyZGn2kpb5urzxVVz71tf2l5v5trn1iI382dv4p6r0foL4sbT6wsT2mp7wUFb6yMr5vb/uNj3zbXLwTlT7zM70e4D1jpL0f4P819j3m57wTFLuOD/2kJT1h4vxXmT7yszzd3zyZWvzc3j0gYb0fIHyZmzxWV/4sLPwTVP4rrH3oKTxXGHvREv3nJ/1i4/tLTX83uD6wsX829z70NLxXGL84OHya3D84eLyZ2z4qq3vQkn3nqL3pajsHyf///9Sp94xAABPg0lEQVR4nO1dBXRUxxoOm5CEECVGnJAQLEiAIAGCu7sFd4q7u7tb8eLu0OKlUEop1JBihVKhpVSovnbmnHdn5srY3d1AaJJNvnMgu6NXvh355xcnmKVx/ZT+MaZDOl6H48EpvS8gfbEYLPRUPyaUS9crcTRkcWL5+YMR6scx/dP1ShwNWZxY8BkA3viD3+7wmHS+FodCVifWegBa+6EP3wOQmN4X40jI6sQaAgAoovxNCAPgs/S+GEdCFidWRAGFWF9C6NFZ+fswva/GkZDFiTVG4RPoCOFc9Ld3el+NIyFrE8spHhEqADoFKH/Co9L7chwJWZtYqxCvQDj8F/0Zkt5X41DI2sTaBciItRD9mZ7eV+NQyNrEuoaJlRtOVv53n5reV+NQyNrEaomJVRU2U/4/h1MqpPMVOQyyNrHgR4hY22AJ5f9k9H3+gfS+IkdBFidW7+4KpcbDeQDMRF8Tcu9M7ytyFGRdYiUPDlL+H+kLwGa4nQxYi5PA4PS+LEdB1iXWt+DjY8qf8gA0Kl8A5ITQ7UdXAPan92U5CrIusfIqk+CbERB2wQv4QTC2FhJplUzvy3IUZF1ihfqiDWEIjKmo/P0UNp6F+FXr5dsr6Z121+YAcAhiub1UrbqISe0t8KzyZxL8BA9cp1/+Ii63e/m6DgiHINavRzxtFxIwAFPpe1gpHACvi/hLfORLX0OZQBDy0pUdEA5BLNilfpnUV4oojbhUMA52BEmwAXi1U52S9QFwjGeZRnCMh1EFVDtluxQPcgT9BB4CnWFffLYT8bIXULszAL4vM2w6LByDWLAdcN2R6kqWjVi3Yagz2AgDlU8u11+uc79TXwYr1Yu9XG0HhYMQ6w8ACpRKda03KiNmdf4EvBuDPqx7ub5L4dEOgJSXq+6gcBBiXVZe7O5UKuqFQpjQCTHCF7TuoPxZmOpeh6P/Rk8hvHKtoqZGpLodR4SDEGs2erX30KeSdusnDLhngVOLEVYsBeBTxEvP2FR0+m199P920gK4paZWuJKKJhwXmZpY5T9Z/7UPtowfiV5tWB3lU1TfBDtrdwO9PGDQlyov8o1THsZ7ncbY3/vU6GiL8ieJ1J8VhBO9phd9K3U34aDI1MTKtRa90gWLlWECv9zzSloTsLuxfbXjAOil/DlGiFEEWq4UBSCH/b0vBEAZHcuS6gUToSVxwJf/A2D7y9yJ4yFTEwtGfo1eqstAC7JoBqCyG4QzADhkZ+1wAHoof/aiqidhyF/o7zC7+35DqX4Qwl8xrwq3DJqem6ijBr3UnTgcMjexoAc5iXnT7TT+2w3Cr5Q/De2rrKy6fR9COAfV/MyjFW7BfpczZwkNc6Faxbxq7yYjV9ial7wTR0MmJxb0/BS/zy5uTfEfCFsDVWnPNpCRau5ICD8GoB08gtupZr+Q01kp/g+Ee1B/lTwWqLzKVrtRkdmJBRPd8Rud57EdyyhLoS/ub9hV1VnlYk4AJkbUxM1Mtr/j6gDpnqJtw1JPOIrwql62jy0NmZ5YSDaKNnVl4XHlz7iz+NtTu2r2wOKnBCQwaPOUMGOGfX16KP8aKcXzYEHHDtjWBVUOXpS9vtKR+Yn1NqHEamhRxpDy1/CXPHbVnI/LLoQ+AJRpjz9/Z2efk2pDqPaj8HrtWPS56P1sCx8KmZ9YHqog6bmlgTKVEeHBAyV9nPVqw5UV/klU1tdLIVacP643yL4uqwQ0JMS6CUcXwBUDc27NPoJmkPmJpZozKwssZZlUbTTywgD6Q1g76XertfwK/AITuuNV1nbgSoa9D+zr0G8pOEaI1RYeRX/qT6qTBvfhWHAAYtW5Cwwswep7+SC8A4pZ99CX5LoFfuiqFE6aCdzzoFprI5RkjxI2dRyaYS+AYUqNKnmVxVX/kWl0Iw4FByAWnL/bINZflm3ojydcAcAuq7W+Awqz9qFVt7KvbKf8CfhZSW1R36ahzmGAiVVZoeT8RsDlvF+Tm7+t/HLAbT8IX14B1eHgCMSCUd92aTa4+I9fKtOgbxnPH5QXXxvWpPQNpHBWCoyEzd11Tm6BcM565e9iK5WUbV9ZtB28hJ1MFswH/E/Brd1J/cCkTj+n8Y1lYjgEsTQ0Vsgy0xKnjEIvCqFX/ZW1wsjXmv915HtUXfzDuH6YZaPN6+QdA2E/dZWPpWAul+AFF60Fl61pfUOZGA5ArA67c4+/rX4+DsAyj2gAdjihN13Yw0q1xahEwK9wG2HFNx47GuEP9cyrlK3ZB8aGo0JlIcTHlIvgz9U0Xvk2T8u7yuxwAGIhH0RgSvt7F3IpN6Ps0pTVFbgThd/1BCvVPH5CJSrXKYll7o1qb1VHnmamNSw/KMu28urmoFBh5W90t271NF5NOZjmd5aZ4QDEmmgs3QvcXUs+OMOC6A9W/YN95HZZvXDJR1hiD846/aSOO+brpL+RRPQ+KvQAwmGAQffL2TbUDByAWDE96gEeu+E09Kc9yg8NHCGtl4sULV9G+e+Mm3raBxqY9tNYod5RsrSaC0P6Ur35/1a80uu5t8wLByCWMketOT+zEcusqXgcq4hyi2vBJ3g0JVNYqCsAV2F/Uq+yOUO64JEQEysRdtU6qvbb+YfZQncRDkEsjHGbmg/uuq19VWyGCnrsR/+HI93hzgAUlc5To4lk9Zo7qOYZqs6luUzbDy2AibUcICUbctYNOh/vYG1/kJXhOMTSMQE5ZagXgSTj4A0I30d/l0lLDv0Y5Sn/rYCYhyDcihB9EiqwFyIZ/XSszRAw8feoCT22H+1zNVvLXYQDEgu6rVPe+1asTnObWIaB3KLfEHTgXKMuGXnKERUa0NZKqw8AHrEUYrm8o3yKLlepm3MYqV4sW11GgOMQq+S9PHn6FD+I33ERVzCrLXrlLSDcgN/9C6H8EOTuwY9sKX8k660jZm3HQaJ/BbqSNRYAX/zaprO2zJqVrS8jwnGIBXNhCrl0TFmDTW8WIav5s2QmlFk5V66OD6nLu+BdHrKEMJVgHf4EQg/cTB/4Df77+EhFfZ/wjRVRfdaFAxELxqk7O7D2+8jxIBwJPqfDb0mS6A35O/AHXnijo53xiH4bzdbhb7seh5BIXP92y4f+FC2q06rRqpfzzuXocCRiwdCPtNcdrxpjOUNvktBTKHwAgDcRldyUSifvA5CPKMq3EAqOiwdXlT/xqJnF+wGD3XeyBVhyOBSxYEgr9r2DT+ENlQFCWeTbfTKSQC1RSPWTstpHiYmrzwgFD5GIhkuV8gU86xptN5o5OPV+SLIMHItY0CPFlyGWa1QdV8ICoejPKHljiDJk4cNC5H30LWd3sJcvdx0QYj1R/uZMIc3mOznwsFWdnGw4GLEg/PXL0jSzflHl6wFKVnlWQt4TpbdSZsOd6MMcWOg54mAJvkHkRKs8xLF9AV7E5R+caPmPbiYTw+GIpaBJ8o226z4fEo5Y0A/+iscwXyV9RU/Gl0xxzLjzEMWlABth7Hf4+59cY9g5KXIVovp4WInisHr4/Vf3kmnhYMTy3JJ3TcJwMqDUOR4GQHCc6l4UIsPUYrTRgyc+Rw4LglOVP1uC8uNiHfkWu6jsQ7oNAFRrC2GFLhV9wd0R38//T+4os8LBiAWXYXrE1/vmy0kvPH6uh7RI3+iuEktZeLeiJ7HmuGwbZHBTtBCJIwAm8Q0ik32wCBJjoKTb0GNdsDbN9u3apux/dmOZDY5GLDjeWF8VbnApALn9GKUSC7nvW0UVtaBYFOAejABgeR1Cl0bU4cz76NmUwcnlIDapD7sIqyylV3Au2UqjZnA4YsEc9L4wAICaCU5hmFieSKN9Cr06qoK0QG8ifw85rgJtxaVjGZLWEzWG78lZdlu3K91pXrle/Y/vLRPB8YgFu1UEDDqVQqouTvB3/O0GXXSTv7LT+1NZxbcgA10nWtd0aTHlv3I4vTdW3qpVpDrT8IZu/+l9ZS44ILGg55HcDAHCkFZ8GTgBaMsljOvo6LhbTQDyfQpc6mCLVSyv0qBMgjVUr2yrlQFLGe4CmVb9L2frNFiBIxILQo/r5VZWY2gAWqhr9fYQ3sbyLOfwgcrfCti77TdYzQrFljPQFYB5EL6pJBf9U3UJb8D902v2uUrKsnBMYiFYakwY8Hldf40Kg9VTw6oQFv8DnRuPAGBlKIRl0bavDfYP0qg2Vd3LFYBREKYo6fMhvKlTqmb11Z+Pyeu4jy2t4OhPKOYXZ7Lfa4XloJhYo/AaPafyZUEUhMnKYn/M0HDl2z4ImxTXKiq8Q05C0KL+95jNqGa9d05vqlEo/W4lc8HRiaWgyS20T4weTtzQrka2zC6LCbHAm0q+Mgv6I9uvTyCMGtJPrbQE5X4Jscpyj/pK9aOJ6XkPmQ+OSiy/zcOMU+JcjzBLOqtU+gKAIRY1QKGyXB8djT993BhaDoBzpEYkXv7nIXFY0QbwttG0JTt8nB1wVGLBfcoo07p+x6o/bPtRWTodU1ZM1y8iBnWBfmhuHKkKElr7Yc0sBR9i09eqpDbxuaWssXbgD3sbv/W87pSA1rnb5a8+tmj2WY4dcFhiYb/cBNEpHujEuSc2jz8Oe5PNITmDRiaH+NNCEjflAa47jqzLThH90qYv4NNoY0c4N33vK5PAcYllGW9w4WsL8pfVAf4Pnekg/1YgODKRZHWG8KHyp3sT+DbSfidrrOdEphALUbW7qumXisnZOjP2wHGJBeG8fAazHnVGwUhGoBGKnFNPcFP1tqZiW/vBsAz29kCMLk7gnPUQxipTaNKyqhSvZmavsOyCIxMLDj/qD2j0jUaKfMQ6/giRiSJDHoVY8UFRxJ0IdhlTheQUMUJ76WiQbU5vHxyaWMqOb0ytAGXea11sg6vKjF3wHfx3ERxKnPk9gd3QYHYffyEetYie/FILzMsqOoMzH6b3DWUaODixEELxPfqtmY7nvlbIrTvA9mBEaflT2AaAGXFkuX4f10B2FsB3KJyfj2ZVxc3Xs5dXdiMLEEtHBFLmCw56iGlSC8IEPFH6hhxX/l3Bif5NcMHB6PNXcD6Ov+peudbeiT9eehGazlefyZCViAVxaJLjEFsf1lW+/kuWVc6go7rw6kOK5UCTYuggZbyK79oi23DwpZAliOVZxUtVdm8LQECdXEj/JT/62gyxaW5H8BjikCft1KjSiFjDTrsC313ZW8CXhcMTa/SkR9hZUUBPHxRKsAc6WkZTXV+UiZ3CP3AHy2B95UOgFmvwDgAr9wKwew98cXRa/uob//h8+gDv07fNO8mGAIcnVpP32unL72nYi7bvHo/OyiSHcz2HEJGDBWlvfa/VUdZiypz5SUjJbdTavVW2i7XUwOGJBaFb29YaOdzve0QVA2ODFisfiS+PCkjtHcxDGu2P9D3fTLLeqlKM5lX2rJgqZAFiQVipn86PhZbEYHDIMg3rHSOcQqkt7gHQWrc5LISUaAbDlrRJ9a1sRazUIXMQq+TBKzlm35Bca2xt65GYNPytGwNutsxWdoY/Ym0GDKR8/O0U4PJQL4w0GkaFDgw3aLX77TS4iayFzEGs6zjUZPjqlvhbtxI7NFv5Uu6+zxq0sMNDVQfdffYiy1IAzumiBRjbHYCadOxMi7ICa+QcoLPKZeWwbIv6VCNzEAuGqsudXii+For7XH0VEQ1gdb163rapVbKrdqgzi/h4HKLlYJlDYUNcddUYqQLbrS63lXPY5+Y1Z5O2GosZVMKnT/Hhel6k7DoarsqKstVMQixYSqVFMeS0A/uZrbwFpasHfnWJL4/78fEnNo5Pxp+/XXXpInNi3MR7Z0dXgzRA09fDQXWu6cWGk7DjJ5xztHhL4EmplCHBuv3z0J1oWCv8FNMsbsyKDS5ggeExy4/QaVBnrCaR5ZCRidV48YdFBqlrbFXhE4CkDhD+TNTuPke82UuSf8JhwqeSjI7ILV/vogD4z3wawTRZ6EWOyYXVlrQYFG4KPcL0AcuizJIgfqJGkHGD8l7oVkYl2ATido34wB3ujDn9BfZsW3s5puxNXHBcwwHPnXs+Q5uBIGyGUTDNH03GR4Ylll+Ld8n7L/zIG11kSGWVD90baobvYL0yKExVByFi7j5bLeSsTJnXsWpC6RL4ZUckXznuM7g5sohw2+NDPBa1UbuqBUBTvd9lyqLqMhlsCh0+RE6hy+GvsZNpQnb4mEyouGgJ7Jfb9ZjysWw54qa54BzlS6lZ6KN7j//geWU0ZFhiKQT45QuVJsHb9kC4R9Otct2qOhdSVlqxkMRYAqqDDstCYOT0IR8/mqpk/J4nHH/pNBF9g4nIvCJe9RVzi/IVcspFm+ksTzUqE151I0wCVbHgoSVx8V4f8SpoBLkANDcfLkhKNUL7jJE4Enn7ocrg+3fXrxcObJGFIrBmYGJB6NFHDzK5Mi/cpBnOu4yBlifkY7FY6KEZKbsMU6p41gJGzgLyMQALCzp0Unn5ORZYFXfRA2X2AOBbtceG/sD1MP40TmtIVSotry3y8BA1msi4TiBtCK/+JAdFH2iuXjBeCp5FQ2a8Mi4mLFSt8117Hp17vGmWcAufoYkF4RJj1181r+e+baob7OUR2kA1qwIM0ZjlioaMkJnqN2WS8lKHDxdshvq7yixQ+AL6elp56UTqWR6AJWp/HYH/L/hDtyS1cDUyYV5Rv+YnlvUkjEBSgvJxgqq0hXxM3iCKge55IqCq1VVXub5F4YBG+//q4aUrMjix4O9fGG9kQQvo1vID7EjoWTLcEY8Tcw+Ffl3UccIVMcbzsVp8pSfcqlXFQqveut7eB0is+oEvIIPTSByKFyOgJhGV7dOscjqXwd/vqF/34kW+5T7+Uk/Js1xT+74D8XiHKY23pZhXTWPghBMMrcCzrOH0IaMTC3qsKgZAgQ3kRZ8pHwUje6CVi/vjhBo/4LQAZZzao5o7uOC1Ug511jrkAddpr3M52kEuLqh9/QLFVSq55nfcxdsA/Kr2dpJsQgerxZIG4JPnkJ3ka89TODcKC8/aDQ6BsAq5BhCM5tIdmFdnimDxA+bVZkvcTpZW4HGGf+Jpg8xwmzEKKWLuEIFVwTfblL2IHcn4Ppo3hkgOeg2H8OHXJL8rkpvOIf5EwTtucLbme+gbtLJqqU1wIN8Eo/1TRoBxzIlCRCse5P6ROCrK206h7MavznqRMoOUrwu80Lgz7r56UvRAIWYsWva5n2yBm0g+iS9szwdojR9+bmFnPKW7519U5j95YhkAGZxYhd7KNTQWvyrLWP1HH695KPJVQ6vG71IGoAT8EsGzhkphv0mEck2j4FvNVD9sd1FG7UNaIy7ndTWYoI/96T6nYj/d0Z/MwHIKy9s4KEGnXQ0JywY1VRj80/XGTrdXzQxX2zrzfO74mYjBBSa9FeX085Zy6rWqIyeecMflyjU1K1n4ZGRiNbmZHy+G49vPbTlUD2kqR7ud91b5EAnSgu3XtoQG9cE0q47muDcOb8aL/r1orV3mZl11mPlGk73CbkuNTkN9sIzAffmxQX+W2j/JGcnhg4lH7/+1yrmxpvXLkCF86n//6NIfGZdYlrnB/CtK6joSRx8E9W5dXVPljZ+33OouvEaCwAM1ZuDqgasHD1JGnoiBmBo5yx+sYYF+F083RYNeteOaXEnVmBnXIscf/mJj5+LmbzaiMoGPlhU2vgTu3rjx3dxiHZf35n6+QB2xAprdufVDxQUpTdLtWaYDMi6xFvHvqvTsCA/Mq/wzyCFw4kC8llo/3ftKyhm+NEWQj5slQKgFEwcBJycpQ1VQDzSixefsskTvMFYLxFP9ysHBdSm/kF8oKzC3XEeWLyVrf+f3Y2aM2v7kLzwhh59srkyRlYatJku8vova9iODWr39yqL/8F6ap4E+9un4OAQyLLGSAwMYa9Hu0yPhuJXo02Ss1xA0m3BpPTqlOfibu0aC8TfKvJXrH7xWLp3z6M5v4vH48Xl5WhvU/Qfv7/VwTppsFP6sygVcynkp32JeeI8ql2d9OEpJWjYUr7fq3CLd/LAEMTt0GRkv/Q+cKgTh0AekdrEWfkXIHnVtnzUesNKA76iO65uHnHY0ZFhilfSAEQeb3VXfSNFdo6GlOZ6CuqCX6nTzJ5JxWXnjUV+qpVwb4E1XUCSSX55sSBbfLS9vULPvPvrKx2di+7v6e3bNXX31JGNF7Vah1KVzmDrtDo0f8DZego1eR2TsYR2bDlYovEnVKi2GBQ9lz6kNFR6oTKbNVWHG5LJw5G7yscCCPBc8c31uTNjh5TLsA09jZPD7dNv0fPW0374aqQxSLfGhdDASoltKqKJOlyvKt9od1bfWComlkvcmIffG/5ugtlAn+cIYNDmV9umtpsQ1IONOqy0RaoqFmqKGntNZsKEL8t0WeVOfFVeMgxX6q59PYr9uulP5gBIW+Ht99VcwEsaM1w+jZr2AkX/X0r8W3HZl6H/w4NIdGZxYOkYSjZWKSJ2lxnr1JfnPU74NVU0lAryVLx7NyJedxPQhqIfKg59yaAPTDHU1VHGC0fh3/ouprorothfAH0Vngu/r02inUkawzYLoaBK+rctcR0TASFX/AUyHMK++f/Tfo5Qb3rxXR1Q0/t1dc173s8oQyCTEehu/IvejSJakSzn7Ijokq/u1WsjlsefX5MsyUuvYFG140WLetNQCWU4uaTTuBEAOurOgJzqzgDOSdkV9rn1N+t04mgRfobxEbaIFtTyhRVWoAE8ssMkCLUM30yjpFPVan1JGQiYh1nvoBa3ES99kvNFyKb3CGw1Cbci2q8ARtPIKIpHAwWq8a/S4pb5Y9+mqKrHBmPG0ew+eWBD+orMFtMfT5D5NJru7MfQ8oOWdQ1fQRA9XgdTmD6un5s8Vlmv9g0Ov9+FkSGQSYtVeG/iHGmCkzYelvLwak89Rqj/IQ17o2+gh6tCB50FPTchebZ7aiG5Q4erNNC4SC0ZODNdYMQ33VUZbyK301M6gFbRC6hGRX2sE3qR8m6qSewe61EZqThbU9MskxFJP8Vj4HcMKmoU3E0/ZF4linu9lbFPj8Zf6UpcmqMVPa4vwgAlsOxJiKVNce409G7A6V6HpqsLDl8qXLarSH/4CLdfUltvhhdwxvCRLQrN2WWdVDLIrIg0eQaZCpiGWBJGffet9+kIZQrnQgVjO7foH2fx5qKqkpYur+uoe+pnQs95cO1JiKUT9XJOwr8CHMlU248MerFAatExV7iKj4dCN9MhkGTRx5ccBxGB//v2OvsA39x9FJB04NDIzsWj4TV+6u/KQbVdUZSfPP/Dc9NGVCDW/pCYQdflKsJU3IZZCxtvl1/lcm/e+NlpWGrbzu8KBruPRZ7fkax84O088pmZ9tg3t+Qp4yZoJyYpmiY5CLA5tnJ0/OL4lTv9eQ1WkcT0gESKZEitV8OvQ9rhPtsW0BgclFo+r/b75ruPMzW1HyzLThljZYPCaiVWy5XDbhdIb2cR6DUg7YoUk5ErOO2doYzqtfHcQPCbNeqDg6RTnhVDmfS+vN5ycXs3p7H9DrEinCviSE+d7eTV2cvggmmlCrNB9RzvrCkvBu1d89W83bHTQAycUt1U9FUgevG19sSkFAI+wekNO9ksp3/KlDPdeK7E8L+36ume7fK7CJedrV3dEg8GXfnVQf25pQKyG7QOFpwZA5dXvqMcn0aW4CiW3Vw4XKxToe4BWKilSPZrJjj7zt2Z1ZQUuxboejhAvsdL23L5iYaXHi/gZEGIdFnr0VpjctGI+SVWXgIDCucfWbd+vy5EtidZcspXdbeuSC1T1SU7ViHu9sq7kVe2LQeblEt9sV5jls2/R/y2XKt1P6h/PFPyp8oNjsnKpwCsTa09nW08OtOPG/RFmBauV1cuUcRGzGz602RVC2K0q3DXCr83Kdkc9EmL1lvQ4YWq0mCii9dejfjFxriyoK0pR+fsIux9448J0zaJxpuUaSbvy3ycWlT7XC3ZfkRSvSCyPy5Kfs4C9TJ0IyRtUoVu6q3F2WdwrYUdfCK7N2EEk0rzHs1Aj1llJ7vRJkkQ5fKe9VwOK+M3O6qWb2/vIy7EVvzIrt1XeEXA5LRS9Jiu3zd4LkuPViOV5TnZJIphlVpx5uQF6oRmS3Elmz0rEWGbEH2deED1lQqxfJLkljtjdowL3lUUEv0dv2l17b4RdjzyyIFutu9mycphpT5P4ouVlpf6w63JM8WrEamrnQyvwPl1L0E/XixlzmFtOITffG57rJZXkyMdoPfU37RGNMoRYbuKPJF9sgrjotop6TzlqJSbZrqSiql2hCv7lq5ntjeLCTHsqwRV1miIpZPcQKscrEUs2X8nxjP5dvfWuvNBH3ahCbm3zM5lrUxQOeNx4M5+kYqP+9Qvzafl+pxrzmibvsSfuUV288z0WG1iDUlCwF/2TuQdc4jfZ3ib3mf8JL/4HO45+3ITNwKdmRRuW5ovq4JkVN5A3a3P1sX0tVvEqxAoSjex2z02uUbv3jO8f1+MynJmaic0EK6vKk4QlSkvDb0P0JS3RrThfsx723JhQjrMWq8+YxJSy0qMhbkjWdav0HiMHdOQraggU7NMQ3PPwtjhBwsA+GVn4+21qzyVPtP3Mi4gdmhpoxHj3NLt0nlmw0Cqa53f7jLN9KdbxKsQ6LVxvL8NpdcK16kzWU7buda5mPdmF1NZ3BuWo1I1cVW2IyFWUTe/DNpbXtEdKjlVDX+aPt3afwP+dfVOjlNfx87wGwlgJzvAWqk7hbIG72mPi9gYutrWWJVRpYKW46UJLYBYJPEvQLw3M1F6FWML8Mo2Vx7xo6m7khXHKKhXZquelPWj65WALlXiPrRmgd9qCzYjm/FBxPS7TM2gBqS48OUXVLAY4vFvbyPT03sBnF/6Mu4/v2Pw39YwGbEZd6VOg0I3vSkG1klYq8L9CHQKzLLpfaZAWx3CvQKxCgoynPF+k92Qjs1gEk1WVrbqEr4qRR8vOSyV+y9YsZuRwTB/PNsat7FroGTSxjmrZB6ma/NZuLSfN2Mw/CP+GbNeH2OwUPSOO2xwshtYh3YWL8gMD5WQVMARm6fFdpti4CLvwCsR6X7jWGWKhZH3QIdqWOrjXLPfCom+BaHUUTi5ALV6fsjncA6rL5s7XM2hi6aIyOpZqHram6laLwgBeUOZ/kMl/wuYagyUvLP5c+hh09HYHElS3UmOwrAIBz6xdWkZH6xdhH16BWBOES50rKeW2Sl/67KPT2R0YqCOpil2iiVXXsDWrGjlVuOthZ1+uR+POaWIt0bLpI42bbM0AMfyJsKOIZ34pPmwmdTL5D5vTTvoYdPDOtlR0MK8xW14Dg2PWe1r6b9Yvwj68ArHEDUo+qXfN0doJX74IKrUdUzNc3sUeLf9fKpEbKSliQW5ybsM0xq6xXI0MmlgvtHx6frnGNrtecqXN+GdRn7b0GsXmUcTi1oXAqsShiUxwoeAd8ypt5TUIWGbl0JIXWrsGe/EKxGooXmnrG9KSE1ThC71SYgWHpeVdVNDy11GJXmyfNLE4yc0ApjF2+/axkUETSx/0aMOaVbbfY0x//lnQsoMcbBZFrJZcrbJCyxTG832oKGi+i7tgUoWAYZZ+kb2sXYO9eAViJcou9YvyspuM8kFSJPf5VBJ7xlhf3kWMln+ZSuSINY3K4qSZq5jG2HVQfyODJlaUlr+LqrmPbTYPlOAg/yRcqcmQIxa1ZNjE1YoVW9YR9JNWKpyrtdW0Di9k4UAzS79I6f2lFq9ALD/5wFx415+Swk0+KFx6NvW9MVvpXZM+tIMx+kcUy1bNb+REcpfCHNCPZvOogY7Rx9LkhJupqtykf1N6qSv5B0Gd4nJLMEqq3ZzNcbEWFMg4uPyb62qEaR1uQSqAYpZOrHKmraUCryLH+sbsale2tRk18me2xmqTYtq6iH5yTmzVWUbOEjYHMEu+Mmxee6ZBg1iaj2PaevlDtup26aW24Z9CuOFojTv7ombJd9icL8yelwI/3b9be/gpWy3YNAxULv6qeBjM0on1qqc5GGkreddRsMFn1pXXktnyn5gU0w516BGNI1Z3I2cmm7OWaeozNnMv06BBLO0A5xuqKjefyKeKCEGv1WiUI5YhIB3NHRg+N3kOCIYU/TNhFypIEDUYxHKV6mNSzNKJ9Z6Vi7Abr0KsCPNTTgV9b/5spe4NtrDZsYQ2KD6jL5nrSFcj5J/2WaapHWzmZqZBgwOaAkUxqqpdxIK1AAeDmxyxamnpHpwOR6A1b5L6yWlPZdIPYCvONKtkEMsZrpEd4BvM0omVJnrar6TdYE1IgvDRbLl4CgqPepFJMU31syZ9yVwvqt7IG9u59I7s1p2j3X2mQeNZPlLzaemqfcQSlEX99Qvg7jZaPRFawx+KpchbxjBOV5EU5QO2ootZVIKpehFlHColZ5a6x8lAxLLY1I8KPLBfvhztwZabbtKDFmWClnPxxArOc3bfqoEPeM2pTtxR8Hts9jKmQeNZakK3QKqqfcQS9Vv1IZvXLzox6mnz2bcEtYn21gwrVmul7qJSpbiq35vUMrbQyBHKHk5LkECNSpWBiAXjKssulEXf47I+uDOsIyYdfKUVoFanPLHk+I5XMbjP5o9hGjSepX58Qynqc8ImE2JxZ5iAOoiyT3FtszU/8L/qxe7h75yaQ0+TagaxsEhik8QptMas89rXDEAsmNBJdqEcwpqJ2uBfskW8JW0j6GchCUaaPcQKmCscu3DHId5Mg8az1I9vKEVBbmtlQixhWwh0JTJ7iLX2F5NnwF2+L1GV4heUCfJqBrH24+9vS1ViMbP0Z50RiAVrCColMrj24o1JHrEFzCR8+vDckrpk2/0NmS82xSkGFGEaNJ6lFo6JVjSwj1jCeaGxV7ODWF2tm0SW1bd0j0hCKLfHMxE+GcRSjz22Sg1LkDNXfY2aIYgFIx/LLlRAtfMRTDVO1UCiF4GhSwIptRq7psK+zju4IwBu7mjINGg8S50eI40CHLFMVBAGChehk9eeEcv3i3JWDpOf6+U0tQvOpK2meDKOIBBLbjkBwFEv/QFlDGJBeKOv/FI5VKYVUeD/2EwzPSTdLqctdcl2dQdAwX6MQianLL6HadB4lvqERqm8csRi1ax18IrGAOg6/PYaB5y4Z2ImGKHv505omyF+5hV0eTBEYsHvbV1FRiEW9LxW1Na1YtyixhBOoZf3haZhv1bAiDIvIVbPgVcn5F0yxlmwiHmQaFTjrrEM06DxLHW7sx+NAnYRK6Ya4KHLAARiBX9950LevG2WteKVJYObSYXoV/QC+nF8FLfDayW9KgmxeF0LARmGWBCG5LAqK9WwQD9itXAaa7VNGtb1ZihtUJ5Yd19oOR4XvuDyfBdp2ituXE4TpkHjWep6M9QpNEcsuSknd+qnoLKexxNrhf4gnK7xOvOF54ltW/SVrIth5cD5G3CR2ctKiWVFrRQjAxFLGatnSyIVCainaYVwJ8LATG07QStAnULzxKIX/pYB/H66uvq8uaNrEMk0aDzL+VoB6jCAI1ZO2ZX6ibsYYy3GESuMHpWc+gn1hOWSYb5Lidi5E0zeeIRASiyLoEvNIEMRS3myl5ZavVyM+iqDuBNhYNaoTgfqFJonFrudysXbpCURnyS92VR3yDRoPEvdTnsy1SZbVyoz4iS+CMbC0exIh2ASv1GrxZ/h68JRcNVI9ODGug0yUbSUWNCyULxaAxmMWAo6vGnTcFg9f+VOhAPMWvTUSlCn0OaH0BhlfmLzQT68nOLsW+geGWLpClnrjQIcsRpJLnSCeOdUA6aH0ASn+aorWVHpfH3hUDCCSuY0IyjzEANyYkEPa74RMh6xICw7XbCF4kB0pLgT4damDWo2odQpNEesmnyVLXyX2AybU6XMDZkGqWepyYco3Qhe90SUkh0Uz0rCLxrZHLEEFc3lfGVWVGYEAWW0QLiDfPCX5PmZEAt6CkfmBjIisZRF8o4V5r5dFFTEP0ZOmLjWtDltYqPowxGrr1BHcJOElkucejGtssoSS9taUtrSPLF4I0jLbMlIPZgqwBFL8BDjJGyraR1vJ0O3hlHYCOXquErUT82IBUNMraQzKLEU1EiROZnQgMXR3Imw2UmXIX2iTqE5YuUX6szhu3SfI9hBLYBMg9SznKW9JiOJJ9ZP7PnJZzJfFM60PhpHLFGTzoevPouaDOcayczRF68vL2OEKbFgaH6+upVmUo/X49zWb6u53gMm0X02rZZpS0O0IsZGyiaxoKA20EpQaqFNnJyY4UW3WjZ2qoIaZqM7miDT7fY1XsSB8YRRVLBJLN5wjbZL8qP221Oaa2KSiDU9BNcZHcVHYU4sGNuOr68iAxNLwfubpS4zFCBfRdyJsHQDj6FrkhuDBEcsiVm6eLhSBnKberpHJ+ZV6ybahnqETL/3bq1Hzgce5JdqC4AwzrcQRyyJimZ9vomx+oh3ic0IDGhdOXdueTDs20K7VogFK5jopmRsYkHYJI+cWih45V9s0mTTRnQVS8OnCkesqmKlkYBHCn+01pQqHsoQS98vGT3aVBzn8Ndb3AVxxJK8uV5CI/rBYVUhyxTNhHatEQsmfCxtJaMTC8Jxn8iuezkUTFpMTt8gtRA3hELD2boSYiUAHvkhNzczPTLE0vUujJPGVBHL96+WkIdtYs0V2tEuiVfps4aagr2rVWKZqJRmfGJBOOOueN0LoLAK+tK0Af3cwnguVgxWVVQS+nSJ6s8m0NZdLLEkPaaCWF+sk1mDcx4nJW9OtFjWzv7EscwKTvHtGg9rguzxLpaplKYjsS46P55nn3/yNz4VrhuJkLjZ3dxEUhcCGm5BbBMLig9rTmv2ex62OEUsXaa0X0+yYfVJoZXcNsncElqD6K9Ale01Fp3aW4EQctN4WPL4Y9cli8T0I1YIkvXkty9mdpwwZiGhN/dDeWJaXdcUNp6LbWJ5ig/rQ261e5Quz1gxSHq0n1igi/QubBNrntCSP8n40f6+FQQ25tq1RSy4RBTBpR+xLuL+w67aLgklTuUUYlm4JPM1lr59TA2xmohPnHe4zPToQg9guuLiSxEL0ObeOmwTS+JpHKe7nRAzUtP973qOWcTEeYI8O/2IVUe9lq72uBT0iOeuuyiEJbmk9qa19e2joRHOHSdLiCX4UQCAt3RgBBwBNLH0xbuhY7qfrRtwqkS5rs7bnI/uGrCDP68DLsIyR8E6m29O8FajEos5tgkc8slRH5+5OXIMyJHj+PaF1SXTWGeuXWN5aBqKk7fXT881lqYsmd9MQY/GD9x1j4XCIsjcslxf5RuezLiltIRYEm9j3Kk362uYIZbuLPyhnsQtgMZSVS2CZnYBiYKxuX8sDWJ8j8I4nTLuDl7Gv6yYLd8J1bg3oiu0cT6daHA+utKTWLqBfIHTtsPATOau+5ySFs+9DLOdQIxuMmDI/jiOSEj5ERBQllvVVaN1TGhiRYVrRYwQQNwCiPFg4iFooJTmpVjCQYNoRdlEPF/FY89843s+1jty40ld9ygzpaBZxRlVGLP435LHq+I828RrI5alzbQNNmIYG1oXdROtl4SQV9NCCmn8L83MpbThl8xYlXIrHjvOCgHoBKtzKZTugUIsQyfPEK4ah0icGGoj05vHH3xnY4WHyvmaFI90xLMC0BWlG7IGX9oJPqxyS9ksNiqpvKuTXDXOqMLQBrRGl4lME6+LWJ+hH7y5vgEG5R0n/Kg1hwPKT4vfdlxXEnmtSTMP57qH9J+MNE5bZDdfxyI5E14uBA6jPW4VpdbyOk0aGfkD2Krn2P48BSuKlbzlKbcSE+62iiSKxA4lvayhEk9vN4e+GY7TkAhmHH+8cYlp2di0SBVMtUfG6O28HmL9qXr4tRF/g/ZmEdzMmh863qVCYTTt8fLAanLfA6V092xDjERu/CjMV+IGdoyGgtVTQUrHJLdBrIv6nPSRaYv8qs5zBd/dm9wCgfP9wbsEjFkgXnFRtDEylNMLGF4wBunTxbfo6y2u4g9M06f1dPG4h4IHPfC9DmI1bqaNL7/Ly2tgHXqF/7XEzGOYYMaJlZFi+WHsnGytFmJodtwyUjmVGxDBVuK29hj5LYLja/DI6NEgVohxGEwpTXVlawpBRkIEp2sD2QKc7hPnPTZyNV8dEMlaWWMg084mLCOp8Rgr0fBHPu7M8n2U0IIcobOMFtKeWJ5H4vXWTQNpqOC16fI5X5KEoy35Of/AXAljD/HpDcT1ex3q+JUyH+3C1WQWH8Ol4bZayHo0NFt0Yg2vytZRwa2ixGVCCGd/y8uTuAAwScyvsIOg2aCgMJoxqPAC5ODB7yqjREW0s/jqO+nGjfGMPnaXYI/huzPNiXWJ9itsi1hDRZfjgXUnXmJisHjdEw0OVSF7LqH6Sm6jbGlDyeyTqFVLK67iNwahh07k/EYRYB3zNWKPmjeYqsSpkWUe5YmiNLUI5gxw/MXfQKxwo/TbieCDOh7XswrNGCH13Y5Mj2htahws4jpn5kuIxY2nIJyyxaUiU9BCEhmMZW8aE6sD+6uzRSyzkHIFz/zVxSfHae/ZN/fKFMmStLXCl0KW66EbhnVKwo/M26QU8TYJATEKO9/xbuN95PkKEw8l/YO4J2f0OBL3OPqGwtuEO2vpPEpnSjhukWyZxafx2DCifC5k1j86oO2+K3duTZPrVeEF0TBa/omu82E4V4oQi1/EgnhjsKVtPGwclBj6qGlKLI883A/HJrEkQ5ZtuOj3XLKiJNv1zIij5XyaLa/F2b+208xOLfsnp7rbehWs9jgZ9diP73Gs1qPHYTFIarWUQax+SoXLEqX3sA+weVDIFdP4jKZY6OG5j5XSjHITnK2pxBokGaTb48BVlg/Z0XDmPGte5N10SV+aEkswjrVJLChVtrIBym79V7l7ORnCNKFTYv/UdzlN33C+b3+P1TR57EETxxQ/lTPmw0JdTeIXu/fyhN6pDXio4LJbCcGyfNbfFsHWWiHWbdnCX8G5WNhhrZDamg4dw0NnsrXYPHZDI5Zw1mmbWAn2hINmwejklrJmckHDX/NFE2SXIT+DAuuoBVEpe+vrQZZkAiYVo/Rmb5qWAT6yEMQ2UG+GTF6KbI3Kc9pG3rChqSFnZyfZzyjQil9YfTY3c1aWKmjEEqyYbRNLkDnaQnfuuKqJRHwjwceDtAo7bBdmEdyAVbsbJznskaCTHiXVSnjz9Xqr/zMvdEawGLTZd44YGCPVpHevAz3aMpsEb8jL3SmMkaaug6bQ12ppSqxEew9ZKOhDVlJ9M8MJGqur8A24jbE9T7g/NqLn2R9sHNdcOkbwrev2T7ztesuNHq0EG1+qF+KjyVI4Y3+wcYSwpofRMsgkHDuyk51DHyp6i+OBgXXS1FH8EzGgn5TLHSKlEsaucE4/ZqVnB7E01aX2UdBvzz8HrGsOrZd6QgxaZ+WtKAjcW4oqHSt6CjKB+9idZ+UnTbZ7pAOj9zaf7g13ssKi2oCPeSx5HsF1J26JUFuUjoHEM9ZYKsUbppg2V7OKTPXUnRZFcNCHODMveKkCLcdi/FrYQ6y4eFSynXb6E3sj5QGnAayiYpdSpo0Mul/dZKNXc0Rxbsjp9iDe9EliFNjwxW97b7ZNNo3UoMDymZUez3I9LnlXKhDw7X/FKBPyOe8uQkXSeA84u6ON0bzRrI9Wv9PjcCn68DhhprB28m9Plkd0kARvGNFAviEJ77kHHvwhnkvtXpc9SGRRSpXWnEiLAKsMsZgR2B5iwQk1AXjmxSRVSvYu98m7FTVhk+/duk/OmjheNepsGvNB+/qldQFVcO4hh24Ok+t6uTmZw55L1nvsyvRYecghn2HyaJx+kp74U2bp5Wg/uBjzKzZ1PCp0qgnr6b04XgxFWmmWfVhyZ5L0U0GlrAa2sx/My6BXPHYRCwZ9uN/kciOc3prf22t0qi4zwqmJl1dZJ8nRUOpgqfBZiyJbNv1u80nCENRjXKp67O2z8cSUWa3eM3Hq+LpBR5Eubrt4uoEhVv1UEysDosPzadqmKrrzQNE2+NXwlq4rXS1NNk+pBu0qIE0kma8JDLGmZXpiBR3hxet1P7Rdy34socXcx2yXT3tMz4zEorXTMyOx/CbJlrIrrEYtTRVYi5YNvKpPRK4i3rO9t9yOklZOG9BaQXJixTT53SvWWpCL/wQMsWh9tExIrN5Svy/K5myQjYpz8tjHvZbcXo2O+OnWsMsZTTbh0nmgfB/AwaPtxvoD9G+WxXe2/Tbko1a3mMuNWPL8r++eFftmYY6WeMlonVgdRj1ojXe8LifO5bBi6fLGkT769jek98PF0mDer4RUESthmM/ynDmbvnNtpA390nTBVdN9fXRDvmzo1lWUk+HJ1gTSBirxshRD4jXahz+fmib0KeAgUq4KV3dwIe8Zk7jhN/mzA9SZUr4GD60SK3QuJ6IbUl6+d2pcLljz/ex5tir+tSTtTOORxG5iuU3oRT1X32nF9Z1y5IUcAp5qe6YOxfmsfzWfGXHH/qHTvz/M7M0SH/fXtJY8Wk4aOH7uEhtklp6vqSjAitFq91IeZiNDdSynfUFFj3KtBmoetAqNkklul1sPM1ujKc3Og7SLzcdqkTVCDNuOV2nvIQyxPN+TqDn8bwnfrfK+RuGCSejzh1S3/cxcV78U7CSW37+zuEsGAe+Rn0MZ6cluNFnZXpblzcQymWRBMjzFGJD/3KYM6O7Yjmp4irpwCjxgzYrRuu/ydtSyx5KDjAL3qPu2h1jCobumz+wlOHojGGJFsBYxXdu6bkJfV4XTFYlic8wimdifno1pYu0xcaP2Dkdvz0nq+3JHulJM0frCWcXpJLKojK74qx0PiIF9xNokveoh2O2/qD+HURixp5A8Wiw+M5D4GteCyzXpSh4fMiqeR63Hw3uY3gd9auC/fWS34twBt3FGFvpATTKcctlHLP7MvbMq3r9ueuDZ03QJfdjQU0CaLOvYephrVUR3KjwoYuUINyv0BS1wc2trHLzBUH5A7M/L84x3JBn5rMMeYlneM3FXuwENKbw9qgbUcpT86AQHxtllkg6dxmvrCm/owU0/JvGR4H6qo05lyEUzFYtGqCUjdQNDw+7ULmLVDkeVXM7HwTqfze464pNVqvh1kNypH4aJZcz7tMviw4LjjynoN5lIqcMWWJDzXHXJb1QnlodufxjeM+dKzja3njERbKHUcsMqiPpavDvnSj5kWpn1re3nw8EOYnlsM31wY0vKoqlhlMbznWDBgBCM1821hZPWIWjZFrHOOHi7VIk3zwfyMask9RbcNRdtrF3UPjXVmDINNwd2EYus4XbxyRH6yjN3K+dDn7Kzl+8cSUONjzKFvIUn+IFSaI2hH/PsGHaREfJUWI1oxNKtsV0WoXM+v6esp75i6uHfdcZYKFriuoxy3cQ8xJF8sm3YQSzB0IaCMoJYbsqUzVS960LLxDP2n1RX034DmPuPPu6H0ugVWwlRqdd1jewuaKVyPVhREKO7pC2IjPWQYR5ojVhezZutHpsvXKt0jDdzU60cx/5IlILimjGju8SxhDcnaysxkp8PlJmwhrHJ3KnPpzG8nwiNWJp6hXtzNaExa7+wESk7NjHRNWXwHS+au4eT34fWEVRBWE7aJpbmusWl8/ZVba6MH8tciDtSiUtw5leZre/oFvG1uYDa0eWMw/NEagKrqHTo9i27X5YxtrPEALESvSkztJ8ZJbv+aqIxcz+g7tuEWKVShMVlUi82BB4eyPyvGXqqvzBT40O+yVV8g2/ySqrKTFjIcAhAu/W2cGqDKrHOat+NmTeINSxSVpgW3scAQnD7rj+wtOZ95RDphpfa6uCNsdDpn239xlBuuMoOXo/uIPpMHuZebROLmId3P6/KEC3fxtMX8g1OvMgSoj99aF+bvRcmlqqhUF4vTvidmUBiIjObzt+nJzOW8fFqoqEpt5e6bxmx3L412e3VH0YNWw+V9mrRklJWz/UR36oVnU8VH9Drz3aMFD/qGVOSEGuqNikEUsbdZRhbpsBf4VuSntqjbeD7zFDBB6cjSlpe6GPEOmUKaNgCD7iFNZlRyUXUr/9T6jdnm1h70bcVlDjxVyY4EOnhz3g6jTGZhKzckhFJ6wEG/VFyAyCitM+Sb1l7UcEOmdVRAoaiFGO25aKlPtFSFlH3LSHWJnFta1wD5Qkl+T1+YULvk1141zPTTRvVsAkONWYATpuTjfhFiKVbEa2kS7JivZMwSty7riDDbG3aas6di9FOZnpl+x9BIgc2VX+XRck4k4DWff534mJ/xET+2qhom1iLfwKthzGdHaT3eqqB7VP6iivSpcuyd7OFyjJ88+FHJFFIX4239FuZOVFYEFuYycRYXp+mk8O01D+1FEMFVEIsj/tU3cAVPncmMlNJtLVtUhN6XcnrAsfslAlTZ604qf1clZnQcFbeiV/SMZbQ+KkZzne20wVDWSIlw8SN3BY9WhNbnaJT57L9EWI5wRpaFAPXpWQVjKPu1cCcRO5LyDhN8cSOxXvJofzBAC2CCletqxhWHKQKc/4/aBcCuoO0E3iBOgnwqK+6DGQmNcbhMQLrO3KBns6I/yrrydojMkQzIrE86UfxHRl1JjCS4BL8VVCgbZOfCblut3nHR7XQw/Y7Sxj3ARxq5CziKy+j62FiGRvnZUxJ1kcgiu407jzzAzVs7mnNeS76jEasPWrVghdhEDaPCFaWWRbs41ydPZW9QUXqZ/BSh9BN6NltDElj7JxoPwHcoiKfITR00/fPqsbahL+44z4tVJGF3gFM4X/FHZg67po7Ewuz8D6pF9dEp17UfXPEcntE1Tyh6TnfZq5O5hJSxXy6nORBRsUzV7xZvaGWeOTdRDunuMBXZZyDIWJVMcYhNuDFRaYPEuQqhU4y9Mloj4XurN8fjVhwHNk4oFFxMf7UFsK38Qd1K9qCNe95Oe0G2j5eEwf1p9JcDZlcDX4zbWgx6UNwku7L1IkRfCXpe60JdPJn1h42EQMhsOsRI6i0yvSC9H1zxGIsBY3xnfFP1mi0+fOhfwf3JfmMcfUDfd+H1hOV3SzUyCg4B2TCciBiXTO+pjAlGT+vrYl9fTKdZuhAFqIlIOWZVnRiwXH40z6UiBVCR0BIBJzqaY9b6930zPZyxLpNX6A6QjBiPsNNmBDXyvDfpMufjVM7WJKWXFBey+mtC+0zDYH9bYJwsj8oxHhhcffSi6tiQiowFE8sxsaqqCFJqMD0c4upA8dd6rN35drcuSvnX1BrN1WsIhRxgL6y+Uz6VebhitoJtBYFIhYlnXpMlxtODbqtB6jThCd9/ZTNBL3d2Eu3QhGLeLrGp3F90KcAP0j0MbQjozXM3jiVxArySsw1v4aTB72SVaf2kHgqLUz3CSHId/V9h+7YKZj+7Q+hilKEO04ld+QuiouBAhbg18GG+6K8JKs/T8qFFU8sJkjkQiqDWcDTkZ3nX2YFATQk/vDpY0fa1aXfvm6MLWMBsSp9CYhY8cZXar8cO9BQdcg9wFh90DI2irRtqOSizErDIBZxSIzDdTzEH69DsigUXa4i2E+sxCML+0ujJGj3w/it0jZDEuNlbcTWfybMCRXtK9bYt8FEugVeLY/XhUJLXnZb72LcjiZXo+wcOWIx4zGjqsUKKPVJfTEj7+BxHAqgiXWLz6SGD0lI4wdU1RzsjypcY/r8BsZq8CPGEwilWeNPJdehN4yM6eG/OIkjViG8GLyvEotfmRDYSazaN02cYyCoik1/0ldXUxXsCV4UAfiYzC1v6KeqjDbME6okPd23NklHEHwIjanE+TKmPHiqPiODKckjR6wUpuo8Koc92FZdLZe0YUb/kfjUaWJN4jOpPZq/WJU2rc7BeVYki+duj/QX4TuZU56liMWQlpZiMD6dieQdHVd54k9kN4FdlNVXp0JOQKHCLmKN/txqEHEtZiNzGEVcloyTqRRhuYex+DpJXwIjI6CF7PS7YCIjQ1mEI+48bgilv6Ky8AFz3wyx2EBhtIOWK0zOCpx20VbsCHdR75m+GWF3SXv+4COYsINmDm7jkt8DurUxTpqr5fHia5sRi/axxQSANI50yLaBvJJr+HMFQvJi+uYj8v5+OLxUrl+R9o09xGpjw8OCdgzQgk6chadqqZwZex2O0eX3rEW3GbFol7ZFOYFDqBXNFYR61FlHkCpNHcDcN0MsVjeADsfGMhifME9glFQK9/tn2Km2X7ELy1WQB00sIdwbrQiaLFSln886PjRj08sGKzfMlZiDmxGLlpH60pwgokZ00EAE3WSyIGEJxuRl7y92CBjfG42WJ6A9xLJIonGwCFT1w9wY0ytkze2ma77SOjK+aO7UT07psN/QnFjMWdcL7nlZd71RrDZVVOUGM4xwxGJVfOkRi3XYjHzUzqEt8IteUUfGKGYFsBry2EvlCovZcCrzH6Eq/Xx8zMP8DNknVXenbq0gnR5K74NpO3zSHdI8JD2RLQ+xmf9UdUTrSmanQbNA96kkOgy0g1huzGqle9eRVSLc3rjALp0090Q/MremJCzRvtRnooaglb0uDODsPs2Ixfh0ucfW4USkHH5g5hNVPLqevW+GWElMdXqNxdwg2i+WpOetYsaBaiitshMsGNJb3SXRyw7+TFggliRYgrJVGdFNqEdA/2aYDNrAyTjq9XtK5pVpybACcUdUFC3Vo1S9wpTG6rz73bLyd2q5g7CGqqwVWiGWtupjxitn3WaICc/4pproxOwaD1INjmFkcH0thqB+Cqe+a0osOoy0EAfafFvm4sO4otU8bTIBQDhiseHdKfennB/ZHhB+RX1tRNtQMfqxgl8gq8SiX3644P+edm2jXHWseMdhR6fylaRtMxn0lv6unmqIbC5oKxeXUzBC/40/9txFKbauLaVJpSFHLFp+o079zLqJOlANotdd8dq7Y+h20li6+zuxJi77jYU+e8DFEqs5nUEfc7vwi1pGpEyjPzdrqmLDAozJD0csNqYpvVNgQynlgrH0IQ9zJ3/SBYWoeVaJlZuuOpDPpaNpI7EKHyL1bg9rvlHo43omg3nPuu6GvkSOXqINDK47YMmaWrIyoky9T/br7tX/RbratdFytzLkiEWHtSbE8qOXTUwoNvq3qi9AWQlQou693pkbs5uW0XbE/rzPHFrcwMySjNhbCGUl1YEG8Xe4lYa2O2djQ3DEasG2YTRRgdEP6A/h9/T3i0yb9MFuUWbQhDaIxWhGVuO3lP2pTCTvYIS5AHxk3QsLXZRZ2wfR2/c7enJJL4wKMbBQbfIxQkn1rEI+qzL32r8c29dQ2x95OFWJQ7fLEIt+GOTs/xJ9JYzq5Pt0jh7FgQljs1eXfaHFH63TGKhLngRVBXrDxC6/6HOS5Xy1F0ACZ+HHq4W9YUO/5WRV6d1Y5fKnegbzY0Iina/p76xnLSZW20HIgjaPEYjFmj19zWaG0gRAkmUuHIuvmQn29VNoK00XZR8OPRhvlDeRKjCt04sLsr6hTXCi2U0+TZS+WuIxIAP2XS/GaVfgLjwHmlisagqtB9iJreQ5Vxo4oBi/4db2UNwaLSdnU3yBaWWDNu8OYoRySIODYSBrlceE6+QD+tKqsgKxuJBQPzKZp+msPyD3Awey5T5CyAhi4USXZIlF22VGm7rtsh9M6/RzIsfhtEgnH1uzD32RmqVxIVYGRD8bSUg+2U6cJhb7uhmvi0wwu+tjgRzvsjsDD+2Xw6k388RiNgoAVCe+9JYwy5khaJXGyGE5tzbxVFZfTlGf/gULGzjm9EpZT9IrzSjmAATH5OH1p6/w7SkIRXNRNYVfdMEaTJFf6Kw08ELKEIveI2M1qxi6t0B2pbCJzjuvpTJ00yqSQ2Y+VAmC6OCAjtHDvm5GFZXSPYqUmL5qmMyMstrx7lhOwCoQy+8A00r4zD45drHGCCvxYFiTTmIVstkD6wlsHq0MLHpv5DwwuFCHPmx8Oqw4wXs5DRSfqVd/lNGasz9g7Z1K0r978xjddoMmViTdLY6px2j/cAsTpnQxLbWs5PBH3VftE3M6ihdEB//jQuzRinsL9NQ9soATOqiYvLCGphTMalpLiAXdUqw1ClwHkh8ZI5gIZx1EMJu7WkxWoXAqSzxqE36cOVVfmxGcVYBrBLpUXjfffx/XXvN4nK7Mx93oci3YUvRjbGQW8dZ+0MQaRHeL52o2KHgDtiqju60P6OxvHUPdM0aJ66CnUACt4tyVzaInKF3Rcbbcil+HsSy3aMIufsCSEEt6HzpyapowrNX9CdrfOBfdnJGcMFGtJ0Mebwhuc3xn/jNj0I7LwjoDa952E8zN+1FHWJYZ6i7zrhOn/H2H7ZVRX7sBXxU0sRhZKLElYmw+fRkFCdaeqKq2imB+FBj1tKxefM7HEt8GtAkQtyNidAvIARVvgi+B/kr1p7qD71MkVlQX05A9BRsYI1MbNivfVe1WI9ZxI3cYsmbS9M6YoE3dRbmT1JWKDD/hNyL6QynQ6zpW3vBbc087SyuI5hsmriJrTMsKt9eLLyaVMO7KUp59FifRY2CPbvJRShhRnLBb38EJ1sv6coiPJC/TVEqg8yuzecyJ9kcohYv0PVa2iHdVFa9+1U6qxYcmECuXOr0Er2Vd6bg8e7IjhirnyccbG7tsQkKNofM2i+H0wu41zFGQKJ3sY0ekqoL2A3NQZBXuC6cqT0G2enXdPW3pWqOj0si26TRb5Hu6T87ePcV2EHnr0InVQYg/EnYzgg+T67tdlYl5XOJndtc2ynSPrFF5TwSuxqkEtxoqUIe/GgjHMyVYiz3W/Qo6HGbXso9jKsiCA3THpo9O2pbXV9SN5Yml/cQqK3cbmbikRJ/nefLkuTz36gvBg9S3kv6sAJlj357GpwaM4kfuZHM1Jd75m39LWYRXHtWVWTpImDGc9QOMKoLe3AorKv32QCNWG5ni1KeRUfx9hG8cP+bfZQfEXyQAMxdVR0qVjIoywEr3Gjhh3hPxcrhR82Pa5w2nPV/wF1bwDfopP7K3ZCELi75QxhbdfiGP2CtHLP3AgNf7ksBaPKFawjN1h3CkjDPv8swaZuLfB0z/h09BB7UhEn1KCr67CkFYQeKKqvVQ9dFKnCFOkXrJsBsaseQxJI/ALVavWAAyxuVC61LinbeYhYu7EImq0l6+vfA+2hHFRSE2vXs/Zt1+Aq8qEmryxRT4H3mh1+4kcQzIEstwteXbZ76tGcHza0l/GBVviGHPpwijtgrBtfc+6Z4kujw/h6jsd0sxY6KCjXhRKL3Q73BnRWRZvD5TKqERS35d4yG8b37BlY8Id98OcirKoC+9BWOG7Jz8tVSSGbW3J692mc34l6ptYikbQQlb8L1CjlifMY+iYNUGOZbMj5FUUuEhdyVYz1v5RVh4B1CXeYcDGvijeAhbSmb1dqU4k3ME1fRwsYmjCfCDqki5QZYZjbNkwkdlDWN+03ZAIxZvnEuaVnYSlkWyHAUB9yJUVXsKeN5jxuXzdG/l6ZxN/LXIA6Hhc7bGtmMjauuFPfx5PwNpLHeGWFLPJFPq7k0523Cq9IT3obBd8X2whfycPI4yv4ecUSZzp+tFsdnIm5wbmrCUCMipjIad2ak/RcswiQvAms30I4qFYq6yfMFZI2VZRK7/0tCIFdPj3cq5WTzbRuw1nsrO4QoPxDW5jbErXifvp1KCmS1PCNXUUshDHlASH7/UlmbRME4PW1pRVK4oDW5CE+sNa5349q31zrobvL2T5e0DFJkbfb2KUqLqMEIfojruQwmed9b35R70rENyQ5fQIwsMXtY/ToRTsdj7RoH+f5Urfr02V2FNSkfqBxjcefxDStAZcn5pRbbfigtS1HVB8XdPcNeU+9M8rxaryZ7ARnENuPjeLr+11Wxc/qaX8Unqeor60XMLdMqWWAwzNz9e8i7XkgNRYSvFgzLPa2jKrECZhz2WWPyhrgzdp11uwZ5v+60pf17ZOT6ftMOLb7zS/h/H58kzfZiQYQ8qNRygVH5+baQh8rz4/ZUJPKMMRLzY18Nn0a57s3ckplG0pZeEfRGzhs9eoSn2BVZ/Zx/N5dB/epKVlvuQa9pwEJdjYgNnBb2azeZ89pb8Mc9OlPNkuyym+ugB5ZY70+iVcjWCZEX8PdGZBSceqUy1c8pstz5bfns0sSJtSPJ1jp6zGro7y8P+UGxlF0+4kDe5Nn8coqDQr5tu5M1l3at52uNL9kW70q95q3wv8tikKWaNZSWsJYexE17j7WV2pCLGXwYDL9BlTDObS5ll5lOaIZZnKqLtTjdpMBuZmFi8vI8VfA6Q8cBf1CjB4ASkS3rKKkth7ng+qyPzEis3944LsgdE11LBLOGssMM7NsVmBOGpjtiQVZB5iSUIEDk9+K4yIsiZxRPLr7yZSqoAQfk+GwSZl1idhZd8lsl/W0oEKbM4Yv1iVXWQRT5Jc9mAmZlYogjbhfZCk2DiHkfGLIZYFkPWduKWz0TnafJjVA1pF2XTsZB5iVVC8pa7anotfrO7S7IxorcKTeWkbfbv6SXfUSUYIRcvHX+8VHa6rSDh9d9ppkTmJVYV2WsuOj45EnrOGWXNtZDLGL4p2mCVxGJCCOSMoEI7DOuzMD8vP02nYPYZHpmXWEwEa4Y4VkhFMILziEAT62+9VAGpZD3iGKN5Hi8RGGcDZmpi/SIQxm4UHMzIJmhiUQIwk3i+d+iWDrzWW8zEyMTEYtxxphb+2yhDUZpYtO/FnAdlZlCMZ0ghCFM2CDIzsarE2ybQs/1CXGUN/fSGGKcgjGVCwZMDm8+Jo9VIqzBniX/9d3ebyZCZiQVbWHWNqiB6uif0bG+Wq/uoZIgVKwToBK6d6tdtlfORs/PkWqz9zIbspbsZMjWx4Ba5oq+GB1ir3k+qOwkoC/6mjBujOma7AgGzsmUNpsjcxIIdrHgJr6gFGvOQxasDVEBaZ9Y/lqW5lYhyBtwbCNZg2dCRyYkFQyaaTIez/jakBXK9/Ue6pMAZPGdbtXy4zarmvILgx5KIE9nQkdmJhVbTYgDA8JynWPnSsvwsqtdqcMNYkjtLjA099/vUMpXelz5wTKo8nw0dmZ9YEAYNO0Cft2zY21xiYm0NMmIhWLy2DH7nh900cQv3n5xy1dx5bDY0OAKxEGrPKD7Kp5nP4PJ5Y20X5vHEhFgaCpX9OVeuh7ly/Rn36u59sgochVivhDw2iJWN1CObWBARS/Cxm41XRDaxICJWGvhGzAaDbGLBbGK9DmQTCyLb/mxipTWyiQVR6MRsYqU1sokFEbFED7PZeDVkEwsiYgm+urLxisgmloIPA7MtmtMa2cTKxmtBNrGy8Vrwf5eUKI/ZVoKOAAAAAElFTkSuQmCC" alt="Suburban Lawn &amp; Garden"></a>
-      <div class="pilot-location"><strong>Lenexa Plant Finder Pilot</strong></div>
+      <div class="pilot-location"><strong>Plant Finder</strong><span class="pilot-store">Lenexa</span></div>
       <div class="hero-actions">
         <div class="view-tabs-shell">
           <div class="view-tabs" role="tablist" aria-label="App views">
@@ -2984,7 +3159,7 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
     <section id="finderView" class="app-view" hidden>
       <section class="controls-wrap">
         <div class="status-note">
-          Colored triangles on the map match the flags you’ll see in the field. Search for a plant to see where it is and which flag to follow.</div>
+          Every colored triangle on the map is a real flag in the nursery. Search for a plant, or tap a flag to see everything growing there.</div>
 
         <div class="finder-toolbar">
           <div class="finder-field">
@@ -3030,18 +3205,14 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
       <div class="finder-layout">
         <section class="panel">
           <h2>Nursery results</h2>
-          <p class="panel-lead">Choose a result for directions from the back of the store, where the kiosk is.</p>
+          <p class="panel-lead">Choose a plant to see where it grows and how to get there.</p>
           <div class="finder-results" id="finderResults"></div>
         </section>
 
         <div class="map-shell">
           <section class="panel">
-            <h2>Overview map</h2>
-            <details class="legend-disclosure" id="legendDisclosure" open>
-              <summary>Field flag legend</summary>
-              <div class="flag-legend" id="flagLegend"></div>
-              <p class="map-help">Tap a result or a section of the map to highlight it.</p>
-            </details>
+            <div class="map-head"><h2>Nursery map</h2><span class="map-store-badge">Lenexa</span></div>
+            <p class="map-head-lead">Every flag in the field, mapped. Tap one to see what grows there.</p>
 
             <div class="mobile-map-tools" id="mobileMapTools" aria-label="Mobile map jump controls">
               <button type="button" class="location-btn" data-map-focus="left">Left yard</button>
@@ -3061,6 +3232,12 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
             </div>
 
             <p class="map-caption" id="overviewMapCaption">The full nursery stays visible while the selected destination stays highlighted.</p>
+            <details class="legend-disclosure" id="legendDisclosure" open>
+              <summary>Field flags</summary>
+              <div class="flag-nav" id="flagLegend"></div>
+              <div class="flag-panel" id="flagPanel" hidden></div>
+              <p class="map-help">Tap a flag, here or on the map, to see the plants at that flag.</p>
+            </details>
 
             <p class="map-help mobile-swipe-note">Swipe the map horizontally on mobile. Use the quick jump buttons if you want to move straight to hoop houses or perennials.</p>
 
@@ -3071,7 +3248,7 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
               <button type="button" class="location-btn" data-zone-jump="house8">Dogwoods</button>
             </div>
 
-            <p class="map-help">You are here: you'll head out to the nursery from the <strong>back of the store</strong>, at the bottom of the map. Hoop houses are on the right. Ball &amp; Burlap trees are at the top. Bulk goods and rock yard are left.</p>
+            <p class="map-help">The red marker is the kiosk on the main aisle. Walk to the <strong>back of the store</strong> and out the back doors to the nursery. Hoop houses are on the right. Ball &amp; Burlap trees are at the top. Bulk goods and rock yard are left.</p>
           </section>
 
           <section class="panel">
@@ -3133,13 +3310,19 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
             </section>
             <section class="panel" id="kioskMapPanel">
               <h2>Map view</h2>
-              <p class="kiosk-lead">Your destination is highlighted on the map.</p>
+              <p class="kiosk-lead">Your plant’s spot lights up on the map.</p>
               <div class="you-are-here-note">
                 <span class="you-are-here-pill">●</span>
-                <div><strong>You are here:</strong> the kiosk at the <strong>back of the store</strong>, just before the patio and trees.</div>
+                <div id="kioskHereNote"><strong>You are here:</strong> the kiosk <strong>near the front of the store</strong>, on the main aisle.</div>
               </div>
               <div class="map-board kiosk-map-board" id="kioskMapBoard"></div>
               <p class="map-caption" id="kioskMapCaption">Select a result to highlight its area on the nursery map.</p>
+              <details class="legend-disclosure kiosk-flag-index" id="kioskFlagDisclosure" open>
+                <summary>Field flags</summary>
+                <div class="flag-nav" id="kioskFlagIndex"></div>
+                <div class="flag-panel" id="kioskFlagPanel" hidden></div>
+                <p class="map-help">Tap a flag, here or on the map, to see the plants at that flag.</p>
+              </details>
               <div class="detail-actions">
                 <button type="button" class="location-btn primary" id="kioskOpenLargeMap" hidden>Open larger map</button>
               </div>
@@ -4281,13 +4464,13 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
             }
           </div>
           <div class="card-body">
-            <h3 class="card-title">${plant.name || "Unnamed Plant"}</h3>
-            ${plant.genus ? `<div class="subline"><em>${plant.genus}</em></div>` : ""}
+            <h3 class="card-title">${escapeHtml(niceName(splitSize(plant.name || "Unnamed Plant").base))}</h3>
+            ${plant.genus && normalizeText(plant.genus.split(" ")[0]) !== normalizeText(String(plant.name || "").split(" ")[0]) ? `<div class="subline"><em>${escapeHtml(plant.genus)}</em></div>` : ""}
             ${where.locationLabel ? `<div class="card-where">${whereFlag ? `<span class="mini-flag" style="--flag:${whereFlag}"></span>` : `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`}<span>${escapeHtml(where.locationLabel)}${where.flagColor ? ` · ${titleCase(where.flagColor)} flag` : ""}</span></div>` : ""}
             <div class="tag-row">
               <span class="tag green">${exposure}</span>
-              <span class="tag">${getPlantGroup(plant)}</span>
-              ${plant.size ? `<span class="tag">${plant.size}</span>` : ""}
+              ${/^perennials\s*-\s*(sun|shade)$/i.test(getPlantGroup(plant) || "") ? "" : `<span class="tag">${getPlantGroup(plant)}</span>`}
+              ${(splitSize(plant.name || "").size || plant.size) ? `<span class="tag size-tag">${escapeHtml(splitSize(plant.name || "").size || plant.size)}</span>` : ""}
             </div>
             <div class="details">
               ${(plant.height || plant.width) ? `Mature size: ${plant.height || "—"} × ${plant.width || "—"}` : ""}
@@ -4602,22 +4785,183 @@ function renderDefinitions() {
       `).join("");
     }
 
-    function renderFlagLegend() {
-      const orderedColors = [];
-      MAP_FLAG_MARKERS.forEach(marker => {
-        if (!orderedColors.includes(marker.color)) orderedColors.push(marker.color);
-      });
-
-      els.flagLegend.innerHTML = `
-        <span class="flag-chip flag-chip-note">Field flags</span>
-        ${orderedColors.map(color => `
-          <span class="flag-chip">
-            <span class="mini-flag ${color === "white" ? "white" : ""}" style="--flag:${FLAG_COLORS[color] || color}"></span>
-            ${titleCase(color)} flag
-          </span>
-        `).join("")}
-      `;
+    const FLAG_INDEX_PREVIEW = 24;
+    const FLAG_PLACES = {
+      "flag-entry-magenta": "Flowering trees · Ball & Burlap D",
+      "flag-top-black": "Conifers & evergreens · Ball & Burlap",
+      "flag-container-brown": "Shade & deciduous trees · Ball & Burlap D",
+      "flag-house8-purple": "Ornamental trees · Hoop Houses 6–8",
+      "flag-center-green": "Evergreen shrubs · Shrub Field",
+      "flag-house6-yellow": "Flowering shrubs · Shrub Field",
+      "flag-evergreen-white": "Evergreen strip",
+      "flag-evergreen-charcoal": "Evergreen strip",
+      "flag-lower-blue": "Japanese maples & upright conifers",
+      "flag-lower-pink": "Evergreens · Shrub Field",
+      "flag-lower-orange": "Sun perennials · Sun Perennial Field",
+      "flag-lower-teal": "Boxwood · Shrub Field",
+      "flag-store-lime": "Shade perennials · inside the store",
+      "flag-roses-red": "Roses & ornamental grasses"
+    };
+    const SIZE_RE = /\s+((?:#\s?\d+)|(?:\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?\s*(?:g|gal|gallon|qt|quart|"|in|inch|'|ft|cal|mm))|(?:b&b|bb|bareroot|br))\.?$/i;
+    function splitSize(name) {
+      let base = String(name || "").trim(), sizes = [], m;
+      while ((m = base.match(SIZE_RE))) { sizes.unshift(m[1].replace(/\s+/g, "")); base = base.slice(0, m.index).trim(); }
+      return { base, size: sizes.join(" ") };
     }
+    function niceName(name) {
+      const t = String(name || "");
+      if (t === t.toUpperCase() && /[A-Z]{3}/.test(t)) {
+        return t.toLowerCase().replace(/(^|[\s,(&-])([a-z])/g, (all, pre, ch) => pre + ch.toUpperCase());
+      }
+      return t;
+    }
+    let flagIndexCache = null;
+    function flagIndexData() {
+      const items = getFinderItems();
+      if (flagIndexCache && flagIndexCache.n === items.length) return flagIndexCache.groups;
+      const groups = new Map(MAP_FLAG_MARKERS.map(m => [m.id, { marker: m, items: [], plants: [] }]));
+      items.forEach(item => {
+        const fid = resolveFinderFlagId(item);
+        const g = fid && groups.get(fid);
+        if (g) g.items.push(item);
+      });
+      groups.forEach((g, id) => {
+        const byBase = new Map();
+        g.items.forEach(item => {
+          const { base, size } = splitSize(item.name);
+          const key = normalizeText(base);
+          if (!byBase.has(key)) byBase.set(key, { name: niceName(base), sizes: [] });
+          byBase.get(key).sizes.push({ id: item.id, size });
+        });
+        const sortKey = n => n.replace(/^[^A-Za-z0-9]+/, "").toLowerCase();
+        g.plants = Array.from(byBase.values()).sort((x, y) => sortKey(x.name).localeCompare(sortKey(y.name)));
+        g.plants.forEach(p => p.sizes.sort((x, y) => (parseFloat(x.size) || 0) - (parseFloat(y.size) || 0)));
+        g.place = FLAG_PLACES[id] || "";
+      });
+      flagIndexCache = { n: items.length, groups };
+      return groups;
+    }
+    function flagPanelFor(nav) { return nav && nav.id === "kioskFlagIndex" ? document.getElementById("kioskFlagPanel") : document.getElementById("flagPanel"); }
+    function renderFlagIndex(container) {
+      if (!container) return;
+      const groups = flagIndexData();
+      container.innerHTML = MAP_FLAG_MARKERS.filter(m => groups.get(m.id).plants.length).map(m => {
+        const g = groups.get(m.id);
+        const color = FLAG_COLORS[m.color] || m.color;
+        return `<button type="button" class="flag-chip flag-nav-chip" data-flag-nav="${m.id}" aria-expanded="false" style="--flag:${color}" title="${escapeHtml(g.place)}">
+            <span class="mini-flag ${m.color === "white" ? "white" : ""}" style="--flag:${color}"></span>
+            <span class="flag-chip-name">${titleCase(m.color)}</span>
+            <span class="flag-chip-count">${g.plants.length}</span>
+            <span class="flag-plus" aria-hidden="true"></span>
+          </button>`;
+      }).join("");
+      const panel = flagPanelFor(container);
+      if (panel && !panel.hidden && panel.dataset.flagId) showFlagPanel(container, panel.dataset.flagId, false, false);
+    }
+    function flagPlantListHtml(g, all, filter) {
+      const q = normalizeText(filter || "");
+      const matches = q ? g.plants.filter(p => normalizeText(p.name).includes(q)) : g.plants;
+      const list = (all || q) ? matches : matches.slice(0, FLAG_INDEX_PREVIEW);
+      const more = matches.length - list.length;
+      if (!matches.length) return `<p class="flag-empty-note">No plants at this flag match “${escapeHtml(filter)}”.</p>`;
+      return `<ul class="flag-index-list">${list.map(p => `
+          <li class="flag-plant">
+            <button type="button" class="flag-index-item" data-item-id="${escapeHtml(p.sizes[0].id)}">${escapeHtml(p.name)}</button>
+            ${p.sizes.some(sz => sz.size) ? `<span class="flag-sizes">${p.sizes.filter(sz => sz.size).map(sz => `<button type="button" class="flag-size" data-item-id="${escapeHtml(sz.id)}">${escapeHtml(sz.size)}</button>`).join("")}</span>` : ""}
+          </li>`).join("")}</ul>
+        ${more > 0 ? `<button type="button" class="flag-index-more" data-flag-id="${g.marker.id}">Show all ${matches.length} plants</button>` : ""}`;
+    }
+    function showFlagPanel(nav, flagId, all = false, scroll = true) {
+      const panel = flagPanelFor(nav);
+      const g = flagIndexData().get(flagId);
+      if (!panel || !g) return;
+      const m = g.marker;
+      const color = FLAG_COLORS[m.color] || m.color;
+      const sizeCount = g.items.length;
+      panel.dataset.flagId = flagId;
+      panel.style.setProperty("--flag", color);
+      panel.innerHTML = `
+        <div class="flag-panel-head">
+          <span class="flag-panel-swatch ${m.color === "white" ? "white" : ""}" style="--flag:${color}"></span>
+          <div class="flag-panel-title">
+            <strong>${titleCase(m.color)} flag</strong>
+            <span class="flag-panel-place">${escapeHtml(g.place)}</span>
+          </div>
+          <span class="flag-panel-count"><b>${g.plants.length}</b> plant${g.plants.length === 1 ? "" : "s"}${sizeCount > g.plants.length ? ` · ${sizeCount} sizes` : ""}</span>
+          <button type="button" class="flag-panel-close" aria-label="Close list">Close</button>
+        </div>
+        ${g.plants.length > 12 ? `<label class="flag-filter"><span class="sr-only">Filter plants at this flag</span><input type="search" class="flag-filter-input" placeholder="Filter ${g.plants.length} plants at this flag…" autocomplete="off"></label>` : ""}
+        <div class="flag-panel-body">${flagPlantListHtml(g, all, "")}</div>`;
+      panel.hidden = false;
+      panel.classList.remove("reveal"); void panel.offsetWidth; panel.classList.add("reveal");
+      nav.querySelectorAll(".flag-nav-chip").forEach(c => {
+        const on = c.dataset.flagNav === flagId;
+        c.classList.toggle("open", on); c.setAttribute("aria-expanded", on ? "true" : "false");
+      });
+      highlightMapFlag(flagId);
+      if (scroll) requestAnimationFrame(() => nav.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+    document.addEventListener("input", e => {
+      if (!e.target.matches || !e.target.matches(".flag-filter-input")) return;
+      const panel = e.target.closest(".flag-panel");
+      const g = flagIndexData().get(panel.dataset.flagId);
+      if (g) panel.querySelector(".flag-panel-body").innerHTML = flagPlantListHtml(g, false, e.target.value);
+    });
+    function renderFlagLegend() {
+      renderFlagIndex(els.flagLegend);
+      renderFlagIndex(document.getElementById("kioskFlagIndex"));
+    }
+    function highlightMapFlag(flagId) {
+      document.querySelectorAll(".map-fixed-flag.nav-active").forEach(f => f.classList.remove("nav-active"));
+      if (flagId) document.querySelectorAll(`.map-fixed-flag[data-flag-id="${flagId}"]`).forEach(f => f.classList.add("nav-active"));
+    }
+    function closeFlagPanel(nav) {
+      const panel = flagPanelFor(nav);
+      if (panel) { panel.hidden = true; panel.dataset.flagId = ""; }
+      nav?.querySelectorAll(".flag-nav-chip").forEach(c => { c.classList.remove("open"); c.setAttribute("aria-expanded", "false"); });
+      highlightMapFlag("");
+    }
+    function openFlagIndex(flagId) {
+      const inKiosk = state.view === "kiosk";
+      const nav = inKiosk ? document.getElementById("kioskFlagIndex") : els.flagLegend;
+      const disclosure = inKiosk ? document.getElementById("kioskFlagDisclosure") : document.getElementById("legendDisclosure");
+      if (!nav) return;
+      if (!nav.children.length) renderFlagIndex(nav);
+      if (disclosure) disclosure.open = true;
+      showFlagPanel(nav, flagId);
+    }
+    document.addEventListener("click", e => {
+      const t = e.target;
+      if (!t.closest) return;
+      const flag = t.closest(".map-fixed-flag[data-flag-id]");
+      if (flag) { e.preventDefault(); e.stopPropagation(); openFlagIndex(flag.dataset.flagId); return; }
+      const chip = t.closest(".flag-nav-chip");
+      if (chip) {
+        const nav = chip.closest(".flag-nav");
+        if (chip.classList.contains("open")) closeFlagPanel(nav); else showFlagPanel(nav, chip.dataset.flagNav);
+        return;
+      }
+      const close = t.closest(".flag-panel-close");
+      if (close) { const panel = close.closest(".flag-panel"); closeFlagPanel(panel.previousElementSibling); return; }
+      const more = t.closest(".flag-index-more");
+      if (more) { const panel = more.closest(".flag-panel"); const g = flagIndexData().get(more.dataset.flagId); const f = panel.querySelector(".flag-filter-input")?.value || ""; panel.querySelector(".flag-panel-body").innerHTML = flagPlantListHtml(g, true, f); return; }
+      const pick = t.closest(".flag-index-item, .flag-size");
+      if (pick) {
+        const id = pick.dataset.itemId;
+        if (state.view === "kiosk") {
+          selectKioskItem(id);
+          document.getElementById("kioskDetailPanel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          selectFinderItem(id, false);
+          els.locationDetails?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }, true);
+    document.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".map-fixed-flag[data-flag-id]")) {
+        e.preventDefault(); openFlagIndex(e.target.dataset.flagId);
+      }
+    });
 
     function escapeHtml(value) {
       return String(value || "")
@@ -4747,6 +5091,80 @@ function renderDefinitions() {
             <circle class="map-you-ring" cx="629" cy="896" r="17"></circle>
             <circle class="map-you-dot" cx="629" cy="896" r="9"></circle>`;
     }
+    document.addEventListener("DOMContentLoaded", () => {
+      const n = document.getElementById("kioskHereNote");
+      if (n && KIOSK_SPOT.id === "back") n.innerHTML = "<strong>You are here:</strong> the kiosk at the <strong>back of the store</strong>, just before the back doors.";
+    });
+    function fitKioskGrid() {
+      const grid = document.querySelector("#kioskView .kiosk-grid");
+      if (!grid) return;
+      if (!document.body.classList.contains("kiosk-mode") || window.innerWidth < 700 || document.getElementById("kioskView").hidden) {
+        grid.style.removeProperty("--kiosk-grid-h"); return;
+      }
+      const top = grid.getBoundingClientRect().top + window.scrollY;
+      const h = Math.max(420, window.innerHeight - top - 16);
+      grid.style.setProperty("--kiosk-grid-h", h + "px");
+    }
+    window.addEventListener("resize", fitKioskGrid);
+    window.addEventListener("orientationchange", () => setTimeout(fitKioskGrid, 250));
+    new MutationObserver(() => requestAnimationFrame(fitKioskGrid)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("DOMContentLoaded", () => setTimeout(fitKioskGrid, 300));
+    window.fitKioskGrid = fitKioskGrid;
+    document.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest("[data-rewards-ctx]");
+      if (a) window.fxRewardsClick(a.dataset.rewardsCtx);
+      const x = e.target.closest && e.target.closest(".fx-rewards-x");
+      if (x) { x.closest(".fx-rewards-banner")?.remove(); try { sessionStorage.setItem("fx-rewards-banner", "x"); } catch (err) {} }
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+      const R = window.FX_REWARDS || {};
+      if (!R.enabled) return;
+      let qp; try { qp = new URLSearchParams(location.search); } catch (e) { return; }
+      const fromRewards = (qp.get("from") || "").toLowerCase() === "rewards";
+      const fromKiosk = qp.has("find") || qp.has("list");
+      if (!fromRewards && !fromKiosk) return;
+      try { if (sessionStorage.getItem("fx-rewards-banner") === "x") return; } catch (e) {}
+      const ctx = fromRewards ? "member-welcome" : "phone-handoff";
+      const html = fromRewards
+        ? `<strong>Welcome, ${escapeHtml(R.programName)} member!</strong>Search any perennial, tree or shrub, see exactly where it grows in our Lenexa nursery, and build a list to bring in. ${escapeHtml(R.checkoutLine)} to earn ${escapeHtml(R.earnLine)}.`
+        : `<strong>Earn on your visit</strong>${escapeHtml(R.checkoutLine)} and earn ${escapeHtml(R.earnLine)}.<span class="fx-rewards-fine">Not a member? ${escapeHtml(R.finePrint)}</span>`;
+      const div = document.createElement("div");
+      div.className = "fx-rewards fx-rewards-banner";
+      div.innerHTML = `<span class="fx-rewards-badge">5%</span><span class="fx-rewards-text">${html}</span>${fromRewards ? "" : `<a class="fx-rewards-join" href="${window.fxRewardsUrl(ctx)}" target="_blank" rel="noopener" data-rewards-ctx="${ctx}">${escapeHtml(R.joinLabel)}</a>`}<button type="button" class="fx-rewards-x" aria-label="Dismiss">×</button>`;
+      const host = document.querySelector(".container");
+      const header = document.querySelector(".pilot-header");
+      if (host && header) header.insertAdjacentElement("afterend", div);
+      if (typeof fxTrack === "function") fxTrack("rewards_banner_view", { context: ctx });
+    });
+    function openPhotoLightbox(src, name) {
+      let box = document.getElementById("photoLightbox");
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "photoLightbox";
+        box.className = "photo-lightbox";
+        box.setAttribute("role", "dialog");
+        box.setAttribute("aria-modal", "true");
+        box.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="photo-lightbox-close" aria-label="Close photo">Close</button>`;
+        box.addEventListener("click", e => { if (e.target === box || e.target.closest(".photo-lightbox-close")) closePhotoLightbox(); });
+        document.body.appendChild(box);
+      }
+      box.querySelector("img").src = src;
+      box.querySelector("img").alt = name || "";
+      box.querySelector("figcaption").textContent = name || "";
+      box.hidden = false;
+      requestAnimationFrame(() => box.classList.add("open"));
+    }
+    function closePhotoLightbox() {
+      const box = document.getElementById("photoLightbox");
+      if (!box) return;
+      box.classList.remove("open");
+      setTimeout(() => { box.hidden = true; }, 180);
+    }
+    document.addEventListener("click", e => {
+      const btn = e.target.closest && e.target.closest(".kiosk-photo[data-photo]");
+      if (btn) openPhotoLightbox(btn.dataset.photo, btn.dataset.photoName);
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closePhotoLightbox(); });
     function buildMapSvg(activeZoneIds = [], markerItems = [], viewBox = "0 0 1020 950") {
       const active = new Set(activeZoneIds || []);
       const primaryItem = (markerItems && markerItems.length) ? markerItems[0] : null;
@@ -4799,7 +5217,8 @@ function renderDefinitions() {
         const color = FLAG_COLORS[marker.color] || marker.color || "#777";
         const isActive = selectedFlagIds.has(marker.id);
         return `
-          <g class="map-fixed-flag${isActive ? " active" : ""}" aria-hidden="true" transform="translate(${marker.x} ${marker.y})">
+          <g class="map-fixed-flag flag-link${isActive ? " active" : ""}" data-flag-id="${marker.id}" role="button" tabindex="0" aria-label="${titleCase(marker.color)} flag: show plants" transform="translate(${marker.x} ${marker.y})">
+            <rect class="flag-hit" x="-36" y="-22" width="44" height="64" fill="transparent"></rect>
             <circle class="map-flag-glow" cx="-12" cy="2" r="26" fill="${color}"></circle>
             <g class="map-fixed-flag-inner">
               <line class="map-flag-stick" x1="-2" y1="10" x2="-2" y2="38"></line>
@@ -5031,16 +5450,16 @@ function renderDefinitions() {
         ? `${state.finderMapMode === "beta" ? "Beta Map" : active.length > 1 ? `${active.length} related zones stay highlighted` : zoneTitle(primaryZone.id)} on the full map so the rest of the nursery remains visible.${flagSummary ? ` Matching cue: ${flagSummary}.` : ""}`
         : state.finderMapMode === "beta"
           ? "Beta Map preview keeps the same Finder selection while showing the satellite-aligned nursery overlay."
-          : "The full nursery stays visible while each section uses darker blocks and reverse type for faster reading. Tap a result or any zone to highlight it.";
+          : "Tap a plant, a section or a flag to highlight it on the map.";
 
       els.detailMapCaption.textContent = primaryZone
         ? `Closer look: ${active.length > 1 ? active.map(zoneTitle).join(" • ") : zoneTitle(primaryZone.id)}.${flagSummary ? ` Look for ${flagSummary.toLowerCase()}.` : ""}`
-        : "Closer look starts at the back of the store until you choose a plant or map section.";
+        : "Choose a plant or tap a section and we’ll zoom in here.";
     }
 
     function syncMobileMapUi() {
       if (window.innerWidth <= 900) {
-        if (els.legendDisclosure) els.legendDisclosure.open = false;
+        if (els.legendDisclosure) els.legendDisclosure.open = true;
       } else if (els.legendDisclosure) {
         els.legendDisclosure.open = true;
       }
@@ -5319,13 +5738,13 @@ function renderDefinitions() {
           <button type="button" class="finder-card${active ? " active" : ""}" data-item-id="${item.id}">
             <div class="topline">
               <div>
-                <h3>${escapeHtml(item.name)}</h3>
+                <h3>${(() => { const sp = splitSize(item.name); return escapeHtml(niceName(sp.base)) + (sp.size ? ` <span class="size-pill">${escapeHtml(sp.size)}</span>` : ""); })()}</h3>
                 <div class="finder-meta">${escapeHtml(item.locationLabel)} · ${escapeHtml(item.area)}</div>
               </div>
               <span class="flag-inline">${item.flagColor ? `<span class="mini-flag" style="--flag:${flagColor}"></span>` : ""}${item.flagColor ? titleCase(item.flagColor) : "No field flag"}</span>
             </div>
             <div class="finder-tag-row">
-              <span class="location-badge">${escapeHtml(item.category)}</span>
+              ${item.category && item.category !== "Plant" ? `<span class="location-badge">${escapeHtml(item.category)}</span>` : ""}
               ${tags}
             </div>
             <div class="details-text">${escapeHtml(item.notes || directionFromZone(item))}</div>
@@ -5546,6 +5965,15 @@ function renderDefinitions() {
         return;
       }
 
+      const finderIdle = !state.finderQuery && !state.finderCategory && state.finderTraits.size === 0 && !state.finderFocusedZoneId;
+      if (finderIdle) {
+        state.selectedZoneIds = [];
+        renderFinderMaps([], []);
+        els.locationDetails.innerHTML = `<h3>Find it in the nursery</h3><p class="finder-note">Search for a plant, or tap any flag on the map to see what's growing there. We'll highlight the spot and give you directions.</p>`;
+        state.finderRevealMap = false;
+        return;
+      }
+
       if (state.finderResults.length) {
         const nextItem = state.finderResults[0];
         state.selectedFinderId = nextItem.id;
@@ -5675,21 +6103,27 @@ function renderDefinitions() {
         const active = state.selectedKioskId === item.id;
         const flagColor = FLAG_COLORS[item.flagColor] || item.flagColor || "#666";
         return `
-          <button type="button" class="kiosk-card${active ? " active" : ""}" data-kiosk-id="${item.id}">
-            <div class="topline">
-              <div>
-                <h3>${escapeHtml(item.name)}</h3>
-                <div class="kiosk-meta">Go to ${escapeHtml(item.locationLabel)}</div>
-              </div>
-              <span class="mini-flag" style="--flag:${flagColor}"></span>
-            </div>
-            <div class="details-text">${escapeHtml(item.traits.slice(0, 3).map(t => titleCase(t.replace(/-/g, " "))).join(" • ") || item.area || item.browserGroup || item.category)}</div>
+          <button type="button" class="kiosk-card has-thumb${active ? " active" : ""}" data-kiosk-id="${item.id}">
+            <span class="kiosk-thumb${item.img ? "" : " empty"}" style="--flag:${item.flagColor ? flagColor : "var(--pilot-solid, #2f5235)"}">${item.img
+              ? `<img src="${escapeHtml(item.img)}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('empty');this.remove()">`
+              : ""}</span>
+            <span class="kiosk-card-body">
+              <span class="topline">
+                <span>
+                  <h3>${(() => { const sp = splitSize(item.name); return escapeHtml(niceName(sp.base)) + (sp.size ? ` <span class="size-pill">${escapeHtml(sp.size)}</span>` : ""); })()}</h3>
+                  <span class="kiosk-meta">Go to ${escapeHtml(item.locationLabel)}</span>
+                </span>
+                ${item.flagColor ? `<span class="kiosk-flag"><span class="mini-flag" style="--flag:${flagColor}"></span>${titleCase(item.flagColor)}</span>` : ""}
+              </span>
+              <span class="details-text">${escapeHtml(item.traits.slice(0, 3).map(t => titleCase(t.replace(/-/g, " "))).join(" • ") || item.area || item.browserGroup || item.category)}</span>
+            </span>
           </button>
         `;
       }).join("");
       els.kioskResults.querySelectorAll("[data-kiosk-id]").forEach(btn => {
         btn.addEventListener("click", () => selectKioskItem(btn.dataset.kioskId));
       });
+      requestAnimationFrame(() => window.fitKioskGrid && window.fitKioskGrid());
     }
 
     function renderKioskMap(item = null) {
@@ -5704,7 +6138,7 @@ function renderDefinitions() {
           ? `Start at the red marker, here at the kiosk. ${KIOSK_SPOT.lead}${item.directions}`
           : `Start at the red marker, here at the kiosk. ${KIOSK_SPOT.lead}Then head to ${item.locationLabel}.${flagText}`;
       } else {
-        els.kioskMapCaption.textContent = `The full nursery stays visible. The red marker is this kiosk, ${KIOSK_SPOT.where}.`;
+        els.kioskMapCaption.textContent = "Tap a plant, or any flag, to light it up on the map.";
       }
 
       if (els.kioskOpenLargeMap) {
@@ -5725,6 +6159,7 @@ function renderDefinitions() {
       }
 
       els.kioskDetailPanel.innerHTML = `
+        ${item.img ? `<button type="button" class="kiosk-photo" data-photo="${escapeHtml(item.img)}" data-photo-name="${escapeHtml(niceName(splitSize(item.name).base))}" aria-label="Enlarge photo of ${escapeHtml(item.name)}"><img src="${escapeHtml(item.img)}" alt="" onerror="this.closest('.kiosk-photo').remove()"><span class="kiosk-photo-hint">Tap to enlarge</span></button>` : ""}
         <h2>${escapeHtml(item.name)}</h2>
         <p class="kiosk-lead"><strong>Go to:</strong> ${escapeHtml(item.locationLabel)}</p>
         <div class="detail-tag-row">
@@ -5742,6 +6177,10 @@ function renderDefinitions() {
             <p>Scan with your phone camera. It opens <strong>${escapeHtml(item.name)}</strong> on the nursery map, with directions.</p>
           </div>
         </div>
+        ${(window.FX_REWARDS || {}).enabled ? `<div class="fx-rewards kiosk-rewards">
+          <img class="fx-rewards-qr" alt="QR code to join ${escapeHtml(window.FX_REWARDS.programName)}" src="https://api.qrserver.com/v1/create-qr-code/?size=236x236&margin=0&data=${encodeURIComponent(window.fxRewardsUrl("kiosk-qr"))}">
+          <span class="fx-rewards-text"><strong>Earn 5% back on this plant</strong>${escapeHtml(window.FX_REWARDS.checkoutLine)}. Not a member yet? Scan to join ${escapeHtml(window.FX_REWARDS.programName)} free.<span class="fx-rewards-fine">${escapeHtml(window.FX_REWARDS.finePrint)}</span></span>
+        </div>` : ""}
       `;
       els.kioskDetailPanel.querySelector("[data-send-phone]")?.addEventListener("click", e => {
         const wrap = els.kioskDetailPanel.querySelector(".handoff-qr");
@@ -5777,6 +6216,7 @@ function renderDefinitions() {
         const rows = Array.isArray(data) ? data : (Array.isArray(data?.plants) ? data.plants : []);
         state.plants = normalizePlantsData(rows);
         state.kioskCatalogItems = buildKioskCatalogItems(state.plants);
+        try { flagIndexCache = null; renderFlagLegend(); } catch (e) {}
         populateFilters(browserPlants());
         renderTraitChips();
         applyFilters();
@@ -6112,14 +6552,19 @@ function renderDefinitions() {
     var toast;
     function flash(msg){
       if(!toast){ toast=document.createElement("div"); toast.style.cssText="position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9002;background:#1c8a4a;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px/1 -apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;transition:opacity .2s;pointer-events:none"; document.body.appendChild(toast); }
-      toast.textContent=msg; toast.style.opacity="1"; clearTimeout(toast._t); toast._t=setTimeout(function(){toast.style.opacity="0";},1100);
+      toast.textContent=msg; toast.style.opacity="1"; clearTimeout(toast._t); toast._t=setTimeout(function(){toast.style.opacity="0";},arguments[1]||1100);
     }
     function add(item){
       if(!item.sku && !item.name) return;
       var f=null,i; for(i=0;i<list.length;i++){ if(keyOf(list[i])===(item.sku||item.name)){ f=list[i]; break; } }
       if(f){ f.qty=(f.qty||1)+1; } else { item.qty=1; list.push(item); }
       track("add_to_list",{item_sku:item.sku||"",item_name:item.name||"",list_count:count()});
-      save(); syncFab(); flash("Added to list \u2713");
+      save(); syncFab();
+      var R=window.FX_REWARDS||{}, seen=false; try{ seen=localStorage.getItem("fx-rewards-tip")==="1"; }catch(e){}
+      if(R.enabled && !seen && !document.body.classList.contains("kiosk-mode")){
+        try{ localStorage.setItem("fx-rewards-tip","1"); }catch(e){}
+        flash("Saved to My List \u2713  "+R.programName+" members earn 5% back", 3600);
+      } else { flash("Added to list \u2713"); }
     }
     function remove(k){ list=list.filter(function(i){return keyOf(i)!==k;}); save(); syncFab(); renderPanel(); track("list_remove",{list_count:count()}); if(!list.length) track("list_emptied",{}); }
     function clearAll(){ track("list_clear",{list_count:count()}); list=[]; save(); syncFab(); renderPanel(); }
@@ -6146,6 +6591,12 @@ function renderDefinitions() {
       }).join("");
       return '<div class="fx-saved"><div class="fx-saved-h">Saved lists</div>'+rows+'</div>';
     }
+    function rewardsHtml(ctx){
+      var R=window.FX_REWARDS||{}; if(!R.enabled) return "";
+      return '<div class="fx-rewards"><span class="fx-rewards-badge">5%</span><span class="fx-rewards-text"><strong>Earn on this list</strong>'
+        +R.checkoutLine+' and earn '+R.earnLine+'.<span class="fx-rewards-fine">Not a member? '+R.finePrint+'</span></span>'
+        +'<a class="fx-rewards-join" href="'+window.fxRewardsUrl(ctx)+'" target="_blank" rel="noopener" data-rewards-ctx="'+ctx+'">'+R.joinLabel+'</a></div>';
+    }
     function renderPanel(){
       if(!list.length){
         panel.innerHTML='<h2>My List</h2><p class="fx-sub">Plants you save show up here.</p><div class="fx-empty">Your list is empty \u2014 tap \u201cAdd to list\u201d on any plant.</div>'+savedListsHtml()+'<div class="fx-actions"><button type="button" class="fx-close-btn">Close</button></div>';
@@ -6161,6 +6612,8 @@ function renderDefinitions() {
         '<div id="fxQrWrap"><img alt="Scan to open this list"><div class="fx-qr-cap">Scan with your phone to take this list with you</div></div>'+
         '<div class="fx-actions"><button type="button" class="fx-qr-btn fx-primary">Show QR</button><button type="button" class="fx-print-btn">Print</button><button type="button" class="fx-save-btn">Save list</button><button type="button" class="fx-clear-btn">Clear</button><button type="button" class="fx-close-btn">Close</button></div>'+savedListsHtml();
     }
+    var _renderPanel=renderPanel;
+    renderPanel=function(){ _renderPanel(); if(list.length) panel.insertAdjacentHTML("beforeend", rewardsHtml("my-list")); };
     function openPanel(){ renderPanel(); overlay.classList.add("open"); track("list_view",{list_count:count()}); }
     function closePanel(){ overlay.classList.remove("open"); }
     function printList(){ track("list_print",{list_count:count()});
