@@ -1487,7 +1487,9 @@
     html[data-theme="light"] .map-road.map-aisle { stroke: #ddd8c9; opacity: 1; }
     .map-static-zone { pointer-events: none; }
     svg g[data-zone-group="sun-perennials"] text.map-label { font-size: 18px !important; }
-    .map-door { fill: var(--pilot-solid, #2f5235); opacity: .85; }
+    svg g[data-zone-group="between123"] text.map-label { font-size: 13px !important; }
+.map-you-text.map-you-text-sm { font-size: 12px !important; letter-spacing: .02em; }
+.map-door { fill: var(--pilot-solid, #2f5235); opacity: .85; }
     .map-aisle-label { fill: var(--map-text); opacity: .8; font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
     .map-road {
       fill: none;
@@ -3166,6 +3168,7 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
       orange: "#eb7a3a",
       magenta: "#b93a83",
       teal: "#2f9f87",
+      lime: "#b8e62e",
       gray: "#7d8794",
       charcoal: "#565f6c",
       white: "#ffffff"
@@ -3295,12 +3298,12 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
       { id: "house5", title: "5", subtitle: "Hydrangeas", shape: "pill", x: 850, y: 474, w: 132, h: 42, centerX: 916, centerY: 495 },
       { id: "house4", title: "4", subtitle: "Azalea / Rhody", shape: "pill", x: 850, y: 522, w: 132, h: 42, centerX: 916, centerY: 543 },
       { id: "house3", title: "3", subtitle: "Shade Shrubs", shape: "pill", x: 850, y: 570, w: 132, h: 42, centerX: 916, centerY: 591 },
-      { id: "house2", title: "2", subtitle: "Yews", shape: "pill", x: 850, y: 618, w: 132, h: 42, centerX: 916, centerY: 639 },
-      { id: "house1", title: "1", subtitle: "Groundcovers", shape: "pill", x: 850, y: 666, w: 132, h: 46, centerX: 916, centerY: 689 },
+      { id: "house2", title: "2", subtitle: "Yews", shape: "pill", x: 850, y: 642, w: 132, h: 42, centerX: 916, centerY: 663 },
+      { id: "house1", title: "1", subtitle: "Groundcovers", shape: "pill", x: 850, y: 714, w: 132, h: 42, centerX: 916, centerY: 735 },
       { id: "roses", title: "Roses & Grasses", subtitle: "", shape: "rect", x: 672, y: 622, w: 172, h: 44, centerX: 758, centerY: 638 },
       { id: "field-shrub", title: "Shrub Field", subtitle: "Use flag color", shape: "rect", x: 450, y: 532, w: 170, h: 118, centerX: 535, centerY: 591 },
       { id: "field-tree", title: "Tree Field", subtitle: "Use flag color", shape: "rect", x: 260, y: 450, w: 178, h: 102, centerX: 349, centerY: 501 },
-      { id: "between123", title: "1–3", subtitle: "Fruit Trees", shape: "pill", x: 850, y: 718, w: 132, h: 46, centerX: 916, centerY: 738 },
+      { id: "between123", title: "Fruit Trees", subtitle: "", shape: "strip", x: 850, y: 615, w: 132, h: 24, centerX: 916, centerY: 621, extra: [{ x: 850, y: 687, w: 132, h: 24, cx: 916, cy: 693 }] },
       { id: "sun-perennials", title: "Sun Perennial Field", subtitle: "Gallons · orange flag", shape: "rect", x: 672, y: 674, w: 172, h: 46, centerX: 758, centerY: 697 },
       { id: "perennial-patio", title: "Perennial Patio", subtitle: "Quarts", shape: "rect", x: 672, y: 726, w: 172, h: 46, centerX: 758, centerY: 749 },
       { id: "tropicals", title: "Tropicals", subtitle: "", shape: "rect", x: 386, y: 820, w: 200, h: 46, centerX: 486, centerY: 837 },
@@ -3321,7 +3324,8 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
       { id: "flag-lower-blue", color: "blue", x: 472, y: 560, note: "Lower left field flag" },
       { id: "flag-lower-pink", color: "pink", x: 592, y: 560, note: "Lower middle field flag" },
       { id: "flag-lower-orange", color: "orange", x: 636, y: 700, note: "Sun perennial field flag" },
-      { id: "flag-lower-teal", color: "teal", x: 990, y: 744, note: "Shade perennial field flag" },
+      { id: "flag-lower-teal", color: "teal", x: 482, y: 618, note: "Shrub field teal flag (boxwood)" },
+      { id: "flag-store-lime", color: "lime", x: 870, y: 784, note: "Shade perennials flag inside the store (fluorescent lime)" },
       { id: "flag-roses-red", color: "red", x: 636, y: 648, note: "Roses and grasses field flag" }
     ];
 
@@ -3334,7 +3338,7 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
       "roses": "flag-roses-red",
       "sun-perennials": "flag-lower-orange",
       "tropicals": "flag-lower-blue",
-      "shade-perennials": "",
+      "shade-perennials": "flag-store-lime",
       "perennial-patio": "",
       "annuals": "flag-lower-orange",
       "house8": "flag-house8-purple",
@@ -3342,14 +3346,14 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
       "house6": "flag-house6-yellow",
       "house5": "flag-house6-yellow",
       "house4": "flag-house6-yellow",
-      "house3": "flag-evergreen-charcoal",
-      "house2": "flag-evergreen-charcoal",
-      "house1": "flag-lower-teal",
+      "house3": "",
+      "house2": "",
+      "house1": "",
       "a": "flag-top-black",
       "b": "flag-top-black",
       "c": "flag-top-black",
       "d": "flag-top-black",
-      "between123": "flag-lower-teal",
+      "between123": "",
       "playground": "flag-house6-yellow"
     };
 
@@ -3366,9 +3370,14 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
       return marker ? marker.color : "";
     }
 
+    const NO_FLAG_ZONES = new Set(["house1", "house2", "house3", "between123"]);
+    function inNoFlagZone(item) {
+      const z = Array.isArray(item?.zoneIds) ? item.zoneIds : [];
+      return z.length > 0 && z.every(id => NO_FLAG_ZONES.has(id));
+    }
     function resolveFinderFlagId(item) {
       if (!item) return "";
-      if (item.noFlag) return "";
+      if (item.noFlag || inNoFlagZone(item)) return "";
       if (item.flagId) return item.flagId;
       const zoneFlagId = primaryFlagIdForZones(Array.isArray(item.zoneIds) ? item.zoneIds : []);
       if (zoneFlagId) {
@@ -4423,7 +4432,12 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
       return uniqueValues([...list, ...brochure]);
     }
 
-    function kioskZoneMetaForPlant(plant) {
+    function stripNoFlag(meta) {
+      if (meta && inNoFlagZone(meta)) { meta.flagColor = ""; meta.flagId = ""; meta.noFlag = true; }
+      return meta;
+    }
+    function kioskZoneMetaForPlant(plant) { return stripNoFlag(kioskZoneMetaForPlantRaw(plant)); }
+    function kioskZoneMetaForPlantRaw(plant) {
       const group = getPlantGroup(plant);
       const exposure = getExposure(plant);
       const category = normalizeText(plant.category);
@@ -4464,8 +4478,8 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
       }
       // Suburban Lenexa layout: shade perennials are inside the store, just before the Perennial Patio.
       if (group === "Perennials - Shade" || exposure === "Shade") {
-        return { zoneIds: ["shade-perennials"], locationLabel: "Back of the store, last 4 tables on the main aisle", area: "Shade perennials (indoors)", flagColor: "", flagId: "", noFlag: true, topCategory: "Plant",
-          directions: "Shade perennials are on the last 4 tables on the right side of the main aisle (as you walk in from the front), at the back of the store just before the doors to the Perennial Patio." };
+        return { zoneIds: ["shade-perennials"], locationLabel: "Back of the store, last 4 tables on the main aisle", area: "Shade perennials (indoors)", flagColor: "lime", flagId: "flag-store-lime", topCategory: "Plant",
+          directions: "Shade perennials are on the last 4 tables on the right side of the main aisle (as you walk in from the front), at the back of the store just before the doors to the Perennial Patio. Look for the lime flag." };
       }
       // Sun perennials: quarts on the Perennial Patio, gallons out in the field.
       if (group === "Perennials - Sun" || group === "Peonies" || group === "Native Perennials" || exposure === "Sun") {
@@ -4555,6 +4569,11 @@ body.kiosk-mode .handoff-qr img {width:220px;height:220px}
     }
 
     function getFinderItems() {
+      const list = getFinderItemsRaw();
+      list.forEach(stripNoFlag);
+      return list;
+    }
+    function getFinderItemsRaw() {
       const catalogItems = Array.isArray(state.kioskCatalogItems) ? state.kioskCatalogItems : [];
       if (!catalogItems.length) return NURSERY_ITEMS;
 
@@ -4638,7 +4657,7 @@ function renderDefinitions() {
       }
 
       if (zoneId === "between123") {
-        return clampZoomBox({ x: 730, y: 640, w: 230, h: 150 });
+        return clampZoomBox({ x: 760, y: 540, w: 250, h: 240 });
       }
 
       if (["sun-perennials", "shade-perennials", "annuals", "tropicals"].includes(zoneId)) {
@@ -4705,11 +4724,34 @@ function renderDefinitions() {
       });
     }
 
+    const KIOSK_SPOT = (() => {
+      let k = "";
+      try { k = (new URLSearchParams(location.search).get("kiosk") || "").toLowerCase(); } catch (e) {}
+      return k === "back"
+        ? { id: "back", where: "at the back of the store", lead: "" }
+        : { id: "front", where: "near the front, on the main aisle", lead: "Walk straight back along the main aisle to the back of the store. " };
+    })();
+    function kioskMarkerSvg() {
+      if (KIOSK_SPOT.id === "back") {
+        return `
+            <line class="map-you-line" x1="611" y1="795" x2="580" y2="797"></line>
+            <circle class="map-you-ring" cx="629" cy="792" r="17"></circle>
+            <circle class="map-you-dot" cx="629" cy="792" r="9"></circle>
+            <rect class="map-you-badge" x="448" y="781" width="132" height="32" rx="14" ry="14"></rect>
+            <text class="map-you-text" x="514" y="803" text-anchor="middle">YOU ARE HERE</text>`;
+      }
+      return `
+            <rect class="map-you-badge" x="597" y="838" width="64" height="38" rx="10" ry="10"></rect>
+            <text class="map-you-text map-you-text-sm" x="629" y="854" text-anchor="middle">YOU ARE</text>
+            <text class="map-you-text map-you-text-sm" x="629" y="869" text-anchor="middle">HERE</text>
+            <circle class="map-you-ring" cx="629" cy="896" r="17"></circle>
+            <circle class="map-you-dot" cx="629" cy="896" r="9"></circle>`;
+    }
     function buildMapSvg(activeZoneIds = [], markerItems = [], viewBox = "0 0 1020 950") {
       const active = new Set(activeZoneIds || []);
       const primaryItem = (markerItems && markerItems.length) ? markerItems[0] : null;
       const primaryZoneForFlag = primaryItem?.zoneIds?.[0] || Array.from(active)[0] || "";
-      const selectedFlagId = primaryItem?.noFlag ? "" : (primaryItem?.flagId
+      const selectedFlagId = (primaryItem?.noFlag || inNoFlagZone(primaryItem)) ? "" : (primaryItem?.flagId
         || primaryFlagIdForZones(primaryZoneForFlag ? [primaryZoneForFlag] : []));
       const selectedFlagIds = new Set(selectedFlagId ? [selectedFlagId] : []);
 
@@ -4731,13 +4773,13 @@ function renderDefinitions() {
         <rect class="map-zone-shape map-static-zone" x="386" y="872" width="200" height="48" rx="16" ry="16"></rect>
         <text class="map-label" x="486" y="892">Merchandise</text>
         <text class="map-small" x="486" y="910">Front of store</text>
-        <text class="map-static small map-aisle-label" x="629" y="878" text-anchor="middle">Main</text>
-        <text class="map-static small map-aisle-label" x="629" y="896" text-anchor="middle">aisle</text>
+        <text class="map-static small map-aisle-label" x="629" y="${KIOSK_SPOT.id === "front" ? 806 : 878}" text-anchor="middle">Main</text>
+        <text class="map-static small map-aisle-label" x="629" y="${KIOSK_SPOT.id === "front" ? 824 : 896}" text-anchor="middle">aisle</text>
         <text class="map-static small subtle" x="629" y="946" text-anchor="middle">Front entrance</text>
       `;
 
       const zoneShapes = MAP_ZONES.map(zone => {
-        const rx = zone.shape === "pill" ? 22 : 16;
+        const rx = zone.shape === "pill" ? 22 : zone.shape === "strip" ? 8 : 16;
         const subtitleY = zone.centerY + (zone.shape === "pill" ? 16 : 20);
         const titleClass = zone.shape === "pill" ? "map-label house" : "map-label";
         const subtitleClass = zone.shape === "pill" ? "map-small house" : "map-small";
@@ -4748,6 +4790,7 @@ function renderDefinitions() {
             <rect class="map-zone-shape${active.has(zone.id) ? " active" : ""}" data-zone="${zone.id}" x="${zone.x}" y="${zone.y}" width="${zone.w}" height="${zone.h}" rx="${rx}" ry="${rx}"></rect>
             <text class="${titleClass}${active.has(zone.id) ? " active" : ""}" x="${zone.centerX}" y="${titleY}">${zone.title}</text>
             ${zone.subtitle ? `<text class="${subtitleClass}${active.has(zone.id) ? " active" : ""}" x="${zone.centerX}" y="${subtitleY}">${zone.subtitle}</text>` : ""}
+            ${(zone.extra || []).map(ex => `<rect class="map-zone-shape${active.has(zone.id) ? " active" : ""}" data-zone="${zone.id}" x="${ex.x}" y="${ex.y}" width="${ex.w}" height="${ex.h}" rx="${rx}" ry="${rx}"></rect><text class="${titleClass}${active.has(zone.id) ? " active" : ""}" x="${ex.cx}" y="${ex.cy + 6}">${zone.title}</text>`).join("")}
           </g>
         `;
       }).join("");
@@ -4806,12 +4849,7 @@ function renderDefinitions() {
           ${exampleFlags}
           ${staticText}
 
-          <g aria-label="You are here marker">
-            <line class="map-you-line" x1="611" y1="795" x2="580" y2="797"></line>
-            <circle class="map-you-ring" cx="629" cy="792" r="17"></circle>
-            <circle class="map-you-dot" cx="629" cy="792" r="9"></circle>
-            <rect class="map-you-badge" x="448" y="781" width="132" height="32" rx="14" ry="14"></rect>
-            <text class="map-you-text" x="514" y="803" text-anchor="middle">YOU ARE HERE</text>
+          <g aria-label="You are here marker">${kioskMarkerSvg()}
           </g>
         </svg>
       `;
@@ -5024,12 +5062,13 @@ function renderDefinitions() {
     function directionFromZone(item) {
       if (item.directions) return item.directions;
       const zoneIds = item.zoneIds || [];
-      if (zoneIds.some(z => /^house\d$/.test(z))) {
-        const houses = zoneIds.filter(z => /^house\d$/.test(z)).map(z => z.replace("house", "House ")).join(" & ");
-        return `From the back of the store, head right toward the hoop houses and go to ${houses}.`;
-      }
       if (zoneIds.includes("between123")) {
-        return "From the back of the store, head right toward the hoop houses and look between Houses 1, 2, and 3.";
+        return "From the back of the store, head right toward the hoop houses. Fruit trees are in the rows between Hoop Houses 1, 2 and 3 (no flag).";
+      }
+      if (zoneIds.some(z => /^house\d$/.test(z))) {
+        const houses = zoneIds.filter(z => /^house\d$/.test(z)).map(z => z.replace("house", "Hoop House ")).join(" & ");
+        const noFlag = zoneIds.every(z => ["house1","house2","house3"].includes(z));
+        return `From the back of the store, head right toward the hoop houses and go to ${houses}${noFlag ? " (no flag)" : ""}.`;
       }
       if (zoneIds.some(z => ["a", "b", "c", "d"].includes(z))) {
         return `From the back of the store, walk straight north toward Ball & Burlap Trees and look in ${zoneIds.map(zoneTitle).join(" / ")}.`;
@@ -5662,10 +5701,10 @@ function renderDefinitions() {
       if (item) {
         const flagText = item.flagColor ? ` Look for the ${titleCase(item.flagColor)} flag.` : "";
         els.kioskMapCaption.textContent = item.directions
-          ? `Start at the red marker, here at the kiosk. ${item.directions}`
-          : `Start at the red marker, here at the kiosk, then head to ${item.locationLabel}.${flagText}`;
+          ? `Start at the red marker, here at the kiosk. ${KIOSK_SPOT.lead}${item.directions}`
+          : `Start at the red marker, here at the kiosk. ${KIOSK_SPOT.lead}Then head to ${item.locationLabel}.${flagText}`;
       } else {
-        els.kioskMapCaption.textContent = "The full nursery stays visible. The red marker is this kiosk, at the back of the store.";
+        els.kioskMapCaption.textContent = `The full nursery stays visible. The red marker is this kiosk, ${KIOSK_SPOT.where}.`;
       }
 
       if (els.kioskOpenLargeMap) {
@@ -5679,7 +5718,7 @@ function renderDefinitions() {
         els.kioskDetailPanel.innerHTML = `
           <h2>Directions</h2>
           <p class="kiosk-lead">Tap a result to see how to get there.</p>
-          <p class="zone-directions">The map shows the whole nursery. The red marker is this kiosk, at the back of the store, just before the patio and trees.</p>
+          <p class="zone-directions">The map shows the whole nursery. The red marker is this kiosk, ${KIOSK_SPOT.where}.</p>
         `;
         renderKioskMap(null);
         return;
@@ -5972,7 +6011,7 @@ function renderDefinitions() {
       window.fxResetKiosk = resetKiosk;
       try {
         const qp = new URLSearchParams(location.search);
-        if (qp.get("kiosk") === "1" || location.hash === "#kiosk") enter(false);
+        if (["1", "front", "back"].includes((qp.get("kiosk") || "").toLowerCase()) || location.hash === "#kiosk") enter(false);
       } catch (e) {}
     })();
 
