@@ -6,8 +6,52 @@
   <title>Plant Finder · Lenexa | Suburban Lawn &amp; Garden</title>
   <meta name="robots" content="noindex,nofollow">
   <script>
-    function fxTrack() {}
-    function fxTrackSearch() {}
+    /* ---- Analytics (Google Analytics 4) ----
+       Paste the pilot's GA4 Measurement ID below (looks like G-XXXXXXXXXX).
+       Leave it empty and nothing is tracked. No names, emails or phone numbers are ever sent. */
+    var FX_GA_ID = "";
+    var FX_STORE = "lenexa";
+    function fxSurface() {
+      try {
+        var q = new URLSearchParams(location.search);
+        var k = (q.get("kiosk") || "").toLowerCase();
+        if (k || location.hash === "#kiosk" || (document.body && document.body.classList.contains("kiosk-mode"))) return k === "back" ? "kiosk-back" : "kiosk-front";
+        if (q.get("from") === "rewards") return "member-email";
+        if (q.has("find") || q.has("list")) return "phone-from-kiosk";
+      } catch (e) {}
+      return window.matchMedia && window.matchMedia("(max-width: 760px)").matches ? "phone" : "desktop";
+    }
+    if (FX_GA_ID) {
+      (function () {
+        var g = document.createElement("script"); g.async = true;
+        g.src = "https://www.googletagmanager.com/gtag/js?id=" + FX_GA_ID;
+        document.head.appendChild(g);
+      })();
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", FX_GA_ID, { store: FX_STORE, surface: fxSurface() });
+    }
+    function fxTrack(name, params) {
+      if (!FX_GA_ID || typeof gtag !== "function") return;
+      try {
+        var p = {}; params = params || {};
+        for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = String(params[k]).slice(0, 100); }
+        p.store = FX_STORE; p.surface = fxSurface();
+        gtag("event", name, p);
+      } catch (e) {}
+    }
+    var _fxLastSearch = "";
+    function fxTrackSearch(term, results, context) {
+      term = String(term || "").trim().toLowerCase();
+      if (term.length < 3 || term === _fxLastSearch) return;
+      _fxLastSearch = term;
+      clearTimeout(fxTrackSearch._t);
+      fxTrackSearch._t = setTimeout(function () {
+        fxTrack("search", { search_term: term, results: results, context: context || "" });
+        if (!results) fxTrack("search_no_results", { search_term: term, context: context || "" });
+      }, 900);
+    }
     var FX_DEPT_ZONES = { 'annuals': 1, 'sun-perennials': 1, 'shade-perennials': 1, 'tropicals': 1 };
     function fxResolution(zoneIds){
       if (!zoneIds || !zoneIds.length) return 'department';
@@ -3165,7 +3209,7 @@ window.fxRewardsClick = function (ctx) { try { if (typeof fxTrack === "function"
           <div class="finder-field">
             <label for="finderSearch">Find it in the nursery</label>
             <div class="search-go">
-              <input id="finderSearch" type="search" enterkeyhint="search" placeholder="Try hydrangea, Japanese maple, yew, dogwood, viburnum..." />
+              <input id="finderSearch" type="search" enterkeyhint="search" placeholder="Search trees and shrubs: hydrangea, Japanese maple, yew, dogwood..." />
               <button type="button" class="search-go-btn" data-go="finder" aria-label="Search">Go <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
             </div>
           </div>
@@ -3181,9 +3225,6 @@ window.fxRewardsClick = function (ctx) { try { if (typeof fxTrack === "function"
               <option value="shade-trees">Shade Trees</option>
               <option value="conifers">Conifers & Evergreens</option>
               <option value="roses">Roses</option>
-              <option value="grasses">Perennial Grasses</option>
-              <option value="perennials-sun">Perennials - Sun</option>
-              <option value="perennials-shade">Perennials - Shade</option>
               <option value="hydrangeas">Hydrangeas</option>
               <option value="japanese-maples">Japanese Maples</option>
               <option value="dogwoods">Dogwoods</option>
@@ -4929,6 +4970,7 @@ function renderDefinitions() {
       if (!nav.children.length) renderFlagIndex(nav);
       if (disclosure) disclosure.open = true;
       showFlagPanel(nav, flagId);
+      fxTrack("flag_open", { flag: flagId, from: "map" });
     }
     document.addEventListener("click", e => {
       const t = e.target;
@@ -4938,7 +4980,7 @@ function renderDefinitions() {
       const chip = t.closest(".flag-nav-chip");
       if (chip) {
         const nav = chip.closest(".flag-nav");
-        if (chip.classList.contains("open")) closeFlagPanel(nav); else showFlagPanel(nav, chip.dataset.flagNav);
+        if (chip.classList.contains("open")) closeFlagPanel(nav); else { showFlagPanel(nav, chip.dataset.flagNav); fxTrack("flag_open", { flag: chip.dataset.flagNav, from: "chip" }); }
         return;
       }
       const close = t.closest(".flag-panel-close");
@@ -5162,7 +5204,7 @@ function renderDefinitions() {
     }
     document.addEventListener("click", e => {
       const btn = e.target.closest && e.target.closest(".kiosk-photo[data-photo]");
-      if (btn) openPhotoLightbox(btn.dataset.photo, btn.dataset.photoName);
+      if (btn) { openPhotoLightbox(btn.dataset.photo, btn.dataset.photoName); fxTrack("photo_enlarge", { plant_name: btn.dataset.photoName || "" }); }
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closePhotoLightbox(); });
     function buildMapSvg(activeZoneIds = [], markerItems = [], viewBox = "0 0 1020 950") {
@@ -5698,7 +5740,14 @@ function renderDefinitions() {
       return true;
     }
 
+    function isTreeOrShrub(item) {
+      const c = String(item.category || "").toLowerCase();
+      if (c === "tree" || c === "shrub" || c === "tree/shrub") return true;
+      // Roses come through the catalog as "Plant" in the roses area; keep the roses, not the grasses.
+      return c === "plant" && (item.zoneIds || []).includes("roses") && /\broses?\b|knock ?out/i.test(item.name || "") && !/grass/i.test(item.name || "");
+    }
     function finderMatches(item, query, category, activeTraits) {
+      if (!isTreeOrShrub(item)) return false;
       if (query && !item.searchBlob.includes(query)) return false;
       if (!finderCategoryMatch(item, category)) return false;
       for (const trait of activeTraits) {
@@ -5708,12 +5757,8 @@ function renderDefinitions() {
     }
 
     function sortFinderItems(items) {
-      return items.slice().sort((a, b) => {
-        const az = a.locationLabel.localeCompare(b.locationLabel);
-        if (az !== 0) return az;
-        const key = v => String(v.name || "").replace(/^['‘’"“”\s]+/, "");
-        return key(a).localeCompare(key(b));
-      });
+      const key = v => String(v.name || "").replace(/^['‘’"“”\s]+/, "").toLowerCase();
+      return items.slice().sort((a, b) => key(a).localeCompare(key(b)));
     }
 
     function getVisibleFinderResults() {
@@ -6462,7 +6507,7 @@ function renderDefinitions() {
         showView("finder");
         els.finderSearch.value = findName;
         applyFinderFilters();
-        const exact = state.finderResults.find(it => normalizeText(it.name) === normalizeText(findName)) || state.finderResults[0];
+        const exact = getFinderItems().find(it => normalizeText(it.name) === normalizeText(findName)) || state.finderResults[0];
         if (exact) selectFinderItem(exact.id, true);
         fxTrack('opened_from_kiosk_qr', { plant_name: findName });
       }
