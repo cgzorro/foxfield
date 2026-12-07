@@ -3122,6 +3122,20 @@ window.fxCode128Svg = function (text, opts) {
 #fxCheckout .co-foot { margin-top:16px; display:flex; justify-content:space-between; font-weight:700; }
 #fxCheckout .co-note { margin-top:10px; color:#666; font-size:.85rem; line-height:1.4; }
 </style>
+<style id="flag-types">
+.flag-nav-chip.types-only{border-style:dashed}
+.flag-nav-chip.types-only .flag-chip-count{font-size:.68em;letter-spacing:.06em;text-transform:uppercase;opacity:.75;font-weight:600}
+.flag-types{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,currentColor 22%,transparent)}
+.flag-types.only{margin-top:2px;padding-top:0;border-top:0}
+.flag-types-label{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65;font-weight:600;margin-bottom:6px}
+.flag-types-note{margin:0 0 10px;font-size:.92rem;opacity:.8;line-height:1.45}
+.flag-types-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.flag-types-list li{font-size:.86rem;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--flag,#888) 10%,transparent);border:1px solid color-mix(in srgb,var(--flag,#888) 28%,transparent)}
+.flag-types-sub{display:block;margin-top:8px;font-size:.8rem;opacity:.6}
+.flag-hint-link{display:inline-flex;align-items:center;gap:5px;font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--flag);text-underline-offset:3px;cursor:pointer}
+.flag-hint-link .mini-flag{width:9px;height:12px;background:var(--flag);clip-path:polygon(0 0,100% 30%,0 60%);display:inline-block}
+body.kiosk-mode .flag-types-list li{font-size:1rem;padding:6px 12px}
+</style>
 </head>
 <body>
   <div id="finderSheet" class="finder-sheet" hidden role="dialog" aria-label="Directions">
@@ -3194,7 +3208,7 @@ window.fxCode128Svg = function (text, opts) {
         <p>Search any perennial, tree or shrub. We&rsquo;ll show you what we carry and exactly where it grows in our Lenexa nursery.</p>
         <form class="hero-search" role="search" id="heroSearchForm">
           <label for="heroSearch" class="sr-only">Search perennials</label>
-          <input id="heroSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="Try hosta, hydrangea or Japanese maple">
+          <input id="heroSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="Try hosta, Knock Out rose or Japanese maple">
           <button type="submit" class="hero-go">Search</button>
         </form>
         <div class="pilot-hero-buttons">
@@ -3339,7 +3353,7 @@ window.fxCode128Svg = function (text, opts) {
           <div class="finder-field">
             <label for="finderSearch">Find it in the nursery</label>
             <div class="search-go">
-              <input id="finderSearch" type="search" enterkeyhint="search" placeholder="Search trees and shrubs: hydrangea, Japanese maple, yew, dogwood..." />
+              <input id="finderSearch" type="search" enterkeyhint="search" placeholder="Search trees and roses: Japanese maple, redbud, dogwood, Knock Out..." />
               <button type="button" class="search-go-btn" data-go="finder" aria-label="Search">Go <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
             </div>
           </div>
@@ -3460,7 +3474,7 @@ window.fxCode128Svg = function (text, opts) {
           <div class="kiosk-field">
             <label for="kioskSearch">Find a perennial, tree or shrub</label>
             <div class="search-go">
-              <input id="kioskSearch" type="search" enterkeyhint="search" placeholder="Search hostas, hydrangeas, Japanese maples, roses..." />
+              <input id="kioskSearch" type="search" enterkeyhint="search" placeholder="Search hostas, roses, Japanese maples, redbuds..." />
               <button type="button" class="search-go-btn" data-go="kiosk" aria-label="Search">Go <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
             </div>
           </div>
@@ -4583,6 +4597,7 @@ window.fxCode128Svg = function (text, opts) {
         }
         return true;
       });
+      if (q) state.filtered = rankByRelevance(state.filtered, q, pl => pl.name, pl => getPlantGroup(pl));
       renderSummary();
       renderResults();
       updateActionButtons();
@@ -4922,8 +4937,45 @@ window.fxCode128Svg = function (text, opts) {
       return getFinderItems();
     }
 
+    // Relevance: plants named for the search come first, then same-group plants, then location-only matches
+    function searchStems(q) {
+      return normalizeText(q).split(/\s+/).filter(Boolean).map(t => t.length > 3 ? t.replace(/(es|s)$/, "") : t);
+    }
+    function relevanceScore(name, group, q) {
+      const stems = searchStems(q);
+      if (!stems.length) return 0;
+      const words = normalizeText(name).split(/[^a-z0-9]+/).filter(Boolean);
+      const nameHit = stems.every(st => words.some(w => w.startsWith(st)));
+      const groupHit = stems.some(st => normalizeText(group || "").includes(st));
+      return (nameHit ? 0 : 2) + (groupHit ? 0 : 1);
+    }
+    function rankByRelevance(list, q, nameOf, groupOf) {
+      if (!normalizeText(q)) return list;
+      return list.map((it, i) => [relevanceScore(nameOf(it), groupOf(it), q), i, it])
+        .sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+    }
+    // Area cards (placeholders from the original nursery sheet): borrow a photo from a real plant in that group
+    let areaCardsDone = false;
+    function polishAreaCards(list) {
+      if (areaCardsDone) return;
+      areaCardsDone = true;
+      list.forEach(item => {
+        if (!/^n\d+$/.test(String(item.id)) || item.img) return;
+        const key = searchStems(String(item.name).replace(/\b(shrubs?|trees?|area)\b/ig, ""))[0];
+        if (!key || key.length < 3) return;
+        const kin = list.filter(o => o !== item && o.img && normalizeText(o.name).split(/[^a-z0-9]+/).some(w => w.startsWith(key)) && (o.zoneIds || []).some(z => (item.zoneIds || []).includes(z)));
+        if (!kin.length) return;
+        item.img = kin[0].img;
+        item.isArea = true;
+        const flag = item.flagColor ? ` \u00b7 ${titleCase(item.flagColor)} flag` : "";
+        item.area = `${kin.length} variet${kin.length === 1 ? "y" : "ies"} in this area${flag}`;
+        item.traits = [];
+      });
+    }
+    // Pilot shows only what's in Suburban's catalog file; placeholder rows from the original nursery sheet are left out
+    function isCatalogItem(item) { return !/^n\d+$/.test(String(item && item.id)); }
     function getFinderItems() {
-      const list = getFinderItemsRaw();
+      const list = getFinderItemsRaw().filter(isCatalogItem);
       list.forEach(stripNoFlag);
       return list;
     }
@@ -5009,6 +5061,18 @@ function renderDefinitions() {
         g.plants.forEach(p => p.sizes.sort((x, y) => (parseFloat(x.size) || 0) - (parseFloat(y.size) || 0)));
         g.place = FLAG_PLACES[id] || "";
       });
+      // Plant types from the printed map that aren't in the catalog preview yet (names only, no cards)
+      getFinderItemsRaw().filter(it => !isCatalogItem(it)).forEach(it => {
+        stripNoFlag(it);
+        const g = groups.get(resolveFinderFlagId(it));
+        if (!g) return;
+        const name = niceName(splitSize(it.name).base).replace(/,?\s*\(?shrub\)?$/i, "").trim();
+        const key = normalizeText(name.replace(/\s*\(shrub\)|\s+(tree|shrub)$/i, ""));
+        if (!key || g.plants.some(p => normalizeText(p.name).includes(key))) return;
+        g.types = g.types || [];
+        if (!g.types.some(t => normalizeText(t) === normalizeText(name))) g.types.push(name);
+      });
+      groups.forEach(g => { g.types = (g.types || []).sort((a, b) => a.localeCompare(b)); });
       flagIndexCache = { n: items.length, groups };
       return groups;
     }
@@ -5016,20 +5080,40 @@ function renderDefinitions() {
     function renderFlagIndex(container) {
       if (!container) return;
       const groups = flagIndexData();
-      container.innerHTML = MAP_FLAG_MARKERS.filter(m => groups.get(m.id).plants.length).map(m => {
+      container.innerHTML = MAP_FLAG_MARKERS.filter(m => { const g = groups.get(m.id); return g.plants.length || g.types.length; }).map(m => {
         const g = groups.get(m.id);
         const color = FLAG_COLORS[m.color] || m.color;
-        return `<button type="button" class="flag-chip flag-nav-chip" data-flag-nav="${m.id}" aria-expanded="false" style="--flag:${color}" title="${escapeHtml(g.place)}">
+        const typesOnly = !g.plants.length;
+        return `<button type="button" class="flag-chip flag-nav-chip${typesOnly ? " types-only" : ""}" data-flag-nav="${m.id}" aria-expanded="false" style="--flag:${color}" title="${escapeHtml(g.place)}${typesOnly ? " · not in catalog preview yet" : ""}">
             <span class="mini-flag ${m.color === "white" ? "white" : ""}" style="--flag:${color}"></span>
             <span class="flag-chip-name">${titleCase(m.color)}</span>
-            <span class="flag-chip-count">${g.plants.length}</span>
+            <span class="flag-chip-count">${typesOnly ? "ask" : g.plants.length}</span>
             <span class="flag-plus" aria-hidden="true"></span>
           </button>`;
       }).join("");
       const panel = flagPanelFor(container);
       if (panel && !panel.hidden && panel.dataset.flagId) showFlagPanel(container, panel.dataset.flagId, false, false);
     }
+    // "Hydrangea" isn't in the catalog, but the printed map says where hydrangeas grow: point to that flag
+    function flagHintFor(query) {
+      const q = normalizeText(query || "").replace(/(es|s)$/, "");
+      if (q.length < 3) return "";
+      for (const [id, g] of flagIndexData()) {
+        const t = (g.types || []).find(t => { const n = normalizeText(t); return n.startsWith(q) || n.split(" ").some(w => w.startsWith(q)); });
+        if (t) return ` Look near the <button type="button" class="flag-hint-link" data-flag-hint="${id}" style="--flag:${FLAG_COLORS[g.marker.color] || g.marker.color}"><span class="mini-flag"></span>${titleCase(g.marker.color)} flag</button>${g.place ? ` (${escapeHtml(g.place)})` : ""}, where ${escapeHtml(t.toLowerCase())} usually grows.`;
+      }
+      return "";
+    }
+    function flagTypesHtml(g) {
+      if (!g.types.length) return "";
+      const list = g.types.map(t => `<li>${escapeHtml(t)}</li>`).join("");
+      if (!g.plants.length) return `<div class="flag-types only">
+          <p class="flag-types-note">Plant types at this flag. They aren't in the catalog preview yet, so ask the Lenexa team what's in stock.</p>
+          <ul class="flag-types-list">${list}</ul></div>`;
+      return `<div class="flag-types"><span class="flag-types-label">Also at this flag</span><ul class="flag-types-list">${list}</ul><span class="flag-types-sub">Not in the catalog preview yet. Ask the team.</span></div>`;
+    }
     function flagPlantListHtml(g, all, filter) {
+      if (!g.plants.length) return flagTypesHtml(g);
       const q = normalizeText(filter || "");
       const matches = q ? g.plants.filter(p => normalizeText(p.name).includes(q)) : g.plants;
       const list = (all || q) ? matches : matches.slice(0, FLAG_INDEX_PREVIEW);
@@ -5058,11 +5142,12 @@ function renderDefinitions() {
             <strong>${titleCase(m.color)} flag</strong>
             <span class="flag-panel-place">${escapeHtml(g.place)}</span>
           </div>
-          <span class="flag-panel-count"><b>${g.plants.length}</b> plant${g.plants.length === 1 ? "" : "s"}${sizeCount > g.plants.length ? ` · ${sizeCount} sizes` : ""}</span>
+          <span class="flag-panel-count">${g.plants.length ? `<b>${g.plants.length}</b> plant${g.plants.length === 1 ? "" : "s"}${sizeCount > g.plants.length ? ` · ${sizeCount} sizes` : ""}` : `<b>${g.types.length}</b> plant type${g.types.length === 1 ? "" : "s"}`}</span>
           <button type="button" class="flag-panel-close" aria-label="Close list">Close</button>
         </div>
         ${g.plants.length > 12 ? `<label class="flag-filter"><span class="sr-only">Filter plants at this flag</span><input type="search" class="flag-filter-input" placeholder="Filter ${g.plants.length} plants at this flag…" autocomplete="off"></label>` : ""}
-        <div class="flag-panel-body">${flagPlantListHtml(g, all, "")}</div>`;
+        <div class="flag-panel-body">${flagPlantListHtml(g, all, "")}</div>
+        ${g.plants.length ? flagTypesHtml(g) : ""}`;
       panel.hidden = false;
       panel.classList.remove("reveal"); void panel.offsetWidth; panel.classList.add("reveal");
       nav.querySelectorAll(".flag-nav-chip").forEach(c => {
@@ -5105,6 +5190,14 @@ function renderDefinitions() {
     document.addEventListener("click", e => {
       const t = e.target;
       if (!t.closest) return;
+      const hint = t.closest(".flag-hint-link");
+      if (hint) {
+        e.preventDefault();
+        if (state.view !== "kiosk" && state.view !== "finder") document.querySelector('[data-view="finder"]')?.click();
+        setTimeout(() => openFlagIndex(hint.dataset.flagHint), 60);
+        fxTrack("flag_open", { flag: hint.dataset.flagHint, from: "search_hint" });
+        return;
+      }
       const flag = t.closest(".map-fixed-flag[data-flag-id]");
       if (flag) { e.preventDefault(); e.stopPropagation(); openFlagIndex(flag.dataset.flagId); return; }
       const chip = t.closest(".flag-nav-chip");
@@ -5931,7 +6024,7 @@ function renderDefinitions() {
       const results = getVisibleFinderResults();
       if (!results.length) {
         const zoneNote = state.finderFocusedZoneId ? ` in ${escapeHtml(zoneTitle(state.finderFocusedZoneId))}` : "";
-        els.finderResults.innerHTML = `<div class="empty">No nursery matches found${zoneNote}. Try a different plant name, a different section, or clear a filter.</div>`;
+        els.finderResults.innerHTML = `<div class="empty">No nursery matches found${zoneNote}. It may not be in this catalog preview yet.${flagHintFor(els.finderSearch.value)} Ask the Lenexa team, or try a different plant name or clear a filter.</div>`;
         return;
       }
       els.finderResults.innerHTML = results.map(item => {
@@ -6083,9 +6176,9 @@ function renderDefinitions() {
     function applyFinderFilters() {
       state.finderQuery = normalizeText(els.finderSearch.value);
       state.finderCategory = els.finderCategory.value;
-      state.finderResults = sortFinderItems(
+      state.finderResults = rankByRelevance(sortFinderItems(
         getFinderItems().filter(item => finderMatches(item, state.finderQuery, state.finderCategory, state.finderTraits))
-      );
+      ), state.finderQuery, it => it.name, it => [it.browserGroup, it.category].join(" "));
       fxTrackSearch(state.finderQuery, state.finderResults.length, 'finder');
 
       if (state.finderFocusedZoneId && !state.finderResults.some(item => (item.zoneIds || []).includes(state.finderFocusedZoneId))) {
@@ -6269,8 +6362,8 @@ function renderDefinitions() {
       }));
 
       if (query) {
-        const nameHit = item => normalizeText(item.name).includes(query) ? 0 : 1;
-        filtered.sort((a, b) => nameHit(a) - nameHit(b));
+        const ranked = rankByRelevance(filtered, query, it => it.name, it => [it.browserGroup, it.category].join(" "));
+        filtered.length = 0; ranked.forEach(it => filtered.push(it));
       }
       if (picked === "shade") {
         const shadeFirst = item => item.browserGroup === "Perennials - Shade" ? 0 : 1;
@@ -6295,7 +6388,7 @@ function renderDefinitions() {
         return;
       }
       if (!state.kioskResults.length) {
-        els.kioskResults.innerHTML = `<div class="empty">No matches in kiosk mode. Try another search or clear a quick filter.</div>`;
+        els.kioskResults.innerHTML = `<div class="empty">Not in this catalog preview yet.${flagHintFor(els.kioskSearch.value)} Ask a team member; it may still be in the nursery. Or try another search.</div>`;
         return;
       }
 
@@ -6421,6 +6514,12 @@ function renderDefinitions() {
         state.plants = normalizePlantsData(rows);
         state.kioskCatalogItems = buildKioskCatalogItems(state.plants);
         try { flagIndexCache = null; renderFlagLegend(); } catch (e) {}
+        try {
+          const items = getFinderItems();
+          document.querySelectorAll("#finderCategory option").forEach(o => {
+            if (o.value && !items.some(i => finderMatches(i, "", o.value, new Set()))) o.remove();
+          });
+        } catch (e) {}
         populateFilters(browserPlants());
         renderTraitChips();
         applyFilters();
@@ -6593,6 +6692,12 @@ function renderDefinitions() {
         showView("browser");
         runSearchGo("browser");
         setCrossRouteNote("browser", q, counts.nursery);
+        if (!counts.perennials && !counts.nursery) {
+          const note = document.createElement("div");
+          note.className = "cross-route-note";
+          note.innerHTML = `<span>&ldquo;${escapeHtml(q)}&rdquo; isn&rsquo;t in this catalog preview yet.${flagHintFor(q)} Ask the Lenexa team; it may still be in the nursery.</span>`;
+          els.summaryBar?.parentNode?.insertBefore(note, els.summaryBar);
+        }
       }
       const note = document.querySelector(".cross-route-note");
       if (note) setTimeout(() => { const y = note.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }, 450);
