@@ -2992,6 +2992,50 @@ window.fxRewardsClick = function (ctx) { try { if (typeof fxTrack === "function"
 .fx-rewards-banner .fx-rewards-x { position:absolute; top:6px; right:8px; background:none; border:0; font-size:20px; line-height:1; cursor:pointer; color:inherit; opacity:.55; }
 @media (max-width:600px){ .fx-rewards { flex-wrap:wrap; } .fx-rewards-join { width:100%; text-align:center; } }
 </style>
+<style id="header-premium">
+/* Premium, grounded header: segmented control, earthy tints, soft depth */
+html body {border-top:3px solid #b3161e}
+html body .pilot-header {min-height:84px;padding:14px 0;gap:22px;border-bottom:1px solid color-mix(in srgb, var(--border) 70%, transparent);margin-bottom:24px;--seg-bg:rgba(63,91,58,.06);--seg-line:rgba(63,91,58,.16);--seg-active:#fff;--seg-active-line:rgba(63,91,58,.18);--seg-accent:#3f5b3a}
+html[data-theme="dark"] body .pilot-header {--seg-bg:rgba(169,195,138,.06);--seg-line:rgba(169,195,138,.16);--seg-active:#2b3326;--seg-active-line:rgba(169,195,138,.28);--seg-accent:#b5cf93}
+
+html body .pilot-brand {padding:6px 11px;border-radius:11px;background:#fff;box-shadow:0 1px 2px rgba(30,40,25,.06), 0 4px 14px rgba(30,40,25,.06);border:1px solid rgba(63,91,58,.10)}
+html[data-theme="dark"] body .pilot-brand {border-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.06), 0 6px 20px rgba(0,0,0,.35)}
+html body .pilot-brand img {width:122px}
+html body .pilot-location {gap:6px;padding-left:20px;border-left:1px solid color-mix(in srgb, var(--border) 75%, transparent)}
+html body .pilot-location strong {font:600 1.3rem/1.1 Georgia, "Times New Roman", serif;letter-spacing:-.008em;color:var(--text)}
+html body .pilot-location .pilot-store {border:0;padding:0;border-radius:0;font:700 .66rem/1 Inter, "Segoe UI", Arial, sans-serif;letter-spacing:.22em;color:#a3262c;display:inline-flex;align-items:center;gap:7px;text-transform:uppercase}
+html body .pilot-location .pilot-store::before {content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.9}
+html[data-theme="dark"] body .pilot-location .pilot-store {color:#e08a86}
+
+/* Segmented navigation */
+html body .pilot-header .view-tabs {display:inline-flex !important;gap:2px !important;padding:4px !important;border-radius:999px;background:var(--seg-bg) !important;border:1px solid var(--seg-line) !important;box-shadow:inset 0 1px 2px rgba(30,40,25,.04) !important}
+html body .pilot-header .view-tab {border:0 !important;background:transparent !important;box-shadow:none !important;border-radius:999px !important;padding:10px 18px !important;min-height:0 !important;font:500 .92rem/1 Inter, "Segoe UI", Arial, sans-serif !important;letter-spacing:.005em;color:var(--text-muted) !important;gap:8px;transition:background .2s ease, color .2s ease, box-shadow .2s ease}
+html body .pilot-header .view-tab:hover {color:var(--text) !important;background:color-mix(in srgb, var(--seg-accent) 8%, transparent) !important}
+html body .pilot-header .view-tab.active {color:var(--text) !important;font-weight:600 !important;background:var(--seg-active) !important;box-shadow:0 0 0 1px var(--seg-active-line), 0 1px 2px rgba(30,40,25,.08), 0 3px 10px rgba(30,40,25,.06) !important}
+html[data-theme="dark"] body .pilot-header .view-tab.active {box-shadow:0 0 0 1px var(--seg-active-line), 0 2px 8px rgba(0,0,0,.30) !important}
+html body .pilot-header .view-tab .tab-icon svg {width:15px;height:15px;opacity:.6;transition:opacity .2s ease, color .2s ease}
+html body .pilot-header .view-tab.active .tab-icon svg {opacity:1;color:var(--seg-accent)}
+
+/* Theme toggle: matches the control */
+html body .pilot-header .theme-toggle {width:44px;height:44px;min-width:44px;padding:0 !important;justify-content:center;border-radius:50% !important;border:1px solid var(--seg-line) !important;background:var(--seg-bg) !important;color:var(--text-muted) !important;margin-left:4px}
+html body .pilot-header .theme-toggle:hover {color:var(--text) !important;background:color-mix(in srgb, var(--seg-accent) 10%, transparent) !important}
+html body .pilot-header .theme-label {display:none !important}
+html body .pilot-header .theme-toggle svg {width:18px;height:18px}
+
+@media (max-width:900px){
+  html body .pilot-header {margin-bottom:16px}
+  html body .pilot-header .hero-actions {align-items:center !important}
+  html body .pilot-header .view-tabs {display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 auto}
+  html body .pilot-header .view-tab {justify-content:center;padding:11px 6px !important;font-size:.84rem !important;white-space:nowrap}
+  html body .pilot-header .view-tab .tab-icon {display:none}
+}
+@media (max-width:600px){
+  html body .pilot-brand img {width:auto;height:40px}
+  html body .pilot-location strong {font-size:1.12rem}
+  html body .pilot-header .view-tab {font-size:.8rem !important;padding:11px 4px !important}
+  html body .pilot-header .theme-toggle {width:42px;height:42px;min-width:42px;align-self:center !important}
+}
+</style>
 </head>
 <body>
   <div id="finderSheet" class="finder-sheet" hidden role="dialog" aria-label="Directions">
