@@ -21,6 +21,24 @@
       } catch (e) {}
       return window.matchMedia && window.matchMedia("(max-width: 760px)").matches ? "phone" : "desktop";
     }
+    // Staff/testing opt-out: open the site once with ?notrack=1 on a device and it never sends analytics.
+    // ?notrack=0 turns analytics back on for that device.
+    var FX_NOTRACK = false;
+    try {
+      var _nt = new URLSearchParams(location.search).get("notrack");
+      if (_nt === "1") localStorage.setItem("fx-notrack", "1");
+      if (_nt === "0") localStorage.removeItem("fx-notrack");
+      FX_NOTRACK = localStorage.getItem("fx-notrack") === "1";
+      if (_nt === "1" || _nt === "0") {
+        document.addEventListener("DOMContentLoaded", function () {
+          var t = document.createElement("div");
+          t.textContent = _nt === "1" ? "Analytics off on this device. Your testing won't be counted." : "Analytics back on for this device.";
+          t.style.cssText = "position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;background:#2b3326;color:#fff;padding:12px 18px;border-radius:999px;font:600 14px/1.2 Inter,Segoe UI,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)";
+          document.body.appendChild(t); setTimeout(function () { t.remove(); }, 4500);
+        });
+      }
+    } catch (e) {}
+    if (FX_NOTRACK) FX_GA_ID = "";
     if (FX_GA_ID) {
       (function () {
         var g = document.createElement("script"); g.async = true;
