@@ -3037,6 +3037,16 @@ html body .pilot-header .theme-toggle svg {width:18px;height:18px}
   html body .pilot-header .theme-toggle {width:42px;height:42px;min-width:42px;align-self:center !important}
 }
 </style>
+<style id="search-clear">
+.search-field { position:relative; display:flex; flex:1 1 auto; min-width:0; }
+.search-field > input { flex:1 1 auto; width:100%; min-width:0; padding-right:44px !important; }
+.search-clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:30px; height:30px; border-radius:50%; border:0; display:none; align-items:center; justify-content:center; cursor:pointer; background:color-mix(in srgb, var(--text) 10%, transparent); color:var(--text); padding:0; }
+.search-clear:hover { background:color-mix(in srgb, var(--text) 16%, transparent); }
+.search-clear svg { width:14px; height:14px; }
+.search-field.has-value .search-clear { display:inline-flex; }
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; display:none; }
+@media (pointer:coarse) { .search-clear { width:34px; height:34px; right:6px; } }
+</style>
 </head>
 <body>
   <div id="finderSheet" class="finder-sheet" hidden role="dialog" aria-label="Directions">
@@ -5222,6 +5232,35 @@ function renderDefinitions() {
       const header = document.querySelector(".pilot-header");
       if (host && header) header.insertAdjacentElement("afterend", div);
       if (typeof fxTrack === "function") fxTrack("rewards_banner_view", { context: ctx });
+    });
+
+    // Clear (x) button inside every search box, on all screen sizes
+    document.addEventListener("DOMContentLoaded", () => {
+      ["heroSearch", "searchInput", "finderSearch", "kioskSearch"].forEach(id => {
+        const input = document.getElementById(id);
+        if (!input || input.closest(".search-field")) return;
+        const wrap = document.createElement("span");
+        wrap.className = "search-field";
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "search-clear";
+        btn.setAttribute("aria-label", "Clear search");
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        wrap.appendChild(btn);
+        const sync = () => wrap.classList.toggle("has-value", !!input.value);
+        input.addEventListener("input", sync);
+        btn.addEventListener("click", () => {
+          input.value = "";
+          sync();
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.focus();
+          if (typeof fxTrack === "function") fxTrack("search_clear", { context: id });
+        });
+        sync();
+        setInterval(sync, 800);
+      });
     });
     function openPhotoLightbox(src, name) {
       let box = document.getElementById("photoLightbox");
