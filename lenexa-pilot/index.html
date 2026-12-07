@@ -3047,6 +3047,12 @@ html body .pilot-header .theme-toggle svg {width:18px;height:18px}
 input[type="search"]::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; display:none; }
 @media (pointer:coarse) { .search-clear { width:34px; height:34px; right:6px; } }
 </style>
+<style id="smart-search">
+.cross-route-note { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 12px; padding:12px 16px; border-radius:14px; background:color-mix(in srgb, var(--pilot-solid, #3f5b3a) 8%, var(--panel, transparent)); border:1px solid color-mix(in srgb, var(--pilot-solid, #3f5b3a) 22%, transparent); color:var(--text); font-size:.95rem; }
+html[data-theme="dark"] .cross-route-note { background:rgba(169,195,138,.08); border-color:rgba(169,195,138,.25); }
+.cross-route-btn { font:inherit; font-weight:700; color:var(--text); background:none; border:1px solid color-mix(in srgb, var(--text) 25%, transparent); border-radius:999px; padding:7px 14px; cursor:pointer; white-space:nowrap; }
+.cross-route-btn:hover { border-color:var(--text); }
+</style>
 </head>
 <body>
   <div id="finderSheet" class="finder-sheet" hidden role="dialog" aria-label="Directions">
@@ -3116,10 +3122,10 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance:none; ap
     <section class="pilot-hero" aria-labelledby="pilot-title">
       <div class="pilot-hero-copy">
         <h1 id="pilot-title" aria-label="Find your next favorite plant(s).">Find your next<br>favorite <span class="hero-plant">plant<span class="hero-ending"><span class="hero-aside">(<span class="hero-s">s</span>)</span>.</span></span></h1>
-        <p>Browse perennials for your garden, save your favorites, and find your way around our Lenexa nursery.</p>
+        <p>Search any perennial, tree or shrub. We&rsquo;ll show you what we carry and exactly where it grows in our Lenexa nursery.</p>
         <form class="hero-search" role="search" id="heroSearchForm">
           <label for="heroSearch" class="sr-only">Search perennials</label>
-          <input id="heroSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search perennials, like hosta or salvia">
+          <input id="heroSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="Try hosta, hydrangea or Japanese maple">
           <button type="submit" class="hero-go">Search</button>
         </form>
         <div class="pilot-hero-buttons">
@@ -6483,14 +6489,56 @@ function renderDefinitions() {
       els.searchInput.focus({preventScroll:true});
       els.browserView.scrollIntoView({behavior:"smooth"});
     });
+    // Smart search: send people to Perennials or the Nursery map, whichever fits what they typed
+    function smartSearchCounts(q) {
+      const nq = normalizeText(q);
+      if (!nq) return { perennials: 0, nursery: 0 };
+      const perennials = browserPlants().filter(p => matchesSearch(p, nq)).length;
+      const nursery = getFinderItems().filter(i => isTreeOrShrub(i) && normalizeText([i.name, i.category, i.area, i.browserGroup].join(" ")).includes(nq)).length;
+      return { perennials, nursery };
+    }
+    function setCrossRouteNote(view, q, otherCount) {
+      document.querySelectorAll(".cross-route-note").forEach(n => n.remove());
+      if (!otherCount) return;
+      const toNursery = view === "browser";
+      const note = document.createElement("div");
+      note.className = "cross-route-note";
+      note.innerHTML = `<span>Also <strong>${otherCount}</strong> ${toNursery ? "tree" + (otherCount === 1 ? "" : "s") + " &amp; shrubs" : "perennial" + (otherCount === 1 ? "" : "s")} match &ldquo;${escapeHtml(q)}&rdquo;.</span>
+        <button type="button" class="cross-route-btn">${toNursery ? "See them on the nursery map" : "See perennials"} &rarr;</button>`;
+      note.querySelector("button").addEventListener("click", () => routeSearch(q, toNursery ? "finder" : "browser", true));
+      const anchor = toNursery ? els.summaryBar : els.finderResults;
+      anchor?.parentNode?.insertBefore(note, anchor);
+    }
+    function routeSearch(q, dest, fromNote) {
+      const counts = smartSearchCounts(q);
+      if (!dest) dest = (counts.nursery > 0 && counts.nursery > counts.perennials) ? "finder" : "browser";
+      if (dest === "finder") {
+        els.finderSearch.value = q;
+        els.finderSearch.dispatchEvent(new Event("input", { bubbles: true }));
+        showView("finder");
+        runSearchGo("finder");
+        setCrossRouteNote("finder", q, counts.perennials);
+      } else {
+        els.searchInput.value = q;
+        els.searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        showView("browser");
+        runSearchGo("browser");
+        setCrossRouteNote("browser", q, counts.nursery);
+      }
+      const note = document.querySelector(".cross-route-note");
+      if (note) setTimeout(() => { const y = note.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }, 450);
+      if (typeof fxTrack === "function") fxTrack(fromNote ? "search_cross_route" : "smart_search", { search_term: q.toLowerCase().slice(0, 60), context: dest, perennials: counts.perennials, nursery: counts.nursery });
+    }
+    window.fxRouteSearch = routeSearch;
     document.getElementById("heroSearchForm")?.addEventListener("submit", e => {
       e.preventDefault();
       const q = document.getElementById("heroSearch").value.trim();
-      els.searchInput.value = q;
-      showView("browser");
-      runSearchGo("browser");
       document.getElementById("heroSearch").blur();
+      if (!q) { showView("browser"); runSearchGo("browser"); return; }
+      routeSearch(q);
     });
+    // Typing a new search in either tab clears the cross-link note
+    [els.searchInput, els.finderSearch].forEach(inp => inp?.addEventListener("input", e => { if (e.isTrusted) document.querySelectorAll(".cross-route-note").forEach(n => n.remove()); }));
     document.getElementById("pointerToMap")?.addEventListener("click", () => {
       showView("finder");
       els.finderView.scrollIntoView({behavior:"smooth"});
