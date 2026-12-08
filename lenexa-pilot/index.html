@@ -3136,6 +3136,16 @@ window.fxCode128Svg = function (text, opts) {
 .flag-hint-link .mini-flag{width:9px;height:12px;background:var(--flag);clip-path:polygon(0 0,100% 30%,0 60%);display:inline-block}
 body.kiosk-mode .flag-types-list li{font-size:1rem;padding:6px 12px}
 </style>
+<style id="finder-map-first">
+@media (max-width:1200px){
+  #finderView .finder-layout{display:flex;flex-direction:column;gap:16px}
+  #finderView .finder-layout > .map-shell{display:contents}
+  #finderView .finder-layout > .map-shell > .panel:first-child{order:-2}
+  #finderView .finder-layout > .panel:first-child{order:-1}
+  #finderView .finder-layout > .map-shell > *:not(:first-child){order:1}
+  #finderView.finder-has-query .finder-layout > .panel:first-child{order:-3}
+}
+</style>
 <style id="finder-photos">
 .finder-card.has-thumb{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;text-align:left}
 .finder-card-body{display:block;min-width:0}
@@ -5907,9 +5917,9 @@ function renderDefinitions() {
         state.finderFocusedZoneId = "";
         state.finderRevealMap = false;
         applyFinderFilters();
-        const target = window.innerWidth > 900
+        const target = window.innerWidth > 1200
           ? (document.querySelector("#finderView .finder-layout") || els.finderResults)
-          : (finderMapScrollTarget() || els.finderResults);
+          : (els.finderResults.closest(".panel") || els.finderResults);
         runResultsScrollNow("finder", els.finderSearch.value, target, els.finderSearch);
       }
     }
@@ -6205,6 +6215,8 @@ function renderDefinitions() {
     function applyFinderFilters() {
       state.finderQuery = normalizeText(els.finderSearch.value);
       state.finderCategory = els.finderCategory.value;
+      // Phones and tablets: map and flags come first until someone searches or filters, then results lead
+      els.finderView?.classList.toggle("finder-has-query", !!(state.finderQuery || state.finderCategory || state.finderTraits.size));
       state.finderResults = rankByRelevance(sortFinderItems(
         getFinderItems().filter(item => finderMatches(item, state.finderQuery, state.finderCategory, state.finderTraits))
       ), state.finderQuery, it => it.name, it => [it.browserGroup, it.category].join(" "));
