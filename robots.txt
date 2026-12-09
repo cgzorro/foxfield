@@ -4,5 +4,6 @@ Disallow: /proposal
 Disallow: /partner
 Disallow: /grimms
 Disallow: /grimms.html
+Disallow: /lenexa-pilot
 
 Sitemap: https://foxfield.studio/sitemap.xml
