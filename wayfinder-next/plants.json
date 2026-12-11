@@ -23,7 +23,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Echinacea_purpurea_Grandview_Prairie.jpg/500px-Echinacea_purpurea_Grandview_Prairie.jpg",
   "description": "Echinacea purpurea. Mature size 2-4' tall × 1.5-2' wide. Purple in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -35,7 +35,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-002",
@@ -61,7 +62,7 @@
   "native": true,
   "price": "$16.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Echinacea_purpurea_Grandview_Prairie.jpg/500px-Echinacea_purpurea_Grandview_Prairie.jpg",
   "description": "Echinacea purpurea 'PowWow Wild Berry'. Mature size 1.5-2' tall × 1.5' wide. Magenta in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -73,7 +74,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-003",
@@ -137,7 +139,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Echinacea_pallida_%288%29.jpg/500px-Echinacea_pallida_%288%29.jpg",
   "description": "Echinacea pallida. Mature size 3-4' tall × 1.5' wide. Pink in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -149,7 +151,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-005",
@@ -175,7 +178,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Rudbeckia_fulgida.JPG/500px-Rudbeckia_fulgida.JPG",
   "description": "Rudbeckia fulgida 'Goldsturm'. Mature size 2-3' tall × 2' wide. Yellow in summer–fall. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -187,7 +190,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Jerzy Opioła, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-006",
@@ -213,7 +217,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Rudbeckia_hirta_kz03.jpg/500px-Rudbeckia_hirta_kz03.jpg",
   "description": "Rudbeckia hirta. Mature size 1-3' tall × 1-2' wide. Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -225,7 +229,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-007",
@@ -251,7 +256,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Rudbeckia_subtomentosa_01.JPG/500px-Rudbeckia_subtomentosa_01.JPG",
   "description": "Rudbeckia subtomentosa. Mature size 4-5' tall × 2' wide. Yellow in late summer. Deer Resistant, Pollinator Friendly, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -263,7 +268,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Aleksandrs Balodis, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-008",
@@ -289,7 +295,7 @@
   "native": true,
   "price": "$24.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Baptisia_australis.jpg/500px-Baptisia_australis.jpg",
   "description": "Baptisia australis. Mature size 3-4' tall × 3-4' wide. Blue in spring. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -301,7 +307,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-009",
@@ -365,7 +372,7 @@
   "native": true,
   "price": "$24.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Baptisia_alba_var._macrophylla.jpg/500px-Baptisia_alba_var._macrophylla.jpg",
   "description": "Baptisia alba. Mature size 3-4' tall × 3' wide. White in spring. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -377,7 +384,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-011",
@@ -403,7 +411,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Monarda_didyma_inflorescence_and_upper_cauline_leaves.jpg/500px-Monarda_didyma_inflorescence_and_upper_cauline_leaves.jpg",
   "description": "Monarda didyma 'Jacob Cline'. Mature size 3-4' tall × 2-3' wide. Red in summer. Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -415,7 +423,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Alex Abair, CC BY 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-012",
@@ -441,7 +450,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Monarda_fistulosa_Arkansas.jpg/500px-Monarda_fistulosa_Arkansas.jpg",
   "description": "Monarda fistulosa. Mature size 2-4' tall × 2-3' wide. Lavender in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -453,7 +462,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-013",
@@ -517,7 +527,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Salvia_nemorosa-IMG_3624.jpg/500px-Salvia_nemorosa-IMG_3624.jpg",
   "description": "Salvia nemorosa 'May Night'. Mature size 1.5-2' tall × 1.5' wide. Violet in late spring. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -529,7 +539,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: C T Johansson, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-015",
@@ -555,7 +566,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Salvia_nemorosa-IMG_3624.jpg/500px-Salvia_nemorosa-IMG_3624.jpg",
   "description": "Salvia nemorosa 'Caradonna'. Mature size 1.5-2' tall × 1.5' wide. Violet in late spring. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -567,7 +578,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: C T Johansson, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-016",
@@ -631,7 +643,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Russian_sage_by_RO_IV.jpg/500px-Russian_sage_by_RO_IV.jpg",
   "description": "Perovskia atriplicifolia. Mature size 3-4' tall × 3' wide. Lavender in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -643,7 +655,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Rationalobserver, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-018",
@@ -707,7 +720,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Nepeta_faassenii6.jpg/500px-Nepeta_faassenii6.jpg",
   "description": "Nepeta x faassenii 'Walker's Low'. Mature size 2-3' tall × 2-3' wide. Lavender in late spring–fall. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -719,7 +732,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: KENPEI, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-020",
@@ -745,7 +759,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Nepeta_faassenii6.jpg/500px-Nepeta_faassenii6.jpg",
   "description": "Nepeta 'Cat's Pajamas'. Mature size 1' tall × 1.5' wide. Violet in late spring–summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -757,7 +771,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: KENPEI, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-021",
@@ -859,7 +874,7 @@
   "native": false,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Hemerocallis_lilioasphodelus.jpg/500px-Hemerocallis_lilioasphodelus.jpg",
   "description": "Hemerocallis 'Stella de Oro'. Mature size 1-1.5' tall × 1.5' wide. Gold in summer. Drought Tolerant.",
   "notes": "",
   "place": {
@@ -871,7 +886,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Doronenko, CC BY 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-024",
@@ -897,7 +913,7 @@
   "native": false,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Hemerocallis_lilioasphodelus.jpg/500px-Hemerocallis_lilioasphodelus.jpg",
   "description": "Hemerocallis 'Happy Returns'. Mature size 1.5' tall × 1.5' wide. Lemon Yellow in summer. Drought Tolerant.",
   "notes": "",
   "place": {
@@ -909,7 +925,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Doronenko, CC BY 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-025",
@@ -1049,7 +1066,7 @@
   "native": false,
   "price": "$29.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Lactiflora1b.UME.jpg/500px-Lactiflora1b.UME.jpg",
   "description": "Paeonia lactiflora 'Sarah Bernhardt'. Mature size 3' tall × 3' wide. Pink in late spring. Deer Resistant.",
   "notes": "",
   "place": {
@@ -1061,7 +1078,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Ulf Eliasson, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-029",
@@ -1087,7 +1105,7 @@
   "native": false,
   "price": "$29.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Lactiflora1b.UME.jpg/500px-Lactiflora1b.UME.jpg",
   "description": "Paeonia lactiflora 'Festiva Maxima'. Mature size 3' tall × 3' wide. White in late spring. Deer Resistant.",
   "notes": "",
   "place": {
@@ -1099,7 +1117,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Ulf Eliasson, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-030",
@@ -1163,7 +1182,7 @@
   "native": false,
   "price": "$59.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Lactiflora1b.UME.jpg/500px-Lactiflora1b.UME.jpg",
   "description": "Paeonia 'Bartzella'. Mature size 2.5-3' tall × 3' wide. Yellow in late spring. Deer Resistant.",
   "notes": "",
   "place": {
@@ -1175,7 +1194,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Ulf Eliasson, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-032",
@@ -1239,7 +1259,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Phlox_paniculata_eva_cullum.jpeg/500px-Phlox_paniculata_eva_cullum.jpeg",
   "description": "Phlox paniculata 'Jeana'. Mature size 4-5' tall × 2' wide. Lavender Pink in summer. Pollinator Friendly. North American native species.",
   "notes": "",
   "place": {
@@ -1251,7 +1271,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Kristian Peters, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-034",
@@ -1277,7 +1298,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Phlox_paniculata_eva_cullum.jpeg/500px-Phlox_paniculata_eva_cullum.jpeg",
   "description": "Phlox paniculata 'Bright Eyes'. Mature size 2-3' tall × 2' wide. Pink in summer. Pollinator Friendly. North American native species.",
   "notes": "",
   "place": {
@@ -1289,7 +1310,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Kristian Peters, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-035",
@@ -1315,7 +1337,7 @@
   "native": true,
   "price": "$7.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Shibazakura.JPG/500px-Shibazakura.JPG",
   "description": "Phlox subulata 'Emerald Blue'. Mature size 6\" tall × 2' wide. Blue in spring. Deer Resistant, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -1327,7 +1349,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-036",
@@ -1353,7 +1376,7 @@
   "native": true,
   "price": "$7.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Shibazakura.JPG/500px-Shibazakura.JPG",
   "description": "Phlox subulata 'Candy Stripe'. Mature size 6\" tall × 2' wide. Pink & White in spring. Deer Resistant, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -1365,7 +1388,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-037",
@@ -1391,7 +1415,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Sedum_spectabile_-_blossom_top_%28aka%29.jpg/500px-Sedum_spectabile_-_blossom_top_%28aka%29.jpg",
   "description": "Hylotelephium 'Autumn Joy' (Sedum). Mature size 2' tall × 2' wide. Pink to Rust in late summer–fall. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -1403,7 +1427,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: André Karwath, CC BY-SA 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-038",
@@ -1429,7 +1454,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Sedum_spectabile_-_blossom_top_%28aka%29.jpg/500px-Sedum_spectabile_-_blossom_top_%28aka%29.jpg",
   "description": "Hylotelephium 'Matrona' (Sedum). Mature size 2' tall × 2' wide. Pink in late summer–fall. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -1441,7 +1466,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: André Karwath, CC BY-SA 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-039",
@@ -1467,7 +1493,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Sedum_spectabile_-_blossom_top_%28aka%29.jpg/500px-Sedum_spectabile_-_blossom_top_%28aka%29.jpg",
   "description": "Hylotelephium spectabile (Sedum spectabile). Mature size 1.5-2' tall × 1.5-2' wide. Pink in late summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -1479,7 +1505,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: André Karwath, CC BY-SA 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-040",
@@ -1505,7 +1532,7 @@
   "native": false,
   "price": "$7.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sedum_reflexum_1_by_Line1.jpg/500px-Sedum_reflexum_1_by_Line1.jpg",
   "description": "Sedum rupestre 'Angelina'. Mature size 4-6\" tall × 2' wide. Yellow in summer. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -1517,7 +1544,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Liné1, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-041",
@@ -1543,7 +1571,7 @@
   "native": false,
   "price": "$7.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Phedimus_spurius_IMG_7179.JPG/500px-Phedimus_spurius_IMG_7179.JPG",
   "description": "Sedum spurium 'Dragon's Blood'. Mature size 4-6\" tall × 2' wide. Red in summer. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -1555,7 +1583,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Bjoertvedt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-042",
@@ -1581,7 +1610,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Coreopsis_verticillata.jpg/500px-Coreopsis_verticillata.jpg",
   "description": "Coreopsis verticillata 'Zagreb'. Mature size 1-1.5' tall × 1.5' wide. Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -1593,7 +1622,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Chrumps, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-043",
@@ -1619,7 +1649,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Coreopsis_verticillata.jpg/500px-Coreopsis_verticillata.jpg",
   "description": "Coreopsis verticillata 'Moonbeam'. Mature size 1.5-2' tall × 1.5' wide. Pale Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -1631,7 +1661,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Chrumps, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-044",
@@ -1657,7 +1688,7 @@
   "native": true,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Coreopsis_lanceolata_Sterntaler.JPG/500px-Coreopsis_lanceolata_Sterntaler.JPG",
   "description": "Coreopsis lanceolata. Mature size 1-2' tall × 1.5' wide. Yellow in late spring–summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -1669,7 +1700,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Qwertzy2, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-045",
@@ -1695,7 +1727,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Achillea_millefolium.jpg/500px-Achillea_millefolium.jpg",
   "description": "Achillea 'Moonshine'. Mature size 2' tall × 2' wide. Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -1707,7 +1739,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-046",
@@ -1771,7 +1804,7 @@
   "native": true,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Achillea_millefolium_%28bright%29.jpg/500px-Achillea_millefolium_%28bright%29.jpg",
   "description": "Achillea millefolium. Mature size 2-3' tall × 2' wide. White in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -1783,7 +1816,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: SAplants, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-048",
@@ -1809,7 +1843,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Leucanthemum_x_superbum_%27Becky%27_in_NH.jpg/500px-Leucanthemum_x_superbum_%27Becky%27_in_NH.jpg",
   "description": "Leucanthemum x superbum 'Becky'. Mature size 3' tall × 2' wide. White in summer. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -1821,7 +1855,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Captain-tucker, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-049",
@@ -1847,7 +1882,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Leucanthemum_x_superbum_%27Becky%27_in_NH.jpg/500px-Leucanthemum_x_superbum_%27Becky%27_in_NH.jpg",
   "description": "Leucanthemum x superbum 'Snowcap'. Mature size 1-1.5' tall × 1.5' wide. White in summer. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -1859,7 +1894,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Captain-tucker, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-050",
@@ -1885,7 +1921,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Gaillardia_x_grandiflora_%27Oranges_and_Lemons%27_in_NH.jpg/500px-Gaillardia_x_grandiflora_%27Oranges_and_Lemons%27_in_NH.jpg",
   "description": "Gaillardia x grandiflora 'Arizona Sun'. Mature size 1' tall × 1' wide. Red & Yellow in summer–fall. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -1897,7 +1933,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Captain-tucker, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-051",
@@ -1923,7 +1960,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Asclepias_tuberosa_interior.jpg/500px-Asclepias_tuberosa_interior.jpg",
   "description": "Asclepias tuberosa. Mature size 1.5-2.5' tall × 1.5' wide. Orange in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -1935,7 +1972,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-052",
@@ -1961,7 +1999,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Swamp_milkweed_monarch.jpg/500px-Swamp_milkweed_monarch.jpg",
   "description": "Asclepias incarnata. Mature size 3-4' tall × 2' wide. Pink in summer. Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -1973,7 +2011,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Teune, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-053",
@@ -1999,7 +2038,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Asclepias_syriacus.tif/500px-Asclepias_syriacus.tif.jpg",
   "description": "Asclepias syriaca. Mature size 3-5' tall × 2' wide. Mauve in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -2011,7 +2050,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Amos Oliver Doyle, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-054",
@@ -2037,7 +2077,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Symphyotrichum_novae-angliae3.jpg/500px-Symphyotrichum_novae-angliae3.jpg",
   "description": "Symphyotrichum novae-angliae. Mature size 3-5' tall × 2-3' wide. Purple in fall. Pollinator Friendly, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -2049,7 +2089,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-055",
@@ -2075,7 +2116,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Symphyotrichum_oblongifolium_10587916.jpg/500px-Symphyotrichum_oblongifolium_10587916.jpg",
   "description": "Symphyotrichum oblongifolium 'October Skies'. Mature size 1.5-2' tall × 2' wide. Blue in fall. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -2087,7 +2128,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: aarongunnar, CC BY 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-056",
@@ -2113,7 +2155,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Symphyotrichum_novae-angliae3.jpg/500px-Symphyotrichum_novae-angliae3.jpg",
   "description": "Symphyotrichum novae-angliae 'Purple Dome'. Mature size 1.5-2' tall × 2' wide. Purple in fall. Pollinator Friendly, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -2125,7 +2167,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-057",
@@ -2151,7 +2194,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Symphyotrichum_laeve_93797924_%28cropped%29.jpg/500px-Symphyotrichum_laeve_93797924_%28cropped%29.jpg",
   "description": "Symphyotrichum laeve. Mature size 2-4' tall × 2' wide. Blue in fall. Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -2163,7 +2206,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Kathleen Houlahan Chayer, CC0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-058",
@@ -2189,7 +2233,7 @@
   "native": true,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Liatris_spicata_003.JPG/500px-Liatris_spicata_003.JPG",
   "description": "Liatris spicata. Mature size 2-4' tall × 1.5' wide. Purple in summer. Deer Resistant, Pollinator Friendly, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -2201,7 +2245,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: H. Zell, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-059",
@@ -2227,7 +2272,7 @@
   "native": true,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Liatris_spicata_003.JPG/500px-Liatris_spicata_003.JPG",
   "description": "Liatris spicata 'Kobold'. Mature size 1.5-2' tall × 1.5' wide. Purple in summer. Deer Resistant, Pollinator Friendly, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -2239,7 +2284,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: H. Zell, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-060",
@@ -2265,7 +2311,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Liatris_aspera2.jpg/500px-Liatris_aspera2.jpg",
   "description": "Liatris aspera. Mature size 2-4' tall × 1.5' wide. Purple in late summer. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -2277,7 +2323,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-061",
@@ -2303,7 +2350,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Heliopsis_July_2011-2.jpg/500px-Heliopsis_July_2011-2.jpg",
   "description": "Heliopsis helianthoides. Mature size 3-5' tall × 2-3' wide. Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -2315,7 +2362,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Alvesgaspar, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-062",
@@ -2341,7 +2389,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Helianthus_angustifolius_2.jpg/500px-Helianthus_angustifolius_2.jpg",
   "description": "Helianthus angustifolius. Mature size 5-7' tall × 3' wide. Yellow in fall. Pollinator Friendly, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -2353,7 +2401,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-063",
@@ -2379,7 +2428,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Helianthus_maximiliani_NPS-1.jpg/500px-Helianthus_maximiliani_NPS-1.jpg",
   "description": "Helianthus maximiliani. Mature size 4-8' tall × 3' wide. Yellow in fall. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -2391,7 +2440,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Jim Pisarowicz, NPS, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-064",
@@ -2417,7 +2467,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Helenium_autumnale1.jpg/500px-Helenium_autumnale1.jpg",
   "description": "Helenium autumnale 'Mardi Gras'. Mature size 3' tall × 2' wide. Orange & Yellow in late summer. Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -2429,7 +2479,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-065",
@@ -2455,7 +2506,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Hoverfly_on_Agastache_Blue_Fortune.jpg/500px-Hoverfly_on_Agastache_Blue_Fortune.jpg",
   "description": "Agastache 'Blue Fortune'. Mature size 3' tall × 2' wide. Blue in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -2467,7 +2518,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Benh LIEU SONG, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-066",
@@ -2493,7 +2545,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Hoverfly_on_Agastache_Blue_Fortune.jpg/500px-Hoverfly_on_Agastache_Blue_Fortune.jpg",
   "description": "Agastache 'Kudos Mandarin'. Mature size 1.5' tall × 1.5' wide. Orange in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -2505,7 +2557,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Benh LIEU SONG, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-067",
@@ -2531,7 +2584,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Bombus_norvegicus_-_Veronica_spicata_-_Keila.jpg/500px-Bombus_norvegicus_-_Veronica_spicata_-_Keila.jpg",
   "description": "Veronica spicata 'Royal Candles'. Mature size 1-1.5' tall × 1.5' wide. Blue in summer. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -2543,7 +2596,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-068",
@@ -2569,7 +2623,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Bombus_norvegicus_-_Veronica_spicata_-_Keila.jpg/500px-Bombus_norvegicus_-_Veronica_spicata_-_Keila.jpg",
   "description": "Veronica spicata 'Red Fox'. Mature size 1-1.5' tall × 1.5' wide. Pink in summer. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -2581,7 +2635,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-069",
@@ -2607,7 +2662,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/CulversRoot.jpg/500px-CulversRoot.jpg",
   "description": "Veronicastrum virginicum. Mature size 4-6' tall × 2-3' wide. White in summer. Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -2619,7 +2674,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Crazytwoknobs, CC BY 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-070",
@@ -2645,7 +2701,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Penstemon_digitalis.jpg/500px-Penstemon_digitalis.jpg",
   "description": "Penstemon digitalis 'Husker Red'. Mature size 2-3' tall × 1.5' wide. White in late spring. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -2657,7 +2713,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-071",
@@ -2683,7 +2740,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Penstemon_digitalis.jpg/500px-Penstemon_digitalis.jpg",
   "description": "Penstemon 'Dark Towers'. Mature size 2-3' tall × 1.5' wide. Pink in late spring. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -2695,7 +2752,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-072",
@@ -2721,7 +2779,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Vernonia_lettermanii.jpg/500px-Vernonia_lettermanii.jpg",
   "description": "Vernonia lettermannii 'Iron Butterfly'. Mature size 2-3' tall × 2-3' wide. Purple in late summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -2733,7 +2791,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-073",
@@ -2759,7 +2818,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Joe_Pye_5426.JPG/500px-Joe_Pye_5426.JPG",
   "description": "Eutrochium dubium 'Little Joe'. Mature size 3-4' tall × 2-3' wide. Mauve in summer. Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -2771,7 +2830,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Pollinator, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-074",
@@ -2797,7 +2857,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Joe_Pye_5426.JPG/500px-Joe_Pye_5426.JPG",
   "description": "Eutrochium dubium 'Baby Joe'. Mature size 2-3' tall × 2' wide. Mauve in summer. Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -2809,7 +2869,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Pollinator, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-075",
@@ -2835,7 +2896,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Solidago_rugosa_var_aspera.jpg/500px-Solidago_rugosa_var_aspera.jpg",
   "description": "Solidago rugosa 'Fireworks'. Mature size 3-4' tall × 3' wide. Yellow in fall. Deer Resistant, Pollinator Friendly, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -2847,7 +2908,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Mason Brock, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-076",
@@ -2873,7 +2935,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Coreopsis_verticillata.jpg/500px-Coreopsis_verticillata.jpg",
   "description": "Coreopsis 'Full Moon'. Mature size 2' tall × 2' wide. Pale Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -2885,7 +2947,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Chrumps, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-077",
@@ -2987,7 +3050,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Scabiosa_columbaria_Butterfly_Blue_2.jpg/500px-Scabiosa_columbaria_Butterfly_Blue_2.jpg",
   "description": "Scabiosa columbaria 'Butterfly Blue'. Mature size 1-1.5' tall × 1' wide. Blue in summer–fall. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -2999,7 +3062,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Stan Shebs, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-080",
@@ -3025,7 +3089,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Platycodon_grandiflorum2.jpg/500px-Platycodon_grandiflorum2.jpg",
   "description": "Platycodon grandiflorus. Mature size 2' tall × 1.5' wide. Blue in summer. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -3037,7 +3101,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-081",
@@ -3063,7 +3128,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/%28MHNT%29_Oenothera_lindheimeri.jpg/500px-%28MHNT%29_Oenothera_lindheimeri.jpg",
   "description": "Oenothera lindheimeri 'Whirling Butterflies'. Mature size 2-3' tall × 2-3' wide. White in summer–fall. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -3075,7 +3140,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Didier Descouens, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-082",
@@ -3101,7 +3167,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Oenothera_macrocarpa_Tennessee.jpg/500px-Oenothera_macrocarpa_Tennessee.jpg",
   "description": "Oenothera macrocarpa. Mature size 8-12\" tall × 1.5' wide. Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -3113,7 +3179,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Mason Brock, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-083",
@@ -3139,7 +3206,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Eryngium_yuccifolium.jpg/500px-Eryngium_yuccifolium.jpg",
   "description": "Eryngium yuccifolium. Mature size 3-4' tall × 2' wide. Greenish White in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -3151,7 +3218,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-084",
@@ -3177,7 +3245,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Echinops_bannaticus_-_Boule_azur%C3%A9e.jpg/500px-Echinops_bannaticus_-_Boule_azur%C3%A9e.jpg",
   "description": "Echinops bannaticus 'Taplow Blue'. Mature size 3-4' tall × 2' wide. Blue in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -3189,7 +3257,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: JackyM59, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-085",
@@ -3215,7 +3284,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Dalea_purpurea_Arkansas.jpg/500px-Dalea_purpurea_Arkansas.jpg",
   "description": "Dalea purpurea. Mature size 1-3' tall × 1.5' wide. Purple in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -3227,7 +3296,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-086",
@@ -3253,7 +3323,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Geum_triflorum_4879.JPG/500px-Geum_triflorum_4879.JPG",
   "description": "Geum triflorum. Mature size 1' tall × 1' wide. Pink in spring. Deer Resistant, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -3265,7 +3335,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-087",
@@ -3291,7 +3362,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Pasque_Flower_%28Pulsatilla_vulgaris%29_%2817022184800%29.jpg/500px-Pasque_Flower_%28Pulsatilla_vulgaris%29_%2817022184800%29.jpg",
   "description": "Pulsatilla vulgaris. Mature size 1' tall × 1' wide. Purple in early spring. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -3303,7 +3374,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Bernard Dupont, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-088",
@@ -3367,7 +3439,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Sibirische_Schwertlilie%2C_Iris_sibirica_06.JPG/500px-Sibirische_Schwertlilie%2C_Iris_sibirica_06.JPG",
   "description": "Iris sibirica 'Caesar's Brother'. Mature size 3' tall × 2' wide. Purple in late spring. Deer Resistant, Wet Tolerant.",
   "notes": "",
   "place": {
@@ -3379,7 +3451,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0 at, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-090",
@@ -3405,7 +3478,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Blue_Flag%2C_Ottawa.jpg/500px-Blue_Flag%2C_Ottawa.jpg",
   "description": "Iris versicolor. Mature size 2-3' tall × 1.5' wide. Blue Violet in late spring. Deer Resistant, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -3417,7 +3490,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: D. Gordon E. Robertson, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-091",
@@ -3443,7 +3517,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Ursa_ajlo_1.jpg/500px-Ursa_ajlo_1.jpg",
   "description": "Allium 'Millenium'. Mature size 1.5' tall × 1.5' wide. Rose Purple in late summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -3455,7 +3529,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Thomas Pusch, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-092",
@@ -3481,7 +3556,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Alcea_rosea_purple.jpg/500px-Alcea_rosea_purple.jpg",
   "description": "Alcea rosea 'Halo Mix'. Mature size 5-6' tall × 2' wide. Mixed in summer. Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -3493,7 +3568,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: PJDespa, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-093",
@@ -3519,7 +3595,7 @@
   "native": true,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Penstemon_digitalis.jpg/500px-Penstemon_digitalis.jpg",
   "description": "Penstemon digitalis. Mature size 2-3' tall × 1.5' wide. White in late spring. Deer Resistant, Pollinator Friendly. North American native species.",
   "notes": "",
   "place": {
@@ -3531,7 +3607,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-094",
@@ -3557,7 +3634,7 @@
   "native": false,
   "price": "$15.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Kniphofia_uvaria_%28Xanthorrhoeaceae%29_%284576236590%29.jpg/500px-Kniphofia_uvaria_%28Xanthorrhoeaceae%29_%284576236590%29.jpg",
   "description": "Kniphofia 'Papaya Popsicle'. Mature size 1.5' tall × 1.5' wide. Orange in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -3569,7 +3646,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: yakovlev.alexey, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-095",
@@ -3595,7 +3673,7 @@
   "native": true,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Physostegiavirg.jpg/500px-Physostegiavirg.jpg",
   "description": "Physostegia virginiana. Mature size 2-4' tall × 2' wide. Pink in late summer. Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -3607,7 +3685,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Hardyplants, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-096",
@@ -3633,7 +3712,7 @@
   "native": false,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Spiderwort_Blue_Flower_2.JPG/500px-Spiderwort_Blue_Flower_2.JPG",
   "description": "Tradescantia 'Sweet Kate'. Mature size 1-1.5' tall × 1.5' wide. Blue in late spring–summer. Deer Resistant, Wet Tolerant.",
   "notes": "",
   "place": {
@@ -3645,7 +3724,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Jon Zander, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-097",
@@ -3671,7 +3751,7 @@
   "native": false,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/0_Stachys_byzantina_-_Yvoire_%282%29.JPG/500px-0_Stachys_byzantina_-_Yvoire_%282%29.JPG",
   "description": "Stachys byzantina 'Helene von Stein'. Mature size 1' tall × 2' wide. Silver Foliage in summer. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -3683,7 +3763,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Jean-Pol Grandmont, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-098",
@@ -3709,7 +3790,7 @@
   "native": false,
   "price": "$8.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Armeria_maritima_Dunnet_Head.jpg/500px-Armeria_maritima_Dunnet_Head.jpg",
   "description": "Armeria maritima. Mature size 8-10\" tall × 10\" wide. Pink in spring. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -3721,7 +3802,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wilson44691, CC0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-099",
@@ -3747,7 +3829,7 @@
   "native": false,
   "price": "$9.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/%28MHNT%29_Delosperma_cooperi_-_Flower.jpg/500px-%28MHNT%29_Delosperma_cooperi_-_Flower.jpg",
   "description": "Delosperma 'Fire Spinner'. Mature size 2\" tall × 1.5' wide. Orange & Magenta in spring. Drought Tolerant.",
   "notes": "",
   "place": {
@@ -3759,7 +3841,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Didier Descouens, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-100",
@@ -3785,7 +3868,7 @@
   "native": false,
   "price": "$8.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Dianthus_gratianopolitanus0.jpg/500px-Dianthus_gratianopolitanus0.jpg",
   "description": "Dianthus gratianopolitanus 'Firewitch'. Mature size 6-8\" tall × 1' wide. Magenta in spring. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -3797,7 +3880,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Kurt Stüber, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-101",
@@ -3823,7 +3907,7 @@
   "native": false,
   "price": "$15.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Geranium_February_2008-1.jpg/500px-Geranium_February_2008-1.jpg",
   "description": "Geranium 'Rozanne'. Mature size 1.5-2' tall × 2-3' wide. Violet Blue in summer–fall. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -3835,7 +3919,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Alvesgaspar, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-102",
@@ -3899,7 +3984,7 @@
   "native": true,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Ratibidacolumnifera.jpg/500px-Ratibidacolumnifera.jpg",
   "description": "Ratibida columnifera. Mature size 1.5-2' tall × 1' wide. Yellow & Red in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -3911,7 +3996,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Stickpen, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-104",
@@ -3937,7 +4023,7 @@
   "native": true,
   "price": "$18.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Panicum_virgatum.jpg/500px-Panicum_virgatum.jpg",
   "description": "Panicum virgatum 'Northwind'. Mature size 5-6' tall × 2-3' wide. Green Foliage in late summer. Deer Resistant, Drought Tolerant, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -3949,7 +4035,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Warren Gretz, DOE/NREL, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-105",
@@ -3975,7 +4062,7 @@
   "native": true,
   "price": "$18.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Panicum_virgatum.jpg/500px-Panicum_virgatum.jpg",
   "description": "Panicum virgatum 'Shenandoah'. Mature size 3-4' tall × 2-3' wide. Red Foliage in late summer. Deer Resistant, Drought Tolerant, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -3987,7 +4074,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Warren Gretz, DOE/NREL, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-106",
@@ -4013,7 +4101,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Andropogon_scoparius.jpg/500px-Andropogon_scoparius.jpg",
   "description": "Schizachyrium scoparium 'The Blues'. Mature size 2-3' tall × 1.5' wide. Blue Foliage in fall. Deer Resistant, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -4025,7 +4113,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: USDA, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-107",
@@ -4051,7 +4140,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Andropogon_scoparius.jpg/500px-Andropogon_scoparius.jpg",
   "description": "Schizachyrium scoparium 'Standing Ovation'. Mature size 3-4' tall × 1.5' wide. Blue Foliage in fall. Deer Resistant, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -4063,7 +4152,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: USDA, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-108",
@@ -4089,7 +4179,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Sporobolus_heterolepis_-_Denver_Botanic_Gardens_-_DSC00886.JPG/500px-Sporobolus_heterolepis_-_Denver_Botanic_Gardens_-_DSC00886.JPG",
   "description": "Sporobolus heterolepis. Mature size 2-3' tall × 2-3' wide. Green Foliage in late summer. Deer Resistant, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -4101,7 +4191,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Daderot, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-109",
@@ -4127,7 +4218,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Andropogon_gerardii_%283904160434%29.jpg/500px-Andropogon_gerardii_%283904160434%29.jpg",
   "description": "Andropogon gerardii. Mature size 5-7' tall × 2-3' wide. Blue Green Foliage in late summer. Deer Resistant, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -4139,7 +4230,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Matt Lavin, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-110",
@@ -4165,7 +4257,7 @@
   "native": false,
   "price": "$18.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Calamagrostis_%C3%97_acutiflora_Overdam_2zz.jpg/500px-Calamagrostis_%C3%97_acutiflora_Overdam_2zz.jpg",
   "description": "Calamagrostis x acutiflora 'Karl Foerster'. Mature size 4-5' tall × 2' wide. Tan Plumes in summer. Deer Resistant, Drought Tolerant, Wet Tolerant.",
   "notes": "",
   "place": {
@@ -4177,7 +4269,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: David J. Stang, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-111",
@@ -4203,7 +4296,7 @@
   "native": false,
   "price": "$19.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Japanese_pampas_grass_%E3%82%B9%E3%82%B9%E3%82%AD%E3%81%AE%E7%A9%82%E6%B3%A2PB080105.jpg/500px-Japanese_pampas_grass_%E3%82%B9%E3%82%B9%E3%82%AD%E3%81%AE%E7%A9%82%E6%B3%A2PB080105.jpg",
   "description": "Miscanthus sinensis 'Morning Light'. Mature size 4-5' tall × 4' wide. Variegated Foliage in fall. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -4215,7 +4308,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: 松岡明芳, CC BY 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-112",
@@ -4241,7 +4335,7 @@
   "native": false,
   "price": "$17.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Pennisetum_alopecuroides_-_Berlin_Botanical_Garden_-_IMG_8624.JPG/500px-Pennisetum_alopecuroides_-_Berlin_Botanical_Garden_-_IMG_8624.JPG",
   "description": "Pennisetum alopecuroides 'Hameln'. Mature size 2-3' tall × 2-3' wide. Tan Plumes in late summer. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -4253,7 +4347,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Daderot, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-113",
@@ -4279,7 +4374,7 @@
   "native": false,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Festuca_glauca_001_Tehran_Botanical_garden_2016.jpg/500px-Festuca_glauca_001_Tehran_Botanical_garden_2016.jpg",
   "description": "Festuca glauca 'Elijah Blue'. Mature size 8-12\" tall × 1' wide. Blue Foliage in summer. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -4291,7 +4386,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Averater, CC BY 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-114",
@@ -4317,7 +4413,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Helictotrichon-sempervirens-habit.JPG/500px-Helictotrichon-sempervirens-habit.JPG",
   "description": "Helictotrichon sempervirens. Mature size 2-3' tall × 2' wide. Blue Foliage in summer. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -4329,7 +4425,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Sten Porse, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-PER-115",
@@ -4355,7 +4452,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Chasmanthium_latifolium_Boyle_Park.jpg/500px-Chasmanthium_latifolium_Boyle_Park.jpg",
   "description": "Chasmanthium latifolium. Mature size 2-3' tall × 2' wide. Green Seed Heads in late summer. Deer Resistant, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -4367,7 +4464,8 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric in SF, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-001",
@@ -4393,7 +4491,7 @@
   "native": false,
   "price": "$19.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Hosta_Bressingham_Blue.JPG/500px-Hosta_Bressingham_Blue.JPG",
   "description": "Hosta 'Sum and Substance'. Mature size 2.5-3' tall × 5-6' wide. Chartreuse Foliage in summer. Shade Tolerant.",
   "notes": "",
   "place": {
@@ -4405,7 +4503,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-002",
@@ -4431,7 +4530,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Hosta_Bressingham_Blue.JPG/500px-Hosta_Bressingham_Blue.JPG",
   "description": "Hosta 'Patriot'. Mature size 1-1.5' tall × 2.5' wide. Green & White Foliage in summer. Shade Tolerant.",
   "notes": "",
   "place": {
@@ -4443,7 +4542,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-003",
@@ -4469,7 +4569,7 @@
   "native": false,
   "price": "$19.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Hosta_Bressingham_Blue.JPG/500px-Hosta_Bressingham_Blue.JPG",
   "description": "Hosta 'Frances Williams'. Mature size 2' tall × 4' wide. Blue & Gold Foliage in summer. Shade Tolerant.",
   "notes": "",
   "place": {
@@ -4481,7 +4581,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-004",
@@ -4507,7 +4608,7 @@
   "native": false,
   "price": "$19.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Hosta_Bressingham_Blue.JPG/500px-Hosta_Bressingham_Blue.JPG",
   "description": "Hosta 'Blue Angel'. Mature size 3' tall × 4' wide. Blue Foliage in summer. Shade Tolerant.",
   "notes": "",
   "place": {
@@ -4519,7 +4620,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-005",
@@ -4545,7 +4647,7 @@
   "native": false,
   "price": "$15.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Hosta_Bressingham_Blue.JPG/500px-Hosta_Bressingham_Blue.JPG",
   "description": "Hosta 'June'. Mature size 1-1.5' tall × 2' wide. Gold & Blue Foliage in summer. Shade Tolerant.",
   "notes": "",
   "place": {
@@ -4557,7 +4659,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-006",
@@ -4583,7 +4686,7 @@
   "native": false,
   "price": "$9.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Hosta_Bressingham_Blue.JPG/500px-Hosta_Bressingham_Blue.JPG",
   "description": "Hosta 'Blue Mouse Ears'. Mature size 6-8\" tall × 1' wide. Blue Foliage in summer. Shade Tolerant.",
   "notes": "",
   "place": {
@@ -4595,7 +4698,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-007",
@@ -4621,7 +4725,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Japanese_Painted_Fern_Athyrium_nipponicum_%27Pictum%27_Leaf_1500px.jpg/500px-Japanese_Painted_Fern_Athyrium_nipponicum_%27Pictum%27_Leaf_1500px.jpg",
   "description": "Athyrium niponicum var. pictum. Mature size 1-1.5' tall × 1.5' wide. Silver Foliage. Shade Tolerant, Deer Resistant.",
   "notes": "",
   "place": {
@@ -4633,7 +4737,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Derek Ramsey, CC BY-SA 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-008",
@@ -4659,7 +4764,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Matteuccia_struthiopteris_fiddleheads.jpg/500px-Matteuccia_struthiopteris_fiddleheads.jpg",
   "description": "Matteuccia struthiopteris. Mature size 3-5' tall × 3' wide. Green Foliage. Shade Tolerant, Deer Resistant, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -4671,7 +4776,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-009",
@@ -4697,7 +4803,7 @@
   "native": true,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Christmas_fern.jpg/500px-Christmas_fern.jpg",
   "description": "Polystichum acrostichoides. Mature size 1-2' tall × 1.5' wide. Evergreen Foliage. Shade Tolerant, Deer Resistant. North American native species.",
   "notes": "",
   "place": {
@@ -4709,7 +4815,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wasp32, CC BY 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-010",
@@ -4735,7 +4842,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Dryopteris_erythrosora2.jpg/500px-Dryopteris_erythrosora2.jpg",
   "description": "Dryopteris erythrosora. Mature size 1.5-2' tall × 1.5' wide. Copper Foliage. Shade Tolerant, Deer Resistant.",
   "notes": "",
   "place": {
@@ -4747,7 +4854,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: KENPEI, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-011",
@@ -4887,7 +4995,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/San_Gabriel_Mountains_coralbells.jpg/500px-San_Gabriel_Mountains_coralbells.jpg",
   "description": "Heuchera richardsonii. Mature size 1.5-2' tall × 1.5' wide. Greenish in late spring. Shade Tolerant, Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -4899,7 +5007,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Geographer, CC BY 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-015",
@@ -4925,7 +5034,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Astilbe_rubra_kz2.jpg/500px-Astilbe_rubra_kz2.jpg",
   "description": "Astilbe chinensis 'Visions'. Mature size 1-1.5' tall × 1' wide. Pink in summer. Shade Tolerant, Deer Resistant, Wet Tolerant.",
   "notes": "",
   "place": {
@@ -4937,7 +5046,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-016",
@@ -4963,7 +5073,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Astilbe_arendsii1.jpg/500px-Astilbe_arendsii1.jpg",
   "description": "Astilbe x arendsii 'Bridal Veil'. Mature size 2' tall × 1.5' wide. White in summer. Shade Tolerant, Deer Resistant, Wet Tolerant.",
   "notes": "",
   "place": {
@@ -4975,7 +5085,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-017",
@@ -5001,7 +5112,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dicentra-spectabilis.jpg/500px-Dicentra-spectabilis.jpg",
   "description": "Lamprocapnos spectabilis. Mature size 2-3' tall × 2' wide. Pink in spring. Shade Tolerant, Deer Resistant.",
   "notes": "",
   "place": {
@@ -5013,7 +5124,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wuzur, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-018",
@@ -5077,7 +5189,7 @@
   "native": false,
   "price": "$15.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/%28MHNT%29_Brunnera_macrophylla%2C_flowers_-_Les_Martels%2C_Giroussens_Tarn.jpg/500px-%28MHNT%29_Brunnera_macrophylla%2C_flowers_-_Les_Martels%2C_Giroussens_Tarn.jpg",
   "description": "Brunnera macrophylla 'Jack Frost'. Mature size 1-1.5' tall × 1.5' wide. Blue in spring. Shade Tolerant, Deer Resistant.",
   "notes": "",
   "place": {
@@ -5089,7 +5201,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Didier Descouens, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-020",
@@ -5115,7 +5228,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Pulmonaria_officinalis_800.jpg/500px-Pulmonaria_officinalis_800.jpg",
   "description": "Pulmonaria 'Raspberry Splash'. Mature size 1' tall × 1.5' wide. Pink in spring. Shade Tolerant, Deer Resistant.",
   "notes": "",
   "place": {
@@ -5127,7 +5240,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-021",
@@ -5191,7 +5305,7 @@
   "native": false,
   "price": "$15.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Epimedium_x_rubrum_2013-05-10.jpg/500px-Epimedium_x_rubrum_2013-05-10.jpg",
   "description": "Epimedium x rubrum. Mature size 1' tall × 1' wide. Red in spring. Shade Tolerant, Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -5203,7 +5317,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Peter coxhead, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-023",
@@ -5229,7 +5344,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Asarum_canadense_-_Wild_Ginger.jpg/500px-Asarum_canadense_-_Wild_Ginger.jpg",
   "description": "Asarum canadense. Mature size 6\" tall × 1' wide. Maroon in spring. Shade Tolerant, Deer Resistant. North American native species.",
   "notes": "",
   "place": {
@@ -5241,7 +5356,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Fritzflohrreynolds, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-024",
@@ -5267,7 +5383,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Phlox_divaricata_Ohio_2016.JPG/500px-Phlox_divaricata_Ohio_2016.JPG",
   "description": "Phlox divaricata. Mature size 1' tall × 1' wide. Blue in spring. Shade Tolerant, Pollinator Friendly. North American native species.",
   "notes": "",
   "place": {
@@ -5279,7 +5395,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Wilson44691, CC0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-025",
@@ -5305,7 +5422,7 @@
   "native": true,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Wild_Columbine.jpg/500px-Wild_Columbine.jpg",
   "description": "Aquilegia canadensis. Mature size 2-3' tall × 1' wide. Red & Yellow in spring. Shade Tolerant, Deer Resistant, Pollinator Friendly. North American native species.",
   "notes": "",
   "place": {
@@ -5317,7 +5434,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Ragesoss, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-026",
@@ -5343,7 +5461,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Kr%C3%B6tenlillie.jpg/500px-Kr%C3%B6tenlillie.jpg",
   "description": "Tricyrtis hirta. Mature size 2-3' tall × 2' wide. White & Purple in fall. Shade Tolerant, Deer Resistant.",
   "notes": "",
   "place": {
@@ -5355,7 +5473,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Alofok, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-027",
@@ -5381,7 +5500,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Chelone_lyonii_kz3.jpg/500px-Chelone_lyonii_kz3.jpg",
   "description": "Chelone lyonii 'Hot Lips'. Mature size 2-3' tall × 1.5' wide. Pink in late summer. Shade Tolerant, Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -5393,7 +5512,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-028",
@@ -5419,7 +5539,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Lobelia_siphilitica.jpg/500px-Lobelia_siphilitica.jpg",
   "description": "Lobelia siphilitica. Mature size 2-3' tall × 1' wide. Blue in late summer. Shade Tolerant, Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -5431,7 +5551,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-029",
@@ -5457,7 +5578,7 @@
   "native": true,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Lobelia_cardinalis_-_Cardinal_Flower.jpg/500px-Lobelia_cardinalis_-_Cardinal_Flower.jpg",
   "description": "Lobelia cardinalis. Mature size 2-4' tall × 1' wide. Red in late summer. Shade Tolerant, Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -5469,7 +5590,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Thomas G. Barnes, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-030",
@@ -5495,7 +5617,7 @@
   "native": false,
   "price": "$14.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Angular_solomons-seal_Polygonatum_odoratum.jpg/500px-Angular_solomons-seal_Polygonatum_odoratum.jpg",
   "description": "Polygonatum odoratum 'Variegatum'. Mature size 1.5-2' tall × 1.5' wide. White in spring. Shade Tolerant, Deer Resistant.",
   "notes": "",
   "place": {
@@ -5507,7 +5629,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Myrabella, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-031",
@@ -5533,7 +5656,7 @@
   "native": false,
   "price": "$13.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Carex_diversity_in_south-west_France.jpg/500px-Carex_diversity_in_south-west_France.jpg",
   "description": "Carex 'Everest'. Mature size 1' tall × 1.5' wide. Variegated Foliage. Shade Tolerant, Deer Resistant.",
   "notes": "",
   "place": {
@@ -5545,7 +5668,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: BotaFlo, CC0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-032",
@@ -5571,7 +5695,7 @@
   "native": true,
   "price": "$12.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Carexplantaginea.jpg/500px-Carexplantaginea.jpg",
   "description": "Carex plantaginea. Mature size 1' tall × 1.5' wide. Green Foliage in spring. Shade Tolerant, Deer Resistant. North American native species.",
   "notes": "",
   "place": {
@@ -5583,7 +5707,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Halpaugh, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-033",
@@ -5609,7 +5734,7 @@
   "native": false,
   "price": "$16.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Hakonechloa_macra_%27All_Gold%27_Leaves_2448px.jpg/500px-Hakonechloa_macra_%27All_Gold%27_Leaves_2448px.jpg",
   "description": "Hakonechloa macra 'All Gold'. Mature size 1' tall × 1.5' wide. Gold Foliage. Shade Tolerant, Deer Resistant.",
   "notes": "",
   "place": {
@@ -5621,7 +5746,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Derek Ramsey, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-034",
@@ -5647,7 +5773,7 @@
   "native": false,
   "price": "$8.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Lamium_maculatum_cm01.jpg/500px-Lamium_maculatum_cm01.jpg",
   "description": "Lamium maculatum 'Purple Dragon'. Mature size 6\" tall × 2' wide. Purple in spring–summer. Shade Tolerant, Deer Resistant.",
   "notes": "",
   "place": {
@@ -5659,7 +5785,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Tomasz Kuran, CC BY 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHA-035",
@@ -5685,7 +5812,7 @@
   "native": false,
   "price": "$7.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Lysimachia_nummularia0.jpg/500px-Lysimachia_nummularia0.jpg",
   "description": "Lysimachia nummularia 'Goldilocks'. Mature size 2-4\" tall × 2' wide. Gold Foliage in summer. Shade Tolerant, Wet Tolerant.",
   "notes": "",
   "place": {
@@ -5697,7 +5824,8 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Kurt Stüber, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-001",
@@ -5723,7 +5851,7 @@
   "native": false,
   "price": "$49.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hydrangea_paniculata_IMG_6629.JPG/500px-Hydrangea_paniculata_IMG_6629.JPG",
   "description": "Hydrangea paniculata 'Limelight'. Mature size 6-8' tall × 6-8' wide. Lime to Pink in summer. Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -5735,7 +5863,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Hedwig Storch, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-002",
@@ -5761,7 +5890,7 @@
   "native": false,
   "price": "$49.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hydrangea_paniculata_IMG_6629.JPG/500px-Hydrangea_paniculata_IMG_6629.JPG",
   "description": "Hydrangea paniculata 'Jane'. Mature size 3-5' tall × 3-5' wide. Lime to Pink in summer. Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -5773,7 +5902,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Hedwig Storch, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-003",
@@ -5799,7 +5929,7 @@
   "native": false,
   "price": "$49.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hydrangea_paniculata_IMG_6629.JPG/500px-Hydrangea_paniculata_IMG_6629.JPG",
   "description": "Hydrangea paniculata 'Bulk'. Mature size 6-8' tall × 6-8' wide. White to Red in summer. Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -5811,7 +5941,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Hedwig Storch, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-004",
@@ -5837,7 +5968,7 @@
   "native": false,
   "price": "$49.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hydrangea_paniculata_IMG_6629.JPG/500px-Hydrangea_paniculata_IMG_6629.JPG",
   "description": "Hydrangea paniculata 'ILVOBO'. Mature size 3' tall × 3-4' wide. White in summer. Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -5849,7 +5980,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Hedwig Storch, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-005",
@@ -5875,7 +6007,7 @@
   "native": true,
   "price": "$44.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Hydrangea_arborescens_001.JPG/500px-Hydrangea_arborescens_001.JPG",
   "description": "Hydrangea arborescens 'Abetwo'. Mature size 4-5' tall × 4-5' wide. White in summer. Pollinator Friendly. North American native species.",
   "notes": "",
   "place": {
@@ -5887,7 +6019,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: H. Zell, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-006",
@@ -5913,7 +6046,7 @@
   "native": true,
   "price": "$39.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Hydrangea_arborescens_001.JPG/500px-Hydrangea_arborescens_001.JPG",
   "description": "Hydrangea arborescens 'Annabelle'. Mature size 3-5' tall × 3-5' wide. White in summer. Shade Tolerant, Pollinator Friendly. North American native species.",
   "notes": "",
   "place": {
@@ -5925,7 +6058,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: H. Zell, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-007",
@@ -5951,7 +6085,7 @@
   "native": true,
   "price": "$49.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Hydrangea_quercifolia_BhamBotGdn.jpg/500px-Hydrangea_quercifolia_BhamBotGdn.jpg",
   "description": "Hydrangea quercifolia 'Ruby Slippers'. Mature size 3.5-4' tall × 5' wide. White to Pink in summer. Shade Tolerant, Deer Resistant, Pollinator Friendly. North American native species.",
   "notes": "",
   "place": {
@@ -5963,7 +6097,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Eric in SF, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-008",
@@ -5989,7 +6124,7 @@
   "native": false,
   "price": "$44.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/%28Natural%29_Hydrangea_macrophylla%2C_Iwafune%2C_Isumi%2C_Chiba%2C_Japan_2.jpg/500px-%28Natural%29_Hydrangea_macrophylla%2C_Iwafune%2C_Isumi%2C_Chiba%2C_Japan_2.jpg",
   "description": "Hydrangea macrophylla 'Bailmer'. Mature size 3-5' tall × 3-5' wide. Pink or Blue in summer. Shade Tolerant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -6001,7 +6136,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: belvedere04, CC BY 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-009",
@@ -6027,7 +6163,7 @@
   "native": true,
   "price": "$44.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Highbush_Cranberry.jpg/500px-Highbush_Cranberry.jpg",
   "description": "Viburnum trilobum. Mature size 8-12' tall × 8-12' wide. White in spring. Deer Resistant, Pollinator Friendly, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -6039,7 +6175,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Edward Tremel, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-010",
@@ -6065,7 +6202,7 @@
   "native": true,
   "price": "$44.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Viburnum_dentatum_flowers.jpg/500px-Viburnum_dentatum_flowers.jpg",
   "description": "Viburnum dentatum 'Christom'. Mature size 5-7' tall × 5-7' wide. White in spring. Deer Resistant, Pollinator Friendly, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -6077,7 +6214,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Ted Bodner, CC BY 3.0 us, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-011",
@@ -6103,7 +6241,7 @@
   "native": false,
   "price": "$44.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Viburnum_carlesii_from_Korea_and_Japan_blossoms_%281%29.jpg/500px-Viburnum_carlesii_from_Korea_and_Japan_blossoms_%281%29.jpg",
   "description": "Viburnum carlesii. Mature size 4-5' tall × 4-5' wide. White in spring. Pollinator Friendly, Attracts Birds.",
   "notes": "",
   "place": {
@@ -6115,7 +6253,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Sgerbic, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-012",
@@ -6255,7 +6394,7 @@
   "native": false,
   "price": "$39.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Buxus_sempervirens.jpg/500px-Buxus_sempervirens.jpg",
   "description": "Buxus 'Green Velvet'. Mature size 3-4' tall × 3-4' wide. Evergreen Foliage. Deer Resistant.",
   "notes": "",
   "place": {
@@ -6267,7 +6406,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: MPF, CC BY 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-016",
@@ -6293,7 +6433,7 @@
   "native": false,
   "price": "$39.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Buxus_sempervirens.jpg/500px-Buxus_sempervirens.jpg",
   "description": "Buxus 'Green Mountain'. Mature size 5' tall × 3' wide. Evergreen Foliage. Deer Resistant.",
   "notes": "",
   "place": {
@@ -6305,7 +6445,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: MPF, CC BY 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-017",
@@ -6331,7 +6472,7 @@
   "native": false,
   "price": "$36.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Buxus_microphylla_HabitusLeaves_BotGardBln0906.JPG/500px-Buxus_microphylla_HabitusLeaves_BotGardBln0906.JPG",
   "description": "Buxus microphylla var. koreana 'Wintergreen'. Mature size 2-4' tall × 3-4' wide. Evergreen Foliage. Deer Resistant.",
   "notes": "",
   "place": {
@@ -6343,7 +6484,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-018",
@@ -6521,7 +6663,7 @@
   "native": false,
   "price": "$29.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Spiraea_Japonica_Close-up.jpg/500px-Spiraea_Japonica_Close-up.jpg",
   "description": "Spiraea japonica 'Goldflame'. Mature size 2-3' tall × 3-4' wide. Pink in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -6533,7 +6675,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: TheNoob1337, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-023",
@@ -6559,7 +6702,7 @@
   "native": false,
   "price": "$34.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Spiraea_Japonica_Close-up.jpg/500px-Spiraea_Japonica_Close-up.jpg",
   "description": "Spiraea japonica 'NCSX1'. Mature size 1.5-2' tall × 2-3' wide. Purple in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -6571,7 +6714,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: TheNoob1337, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-024",
@@ -6597,7 +6741,7 @@
   "native": false,
   "price": "$29.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Spiraea_vanhouttei.jpg/500px-Spiraea_vanhouttei.jpg",
   "description": "Spiraea x vanhouttei. Mature size 5-7' tall × 7-9' wide. White in spring. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -6609,7 +6753,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Prazak, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-025",
@@ -6673,7 +6818,7 @@
   "native": false,
   "price": "$29.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Dipsacales_-_Weigela_florida_-_1.jpg/500px-Dipsacales_-_Weigela_florida_-_1.jpg",
   "description": "Weigela florida 'Verweig'. Mature size 1-1.5' tall × 1.5-2' wide. Pink in spring. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -6685,7 +6830,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Emőke Dénes, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-027",
@@ -6711,7 +6857,7 @@
   "native": false,
   "price": "$39.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Syringia_julianae0.jpg/500px-Syringia_julianae0.jpg",
   "description": "Syringa pubescens subsp. patula 'Miss Kim'. Mature size 6-8' tall × 5-7' wide. Lavender in spring. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -6723,7 +6869,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Kurt Stüber, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-028",
@@ -6749,7 +6896,7 @@
   "native": false,
   "price": "$36.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Lilac_Flower_Leaves%2C_SC%2C_Vic%2C_13.10.2007.jpg/500px-Lilac_Flower_Leaves%2C_SC%2C_Vic%2C_13.10.2007.jpg",
   "description": "Syringa vulgaris. Mature size 8-12' tall × 6-10' wide. Lilac in spring. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -6761,7 +6908,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Jjron, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-029",
@@ -6787,7 +6935,7 @@
   "native": false,
   "price": "$44.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Stockholm-lilac.jpg/500px-Stockholm-lilac.jpg",
   "description": "Syringa 'Penda'. Mature size 4-5' tall × 4-5' wide. Purple in spring & fall. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
@@ -6799,7 +6947,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Marisa DeMeglio, CC BY 2.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-030",
@@ -6825,7 +6974,7 @@
   "native": false,
   "price": "$36.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/White_buddleia_closeup.jpg/500px-White_buddleia_closeup.jpg",
   "description": "Buddleja 'Miss Molly'. Mature size 4-5' tall × 4-5' wide. Magenta in summer–fall. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -6837,7 +6986,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-031",
@@ -6901,7 +7051,7 @@
   "native": true,
   "price": "$34.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Rhus_aromatica_foliage_catkins.jpg/500px-Rhus_aromatica_foliage_catkins.jpg",
   "description": "Rhus aromatica 'Gro-Low'. Mature size 1.5-2' tall × 6-8' wide. Yellow in spring. Deer Resistant, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -6913,7 +7063,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Bruce Marlin, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-033",
@@ -6939,7 +7090,7 @@
   "native": true,
   "price": "$34.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Red_Osier_Dogwood.jpg/500px-Red_Osier_Dogwood.jpg",
   "description": "Cornus sericea. Mature size 6-9' tall × 7-10' wide. White in spring. Deer Resistant, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -6951,7 +7102,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Sulfur, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-034",
@@ -6977,7 +7129,7 @@
   "native": true,
   "price": "$36.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Red_Osier_Dogwood.jpg/500px-Red_Osier_Dogwood.jpg",
   "description": "Cornus sericea 'Farrow'. Mature size 3-4' tall × 3-4' wide. White in spring. Deer Resistant, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -6989,7 +7141,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Sulfur, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-035",
@@ -7015,7 +7168,7 @@
   "native": true,
   "price": "$34.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Northern_Swamp_Dogwood_berries.jpg/500px-Northern_Swamp_Dogwood_berries.jpg",
   "description": "Cornus racemosa. Mature size 10-15' tall × 10-15' wide. White in spring. Deer Resistant, Drought Tolerant, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7027,7 +7180,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Mitternacht90, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-036",
@@ -7053,7 +7207,7 @@
   "native": true,
   "price": "$36.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Aronia_melanocarpa_cv_Rubina_P1020524.JPG/500px-Aronia_melanocarpa_cv_Rubina_P1020524.JPG",
   "description": "Aronia melanocarpa 'UCONNAM165'. Mature size 1-2' tall × 1.5-2' wide. White in spring. Deer Resistant, Pollinator Friendly, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7065,7 +7219,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Manfred Sause, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-037",
@@ -7091,7 +7246,7 @@
   "native": true,
   "price": "$34.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Aronia_melanocarpa_cv_Rubina_P1020524.JPG/500px-Aronia_melanocarpa_cv_Rubina_P1020524.JPG",
   "description": "Aronia melanocarpa. Mature size 3-6' tall × 3-6' wide. White in spring. Deer Resistant, Pollinator Friendly, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7103,7 +7258,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Manfred Sause, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-038",
@@ -7129,7 +7285,7 @@
   "native": true,
   "price": "$39.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Ilex_verticillata_fruits_and_foliage_1.JPG/500px-Ilex_verticillata_fruits_and_foliage_1.JPG",
   "description": "Ilex verticillata 'FarrowBPop'. Mature size 3-4' tall × 3-4' wide. Red Berries in fall–winter. Deer Resistant, Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7141,7 +7297,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-039",
@@ -7167,7 +7324,7 @@
   "native": true,
   "price": "$36.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Clethra-alnifolia-flowers.JPG/500px-Clethra-alnifolia-flowers.JPG",
   "description": "Clethra alnifolia 'Ruby Spice'. Mature size 4-6' tall × 4-6' wide. Pink in summer. Shade Tolerant, Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -7179,7 +7336,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Sten Porse, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-040",
@@ -7205,7 +7363,7 @@
   "native": true,
   "price": "$36.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Itea_virginica_flowers_001.JPG/500px-Itea_virginica_flowers_001.JPG",
   "description": "Itea virginica 'Sprich'. Mature size 2-3' tall × 3-4' wide. White in late spring. Shade Tolerant, Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -7217,7 +7375,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-041",
@@ -7281,7 +7440,7 @@
   "native": false,
   "price": "$34.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Euonymous_alatus.jpg/500px-Euonymous_alatus.jpg",
   "description": "Euonymus alatus 'Compactus'. Mature size 6-10' tall × 6-10' wide. Red Fall Foliage. Deer Resistant.",
   "notes": "",
   "place": {
@@ -7293,7 +7452,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Chris Barton, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-043",
@@ -7319,7 +7479,7 @@
   "native": false,
   "price": "$34.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Forsythia_intermedia_a1.jpg/500px-Forsythia_intermedia_a1.jpg",
   "description": "Forsythia x intermedia 'Mindor'. Mature size 4-5' tall × 4-5' wide. Yellow in early spring. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -7331,7 +7491,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Jerzy Opioła, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-044",
@@ -7357,7 +7518,7 @@
   "native": false,
   "price": "$39.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Hibiscus_Syriacus.JPG/500px-Hibiscus_Syriacus.JPG",
   "description": "Hibiscus syriacus 'Notwoodthree'. Mature size 8-12' tall × 6-10' wide. Blue in summer. Pollinator Friendly, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -7369,7 +7530,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Eric Kounce, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-045",
@@ -7433,7 +7595,7 @@
   "native": true,
   "price": "$59.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Thuja_occidentalis.jpg/500px-Thuja_occidentalis.jpg",
   "description": "Thuja occidentalis 'Smaragd'. Mature size 12-15' tall × 3-4' wide. Evergreen Foliage. North American native species.",
   "notes": "",
   "place": {
@@ -7445,7 +7607,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-047",
@@ -7471,7 +7634,7 @@
   "native": false,
   "price": "$64.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Thuja_standishii.jpg/500px-Thuja_standishii.jpg",
   "description": "Thuja 'Green Giant'. Mature size 30-40' tall × 10-12' wide. Evergreen Foliage. Deer Resistant.",
   "notes": "",
   "place": {
@@ -7483,7 +7646,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: MPF, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-048",
@@ -7509,7 +7673,7 @@
   "native": true,
   "price": "$34.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/JuniperBerry.jpg/500px-JuniperBerry.jpg",
   "description": "Juniperus horizontalis 'Wiltonii'. Mature size 4-6\" tall × 6-8' wide. Evergreen Foliage. Deer Resistant, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7521,7 +7685,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: SriMesh, CC BY 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-049",
@@ -7547,7 +7712,7 @@
   "native": true,
   "price": "$39.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/2014-05-13_08_32_55_Eastern_Red_Cedar_at_South_Riding_Golf_Club_in_South_Riding%2C_Virginia.JPG/500px-2014-05-13_08_32_55_Eastern_Red_Cedar_at_South_Riding_Golf_Club_in_South_Riding%2C_Virginia.JPG",
   "description": "Juniperus virginiana 'Grey Owl'. Mature size 2-3' tall × 4-6' wide. Evergreen Foliage. Deer Resistant, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7559,7 +7724,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Famartin, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-050",
@@ -7585,7 +7751,7 @@
   "native": false,
   "price": "$44.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Taxus_media.JPG/500px-Taxus_media.JPG",
   "description": "Taxus x media 'Densiformis'. Mature size 3-4' tall × 4-6' wide. Evergreen Foliage. Shade Tolerant, Attracts Birds.",
   "notes": "",
   "place": {
@@ -7597,7 +7763,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Anand Kulanthaivel, CC0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-051",
@@ -7623,7 +7790,7 @@
   "native": true,
   "price": "$49.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Picea_glauca_Fairbanks.jpg/500px-Picea_glauca_Fairbanks.jpg",
   "description": "Picea glauca 'Conica'. Mature size 10-12' tall × 4-6' wide. Evergreen Foliage. Deer Resistant. North American native species.",
   "notes": "",
   "place": {
@@ -7635,7 +7802,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: dmcdevit, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-SHR-052",
@@ -7661,7 +7829,7 @@
   "native": false,
   "price": "$44.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Ilex-aquifolium_%28Europaeische_Stechpalme-1%29.jpg/500px-Ilex-aquifolium_%28Europaeische_Stechpalme-1%29.jpg",
   "description": "Ilex x meserveae 'Conapri'. Mature size 10-15' tall × 8-10' wide. Red Berries in fall–winter. Deer Resistant, Attracts Birds.",
   "notes": "",
   "place": {
@@ -7673,7 +7841,8 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Jürgen Howaldt, CC BY-SA 2.0 de, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-001",
@@ -7699,7 +7868,7 @@
   "native": true,
   "price": "$149.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/RedbudOhio02.jpg/500px-RedbudOhio02.jpg",
   "description": "Cercis canadensis. Mature size 20-30' tall × 25-35' wide. Pink in spring. Pollinator Friendly, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7711,7 +7880,8 @@
    "flagColor": "pink",
    "flagId": "flag-tree-pink",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Greg Hume, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-002",
@@ -7813,7 +7983,7 @@
   "native": true,
   "price": "$159.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Amelanchier_x_grandiflora.jpg/500px-Amelanchier_x_grandiflora.jpg",
   "description": "Amelanchier x grandiflora 'Autumn Brilliance'. Mature size 15-25' tall × 15-25' wide. White in spring. Pollinator Friendly, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7825,7 +7995,8 @@
    "flagColor": "pink",
    "flagId": "flag-tree-pink",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: BlueCanoe, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-005",
@@ -7851,7 +8022,7 @@
   "native": true,
   "price": "$159.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Amelanchier_arborea_leaves.JPG/500px-Amelanchier_arborea_leaves.JPG",
   "description": "Amelanchier arborea. Mature size 15-25' tall × 15-25' wide. White in spring. Pollinator Friendly, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7863,7 +8034,8 @@
    "flagColor": "pink",
    "flagId": "flag-tree-pink",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Dcrjsr, CC BY 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-006",
@@ -7889,7 +8061,7 @@
   "native": true,
   "price": "$129.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Cornus_florida_Arkansas.jpg/500px-Cornus_florida_Arkansas.jpg",
   "description": "Cornus florida. Mature size 15-30' tall × 15-30' wide. White in spring. Shade Tolerant, Pollinator Friendly, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7901,7 +8073,8 @@
    "flagColor": "pink",
    "flagId": "flag-tree-pink",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-007",
@@ -7927,7 +8100,7 @@
   "native": false,
   "price": "$139.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Cornus_kousa_img_2066.jpg/500px-Cornus_kousa_img_2066.jpg",
   "description": "Cornus kousa. Mature size 15-30' tall × 15-30' wide. White in late spring. Deer Resistant, Attracts Birds.",
   "notes": "",
   "place": {
@@ -7939,7 +8112,8 @@
    "flagColor": "pink",
    "flagId": "flag-tree-pink",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Henryhartley, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-008",
@@ -7965,7 +8139,7 @@
   "native": true,
   "price": "$249.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Acer_rubrum_15-p.bot-a.rubrum-114.jpg/500px-Acer_rubrum_15-p.bot-a.rubrum-114.jpg",
   "description": "Acer rubrum 'October Glory'. Mature size 40-50' tall × 30-35' wide. Red Fall Color in fall. Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -7977,7 +8151,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Gilles Ayotte, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-009",
@@ -8003,7 +8178,7 @@
   "native": true,
   "price": "$249.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Acer_rubrum_15-p.bot-a.rubrum-114.jpg/500px-Acer_rubrum_15-p.bot-a.rubrum-114.jpg",
   "description": "Acer rubrum 'Franksred'. Mature size 40-50' tall × 30-40' wide. Red Fall Color in fall. Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -8015,7 +8190,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Gilles Ayotte, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-010",
@@ -8041,7 +8217,7 @@
   "native": true,
   "price": "$249.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Acer_saccharum_1-jgreenlee_%285098070608%29.jpg/500px-Acer_saccharum_1-jgreenlee_%285098070608%29.jpg",
   "description": "Acer saccharum 'Legacy'. Mature size 40-50' tall × 30-35' wide. Orange Fall Color in fall. Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -8053,7 +8229,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Superior National Forest, CC BY 2.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-011",
@@ -8079,7 +8256,7 @@
   "native": true,
   "price": "$229.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/2026-10-16_16_28_53_Freemans_Maple_changing_color_in_autumn_along_Mountain_View_Court_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/500px-2026-10-16_16_28_53_Freemans_Maple_changing_color_in_autumn_along_Mountain_View_Court_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg",
   "description": "Acer x freemanii 'Jeffersred'. Mature size 40-55' tall × 30-40' wide. Red Fall Color in fall. Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -8091,7 +8268,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Famartin, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-012",
@@ -8117,7 +8295,7 @@
   "native": false,
   "price": "$169.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Acer_truncatum_Leaf.jpg/500px-Acer_truncatum_Leaf.jpg",
   "description": "Acer truncatum. Mature size 20-25' tall × 20-25' wide. Orange Fall Color in fall. Drought Tolerant.",
   "notes": "",
   "place": {
@@ -8129,7 +8307,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Derek Ramsey, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-013",
@@ -8231,7 +8410,7 @@
   "native": true,
   "price": "$229.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Quercus_bicolor_morton_acc_71-69-2.jpg/500px-Quercus_bicolor_morton_acc_71-69-2.jpg",
   "description": "Quercus bicolor. Mature size 50-60' tall × 50-60' wide. Green Foliage. Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -8243,7 +8422,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Bruce Marlin, CC BY-SA 2.5, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-016",
@@ -8269,7 +8449,7 @@
   "native": true,
   "price": "$229.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Big_Tree_with_spring_picnic.jpg/500px-Big_Tree_with_spring_picnic.jpg",
   "description": "Quercus macrocarpa. Mature size 60-80' tall × 60-80' wide. Green Foliage. Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -8281,7 +8461,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Heath Cajandig, CC BY 2.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-017",
@@ -8345,7 +8526,7 @@
   "native": true,
   "price": "$229.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Quercus_muehlenbergii_-_Turner_Brockman_-_598316804.jpeg/500px-Quercus_muehlenbergii_-_Turner_Brockman_-_598316804.jpeg",
   "description": "Quercus muehlenbergii. Mature size 40-60' tall × 50-70' wide. Green Foliage. Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -8357,7 +8538,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Turner Brockman, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-019",
@@ -8383,7 +8565,7 @@
   "native": true,
   "price": "$169.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/RiverBirchBark01.JPG/500px-RiverBirchBark01.JPG",
   "description": "Betula nigra 'Cully'. Mature size 40-50' tall × 30-40' wide. Peeling Bark. Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -8395,7 +8577,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Greg Hume, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-020",
@@ -8421,7 +8604,7 @@
   "native": false,
   "price": "$239.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/GINKGOBAUM-2.jpg/500px-GINKGOBAUM-2.jpg",
   "description": "Ginkgo biloba 'Autumn Gold'. Mature size 40-50' tall × 25-30' wide. Gold Fall Color in fall. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -8433,7 +8616,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Cayambe, Ginkgotree, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-021",
@@ -8459,7 +8643,7 @@
   "native": true,
   "price": "$239.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Gymnocladus_dioicus_JPG1a.jpg/500px-Gymnocladus_dioicus_JPG1a.jpg",
   "description": "Gymnocladus dioicus 'Espresso'. Mature size 50-60' tall × 40-50' wide. Green Foliage. Deer Resistant, Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -8471,7 +8655,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Jean-Pol Grandmont, CC BY 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-022",
@@ -8497,7 +8682,7 @@
   "native": true,
   "price": "$229.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Gleditsia_triacanthos_%28Honeylocust%29_%2838246396371%29.jpg/500px-Gleditsia_triacanthos_%28Honeylocust%29_%2838246396371%29.jpg",
   "description": "Gleditsia triacanthos var. inermis 'Skycole'. Mature size 40-50' tall × 30-35' wide. Gold Fall Color in fall. Drought Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -8509,7 +8694,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Plant Image Library, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-023",
@@ -8535,7 +8721,7 @@
   "native": true,
   "price": "$239.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Nyssa_sylvatica_v_sylvatica.jpg/500px-Nyssa_sylvatica_v_sylvatica.jpg",
   "description": "Nyssa sylvatica. Mature size 30-50' tall × 20-30' wide. Red Fall Color in fall. Wet Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -8547,7 +8733,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-024",
@@ -8573,7 +8760,7 @@
   "native": true,
   "price": "$229.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Taxodium_distichum_NRCSMS01010.jpg/500px-Taxodium_distichum_NRCSMS01010.jpg",
   "description": "Taxodium distichum. Mature size 50-70' tall × 20-30' wide. Rust Fall Color in fall. Deer Resistant, Wet Tolerant. North American native species.",
   "notes": "",
   "place": {
@@ -8585,7 +8772,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: USDA NRCS, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-025",
@@ -8611,7 +8799,7 @@
   "native": true,
   "price": "$229.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Tilia_americana_%28American_Linden%29_%2828268263222%29.jpg/500px-Tilia_americana_%28American_Linden%29_%2828268263222%29.jpg",
   "description": "Tilia americana 'Redmond'. Mature size 50-60' tall × 30-40' wide. Yellow in early summer. Pollinator Friendly. North American native species.",
   "notes": "",
   "place": {
@@ -8623,7 +8811,8 @@
    "flagColor": "brown",
    "flagId": "flag-tree-brown",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Plant Image Library, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-026",
@@ -8649,7 +8838,7 @@
   "native": false,
   "price": "$149.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Purple_prince_crabapple_tree.JPG/500px-Purple_prince_crabapple_tree.JPG",
   "description": "Malus 'Prairifire'. Mature size 15-20' tall × 15-20' wide. Pink in spring. Pollinator Friendly, Attracts Birds.",
   "notes": "",
   "place": {
@@ -8661,7 +8850,8 @@
    "flagColor": "pink",
    "flagId": "flag-tree-pink",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Bruce Marlin, CC BY 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-027",
@@ -8687,7 +8877,7 @@
   "native": false,
   "price": "$149.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Purple_prince_crabapple_tree.JPG/500px-Purple_prince_crabapple_tree.JPG",
   "description": "Malus 'JFS-KW5'. Mature size 15-20' tall × 15' wide. Magenta in spring. Pollinator Friendly, Attracts Birds.",
   "notes": "",
   "place": {
@@ -8699,7 +8889,8 @@
    "flagColor": "pink",
    "flagId": "flag-tree-pink",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Bruce Marlin, CC BY 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-028",
@@ -8725,7 +8916,7 @@
   "native": false,
   "price": "$169.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Magnolia_x_soulangeana_%28Jean_Tosti%29.jpg/500px-Magnolia_x_soulangeana_%28Jean_Tosti%29.jpg",
   "description": "Magnolia x soulangeana. Mature size 20-25' tall × 20-25' wide. Pink & White in early spring. Deer Resistant.",
   "notes": "",
   "place": {
@@ -8737,7 +8928,8 @@
    "flagColor": "pink",
    "flagId": "flag-tree-pink",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Jean Tosti, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-029",
@@ -8763,7 +8955,7 @@
   "native": false,
   "price": "$159.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Magnolia_stellata_fleurs.jpg/500px-Magnolia_stellata_fleurs.jpg",
   "description": "Magnolia stellata 'Royal Star'. Mature size 10-15' tall × 10-15' wide. White in early spring. Deer Resistant.",
   "notes": "",
   "place": {
@@ -8775,7 +8967,8 @@
    "flagColor": "pink",
    "flagId": "flag-tree-pink",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Myrabella, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-030",
@@ -8839,7 +9032,7 @@
   "native": true,
   "price": "$149.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Chionanthus_virginicus_Arkansas.jpg/500px-Chionanthus_virginicus_Arkansas.jpg",
   "description": "Chionanthus virginicus. Mature size 12-20' tall × 12-20' wide. White in late spring. Deer Resistant, Pollinator Friendly, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -8851,7 +9044,8 @@
    "flagColor": "pink",
    "flagId": "flag-tree-pink",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-032",
@@ -8877,7 +9071,7 @@
   "native": true,
   "price": "$69.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Asimina_triloba3.jpg/500px-Asimina_triloba3.jpg",
   "description": "Asimina triloba. Mature size 15-25' tall × 15-20' wide. Maroon in spring. Shade Tolerant, Deer Resistant. North American native species.",
   "notes": "",
   "place": {
@@ -8889,7 +9083,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Scott Bauer, USDA, Public domain, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-033",
@@ -8915,7 +9110,7 @@
   "native": true,
   "price": "$69.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Diospyros_virginiana-fruit.jpg/500px-Diospyros_virginiana-fruit.jpg",
   "description": "Diospyros virginiana. Mature size 30-60' tall × 20-35' wide. Cream in late spring. Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -8927,7 +9122,8 @@
    "flagColor": "purple",
    "flagId": "flag-house-purple",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Peterwchen, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-034",
@@ -9029,7 +9225,7 @@
   "native": false,
   "price": "$229.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Kuusk_Keila-Paldiski_rdt_%C3%A4%C3%A4res.jpg/500px-Kuusk_Keila-Paldiski_rdt_%C3%A4%C3%A4res.jpg",
   "description": "Picea abies. Mature size 40-60' tall × 25-30' wide. Evergreen Foliage. Deer Resistant.",
   "notes": "",
   "place": {
@@ -9041,7 +9237,8 @@
    "flagColor": "black",
    "flagId": "flag-tree-black",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Ivar Leidus, CC BY-SA 3.0 ee, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-037",
@@ -9067,7 +9264,7 @@
   "native": true,
   "price": "$249.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Abies_concolor_Yosemite_NP.jpg/500px-Abies_concolor_Yosemite_NP.jpg",
   "description": "Abies concolor. Mature size 30-50' tall × 15-30' wide. Evergreen Foliage. Deer Resistant. North American native species.",
   "notes": "",
   "place": {
@@ -9079,7 +9276,8 @@
    "flagColor": "black",
    "flagId": "flag-tree-black",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Puncsos, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-038",
@@ -9105,7 +9303,7 @@
   "native": true,
   "price": "$129.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/2014-05-13_08_32_55_Eastern_Red_Cedar_at_South_Riding_Golf_Club_in_South_Riding%2C_Virginia.JPG/500px-2014-05-13_08_32_55_Eastern_Red_Cedar_at_South_Riding_Golf_Club_in_South_Riding%2C_Virginia.JPG",
   "description": "Juniperus virginiana 'Taylor'. Mature size 20-30' tall × 3-4' wide. Evergreen Foliage. Deer Resistant, Drought Tolerant, Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -9117,7 +9315,8 @@
    "flagColor": "black",
    "flagId": "flag-tree-black",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: Famartin, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
   "sku": "CED-TRE-039",
@@ -9143,7 +9342,7 @@
   "native": true,
   "price": "$199.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Pinus_strobus_trees.jpg/500px-Pinus_strobus_trees.jpg",
   "description": "Pinus strobus. Mature size 50-80' tall × 20-40' wide. Evergreen Foliage. Attracts Birds. North American native species.",
   "notes": "",
   "place": {
@@ -9155,6 +9354,7 @@
    "flagColor": "black",
    "flagId": "flag-tree-black",
    "topCategory": "Tree"
-  }
+  },
+  "photo_credit": "Photo: US FWS, Public domain, via Wikimedia Commons"
  }
 ]

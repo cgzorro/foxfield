@@ -233,6 +233,7 @@ FX_STORE.SLOTS = {
     <button type="button" class="location-btn" data-zone-jump="house3">Roses</button>`,
   youAreHereHelp: "You are here: customers start at <strong>checkout</strong> at the front of the yard. The Perennial Yard is right behind it, the hoop houses are on the right, shrubs and trees are toward the back, and the Bulk Yard runs along the left.",
   kioskStartHere: "<strong>Start here:</strong> customers begin at <strong>checkout</strong> at the front of the yard. The red marker stays visible so the route makes sense at a glance.",
+  footerMeta: 'Plant discovery + retail guidance · Fictional demo store · <a href="photo-credits.html" style="color:inherit">Photo credits</a>',
   fastPrompts: `
     <span class="note-badge">“Hydrangeas are in Hoop House 2.”</span>
     <span class="note-badge">“Shade plants are in the black-covered Shade House.”</span>

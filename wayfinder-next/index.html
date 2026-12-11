@@ -4855,7 +4855,7 @@ function renderDefinitions() {
       <span class="fox-mark site-foot-mark" aria-hidden="true"></span>
       <span class="fox-foot-word">FOXFIELD</span>
       <span class="site-foot-sep">•</span>
-      <span class="site-foot-meta">Plant discovery + retail guidance · Sample garden center catalog</span>
+      <span class="site-foot-meta" data-store-slot="footerMeta">Plant discovery + retail guidance · Sample garden center catalog</span>
       <span class="site-foot-sep">•</span>
       <span class="site-foot-meta">© 2026 Foxfield Studio</span>
     </div>
@@ -5147,5 +5147,10 @@ function renderDefinitions() {
 
 
   <!-- ===== /Satellite teaser ===== -->
+<script>
+    (function(){var slots=(window.FX_STORE&&FX_STORE.SLOTS)||{};
+      document.querySelectorAll(".site-footer [data-store-slot]").forEach(function(el){var k=el.getAttribute("data-store-slot");if(k in slots)el.innerHTML=slots[k];});
+    })();
+  </script>
 </body>
 </html>
