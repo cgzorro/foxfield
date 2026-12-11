@@ -2582,6 +2582,54 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   outline:2px solid var(--accent) !important; outline-offset:2px !important; border-radius:5px; }
   .map-link.is-disabled,.sat-open-link.is-disabled{opacity:.55;cursor:default;pointer-events:none}
   </style>
+<style id="fx-brand-css">
+body.fx-branded .fox-lockup, body.fx-branded .fox-hero-lead {display:none !important}
+body.fx-branded .hero {padding-bottom:6px}
+body.fx-branded .fx-bar {align-items:center;gap:22px;padding:6px 0 14px;border-bottom:1px solid color-mix(in srgb, var(--border) 70%, transparent)}
+.fx-brand {display:flex;align-items:center;gap:18px;text-decoration:none;color:inherit;flex-shrink:0}
+.fx-brand-tile {display:grid;place-items:center;background:#fff;border-radius:11px;padding:5px 12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 20px rgba(0,0,0,.35)}
+.fx-brand-tile svg, .fx-brand-tile img {display:block;height:48px;width:auto}
+.fx-brand-loc {display:grid;gap:5px;padding-left:18px;border-left:1px solid var(--border);white-space:nowrap}
+.fx-brand-loc strong {font:600 1.4rem/1 Georgia, "Times New Roman", serif;color:var(--text);letter-spacing:-.01em}
+.fx-brand-loc span {font:700 .66rem/1 Inter, "Segoe UI", Arial, sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--fx-brand-accent,#7aa564);display:inline-flex;align-items:center;gap:7px}
+.fx-brand-loc span::before {content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+body.fx-branded .hero-actions {margin-left:auto;align-items:center}
+body.fx-branded .view-tabs-shell {background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important}
+body.fx-branded .view-tabs {display:inline-flex !important;gap:2px !important;padding:4px !important;border-radius:999px;background:rgba(169,195,138,.06) !important;border:1px solid rgba(169,195,138,.16) !important;box-shadow:none !important}
+body.fx-branded .view-tab {border:0 !important;background:transparent !important;box-shadow:none !important;border-radius:999px !important;padding:10px 18px !important;min-height:0 !important;font:500 .92rem/1 Inter, "Segoe UI", Arial, sans-serif !important;color:var(--text-muted) !important}
+body.fx-branded .view-tab:hover {color:var(--text) !important}
+body.fx-branded .view-tab.active {color:var(--text) !important;font-weight:600 !important;background:#2b3326 !important;box-shadow:0 0 0 1px rgba(169,195,138,.28), 0 2px 8px rgba(0,0,0,.30) !important}
+html[data-theme="light"] body.fx-branded .view-tab.active {background:#fff !important;box-shadow:0 0 0 1px rgba(63,91,58,.18), 0 1px 2px rgba(30,40,25,.08) !important}
+body.fx-branded .view-tab .tab-icon svg {width:15px;height:15px;opacity:.6}
+body.fx-branded .view-tab.active .tab-icon svg {opacity:1;color:#b5cf93}
+.fx-store-hero {display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);min-height:340px;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:var(--fx-hero-bg,#233021);margin:0 0 22px}
+html[data-theme="light"] .fx-store-hero {background:#e6ecdc}
+html[data-theme="light"] .fx-store-hero h2 .fx-accent, html[data-theme="light"] .fx-brand-loc span {color:#4d7a44}
+.fx-store-hero-copy {min-width:0;padding:42px 48px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.fx-store-hero h2 {font:500 clamp(2.4rem,4.6vw,4.4rem)/.99 Georgia, serif;letter-spacing:-.05em;margin:0;color:var(--text)}
+.fx-store-hero h2 .fx-accent {color:var(--fx-brand-accent,#7aa564)}
+.fx-store-hero p {margin:0;color:var(--text-muted);font-size:1rem;line-height:1.55;max-width:34em}
+.fx-hero-search {display:flex;gap:8px;max-width:520px}
+.fx-hero-search input {flex:1;min-width:0;padding:14px 16px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:1rem}
+.fx-hero-search button {padding:0 20px;border-radius:10px;border:0;background:#b5cf93;color:#1c2617;font-weight:600;font-size:1rem;cursor:pointer}
+.fx-hero-buttons {display:flex;gap:10px;flex-wrap:wrap}
+.fx-hero-buttons button {padding:11px 15px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:600;cursor:pointer}
+.fx-store-hero figure {margin:0;position:relative;min-height:260px}
+.fx-store-hero figure img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fx-store-hero figcaption {position:absolute;right:12px;bottom:12px;background:rgba(10,14,10,.72);color:#eef2f6;font-size:.8rem;padding:6px 10px;border-radius:8px}
+@media (max-width: 860px){
+  body.fx-branded .fx-bar {flex-wrap:wrap}
+  body.fx-branded .hero-actions {margin-left:0;width:100%;justify-content:space-between}
+  .fx-brand-tile svg, .fx-brand-tile img {height:40px}
+  .fx-brand-loc strong {font-size:1.15rem}
+  .fx-store-hero {grid-template-columns:minmax(0,1fr)}
+  .fx-hero-search button {padding:0 14px}
+  .fx-store-hero-copy {padding:26px 22px}
+  .fx-store-hero figure {min-height:200px}
+  body.fx-branded .view-tab {padding:9px 11px !important;font-size:.82rem !important}
+  body.fx-branded .view-tab .tab-icon {display:none}
+}
+</style>
 </head>
 <body>
   <div class="container">
@@ -5147,6 +5195,29 @@ function renderDefinitions() {
 
 
   <!-- ===== /Satellite teaser ===== -->
+<script>
+    (function(){var B=window.FX_STORE&&FX_STORE.BRAND; if(!B) return;
+      document.body.classList.add("fx-branded");
+      if(B.accent) document.body.style.setProperty("--fx-brand-accent",B.accent);
+      var bar=document.querySelector(".fx-bar"), lock=document.querySelector(".fox-lockup");
+      if(bar){var a=document.createElement("a");a.className="fx-brand";a.href=B.url||"#";a.setAttribute("aria-label",B.name||"Store");
+        a.innerHTML='<span class="fx-brand-tile">'+(B.logoHtml||"")+'</span><span class="fx-brand-loc"><strong>'+(B.title||"Plant Finder")+'</strong><span>'+(B.location||"")+'</span></span>';
+        bar.insertBefore(a,lock||bar.firstChild);}
+      var H=B.hero, view=document.getElementById("browserView");
+      if(H&&view){var sec=document.createElement("section");sec.className="fx-store-hero";sec.setAttribute("aria-label","Find a plant");
+        sec.innerHTML='<div class="fx-store-hero-copy"><h2>'+H.titleHtml+'</h2><p>'+H.lead+'</p>'+
+          '<form class="fx-hero-search" role="search"><input type="search" autocomplete="off" enterkeyhint="search" aria-label="Search plants" placeholder="'+(H.placeholder||"")+'"><button type="submit">Search</button></form>'+
+          '<div class="fx-hero-buttons"><button type="button" data-fx="browse">'+(H.browseLabel||"Browse all plants")+'</button><button type="button" data-fx="map">Open nursery map</button></div></div>'+
+          '<figure><img src="'+H.image+'" alt="'+(H.imageAlt||"")+'"><figcaption>'+(H.caption||"")+'</figcaption></figure>';
+        view.insertBefore(sec,view.firstChild);
+        var go=function(q){var i=document.getElementById("searchInput");if(i){i.value=q||"";i.dispatchEvent(new Event("input",{bubbles:true}));}var c=view.querySelector(".controls-wrap");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});};
+        sec.querySelector("form").addEventListener("submit",function(e){e.preventDefault();go(sec.querySelector("input").value.trim());});
+        sec.querySelector('[data-fx="browse"]').addEventListener("click",function(){go("");});
+        sec.querySelector('[data-fx="map"]').addEventListener("click",function(){var t=document.getElementById("tabFinder");if(t)t.click();window.scrollTo({top:0,behavior:"smooth"});});
+      }
+      if(B.pageTitle) document.title=B.pageTitle;
+    })();
+  </script>
 <script>
     (function(){var slots=(window.FX_STORE&&FX_STORE.SLOTS)||{};
       document.querySelectorAll(".site-footer [data-store-slot]").forEach(function(el){var k=el.getAttribute("data-store-slot");if(k in slots)el.innerHTML=slots[k];});
