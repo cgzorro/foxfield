@@ -2714,6 +2714,7 @@ html.fx-flag-index .legend-disclosure > summary { display: none; }
 .flag-hint-link .mini-flag{width:9px;height:12px;border:0;background:var(--flag);clip-path:polygon(0 0,100% 30%,0 60%);display:inline-block}
 </style>
 <style id="fx-i18n-css">html[lang="es"] .kiosk-demo-card::before{content:"CONSULTA DE AUTOSERVICIO"}</style>
+<style id="fx-jump-css">html.fx-branded #overviewMapBoard{scroll-margin-top:76px}html.fx-branded #kioskMapBoard{scroll-margin-top:24px}</style>
 </head>
 <body>
   <div class="container">
@@ -4382,8 +4383,8 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
         const pick = t.closest(".flag-index-item, .flag-size");
         if (pick) {
           const id = pick.dataset.itemId;
-          if (state.view === "kiosk") { selectKioskItem(id); const d = document.getElementById("kioskDetailPanel"); if (d) d.scrollIntoView({ behavior: "smooth", block: "start" }); }
-          else { selectFinderItem(id, false); if (els.locationDetails) els.locationDetails.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          if (state.view === "kiosk") { selectKioskItem(id); if (!(window.FX_STORE && FX_STORE.JUMP_TO_MAP)) { const d = document.getElementById("kioskDetailPanel"); if (d) d.scrollIntoView({ behavior: "smooth", block: "start" }); } }
+          else if (window.FX_STORE && FX_STORE.JUMP_TO_MAP) { selectFinderItem(id, true); } else { selectFinderItem(id, false); if (els.locationDetails) els.locationDetails.scrollIntoView({ behavior: "smooth", block: "start" }); }
         }
       }, true);
       document.addEventListener("keydown", e => {
@@ -4669,9 +4670,10 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
     }
 
     function nudgeFinderMapIntoView(force = false, _zoneIds = []) {
-      if (window.innerWidth > 900) return;
+      const fxJump = !!(window.FX_STORE && FX_STORE.JUMP_TO_MAP);
+      if (window.innerWidth > 900 && !fxJump) return;
       if (!force && !state.finderRevealMap) return;
-      const target = finderMapScrollTarget();
+      const target = fxJump ? (els.overviewMapBoard || finderMapScrollTarget()) : finderMapScrollTarget();
       if (!target) return;
       requestAnimationFrame(() => {
         target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -5110,9 +5112,10 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
       renderKioskResults();
       renderKioskDetail(item);
 
-      const detailTarget = els.kioskDetailPanel || els.kioskMapPanel || els.kioskMapBoard;
+      const fxJump = !!(window.FX_STORE && FX_STORE.JUMP_TO_MAP) && els.kioskMapBoard;
+      const detailTarget = fxJump ? els.kioskMapBoard : (els.kioskDetailPanel || els.kioskMapPanel || els.kioskMapBoard);
       if (detailTarget && typeof detailTarget.scrollIntoView === "function") {
-        detailTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+        detailTarget.scrollIntoView({ behavior: "smooth", block: fxJump ? "end" : "start" });
       }
     }
 
