@@ -5553,7 +5553,7 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
       document.body.classList.add("fx-branded");
       if(B.accent) document.body.style.setProperty("--fx-brand-accent",B.accent);
       var bar=document.querySelector(".fx-bar"), lock=document.querySelector(".fox-lockup");
-      if(bar){var a=document.createElement("a");a.className="fx-brand";a.href=B.url||"#";a.setAttribute("aria-label",B.name||"Store");
+      if(bar){var a=document.createElement("a");a.className="fx-brand";var fxHome=new URL(".",document.baseURI).href;a.href=(B.url&&B.url!=="#")?B.url:fxHome;if(!(B.url&&B.url!=="#"))a.addEventListener("click",function(e){e.preventDefault();try{window.scrollTo(0,0);}catch(x){}location.assign(fxHome);});a.setAttribute("aria-label",B.name||"Store");
         a.innerHTML='<span class="fx-brand-tile">'+(B.logoHtml||"")+'</span><span class="fx-brand-loc"><strong>'+(B.title||"Plant Finder")+'</strong><span>'+(B.location||"")+'</span></span>';
         bar.insertBefore(a,lock||bar.firstChild);}
       var H=B.hero, view=document.getElementById("browserView");
