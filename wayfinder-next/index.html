@@ -2624,6 +2624,7 @@ html[data-theme="light"] .fx-store-hero h2 .fx-s {color:#4d7a44}
 .fx-hero-buttons {display:flex;gap:10px;flex-wrap:wrap}
 .fx-hero-buttons button {padding:11px 15px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:600;cursor:pointer}
 .fx-store-hero figure {margin:0;position:relative;min-height:260px}
+.fx-store-hero .fx-hero-badge {position:absolute;top:14px;left:14px;z-index:1;padding:6px 12px;border-radius:999px;background:rgba(16,21,16,.78);color:#f3f6ec;font:600 .78rem/1.2 Inter, "Segoe UI", Arial, sans-serif;letter-spacing:.01em;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.18)}
 .fx-store-hero figure img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .fx-store-hero figcaption {position:absolute;right:12px;bottom:12px;background:rgba(10,14,10,.72);color:#eef2f6;font-size:.8rem;padding:6px 10px;border-radius:8px}
 @media (max-width: 860px){
@@ -4146,6 +4147,13 @@ function renderDefinitions() {
     function fxFlagPanelFor(nav) { return nav && nav.id === "kioskFlagIndex" ? document.getElementById("kioskFlagPanel") : document.getElementById("flagPanel"); }
     function fxEnsureFlagIndexDom() {
       document.documentElement.classList.add("fx-flag-index");
+      const dark = FLAG_COLORS.black;
+      if (dark && !document.getElementById("fx-dark-flag-outline")) {
+        const st = document.createElement("style"); st.id = "fx-dark-flag-outline";
+        st.textContent = `html[data-theme="dark"] .mini-flag[style*="--flag:${dark}"], html[data-theme="dark"] .flag-panel-swatch[style*="--flag:${dark}"] { filter: drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff); }
+html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke-width: 2; }`;
+        document.head.appendChild(st);
+      }
       const legend = els.flagLegend;
       if (legend && !document.getElementById("flagPanel")) {
         legend.classList.add("flag-nav");
@@ -5426,7 +5434,7 @@ function renderDefinitions() {
         sec.innerHTML='<div class="fx-store-hero-copy"><h2>'+H.titleHtml+'</h2><p>'+H.lead+'</p>'+
           '<form class="fx-hero-search" role="search"><input type="search" autocomplete="off" enterkeyhint="search" aria-label="Search plants" placeholder="'+(H.placeholder||"")+'"><button type="submit">Search</button></form>'+
           '<div class="fx-hero-buttons"><button type="button" data-fx="browse">'+(H.browseLabel||"Browse all plants")+'</button><button type="button" data-fx="map">Open nursery map</button></div></div>'+
-          '<figure><img src="'+H.image+'" alt="'+(H.imageAlt||"")+'"><figcaption>'+(H.caption||"")+'</figcaption></figure>';
+          '<figure><img src="'+H.image+'" alt="'+(H.imageAlt||"")+'">'+(H.badge?'<span class="fx-hero-badge">'+H.badge+'</span>':'')+'<figcaption>'+(H.caption||"")+'</figcaption></figure>';
         view.insertBefore(sec,view.firstChild);
         var fs=sec.querySelector(".fx-s");if(fs)fs.addEventListener("animationend",function(){var e=sec.querySelector(".fx-ending");if(e)e.classList.add("is-done");});
         var go=function(q){var i=document.getElementById("searchInput");if(i){i.value=q||"";i.dispatchEvent(new Event("input",{bubbles:true}));}var c=view.querySelector(".controls-wrap");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});};
