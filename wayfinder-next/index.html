@@ -2608,6 +2608,15 @@ html[data-theme="light"] .fx-store-hero h2 .fx-accent, html[data-theme="light"] 
 .fx-store-hero-copy {min-width:0;padding:42px 48px;display:flex;flex-direction:column;justify-content:center;gap:16px}
 .fx-store-hero h2 {font:500 clamp(2.4rem,4.6vw,4.4rem)/.99 Georgia, serif;letter-spacing:-.05em;margin:0;color:var(--text)}
 .fx-store-hero h2 .fx-accent {color:var(--fx-brand-accent,#7aa564)}
+.fx-store-hero h2 .fx-plant {white-space:nowrap}
+.fx-store-hero h2 .fx-s {color:var(--fx-brand-accent,#7aa564)}
+html[data-theme="light"] .fx-store-hero h2 .fx-s {color:#4d7a44}
+@media (prefers-reduced-motion:no-preference) {
+  .fx-store-hero .fx-ending:not(.is-done) {animation:fx-ending-reveal 1s ease-in-out 1.5s 1 both}
+  .fx-store-hero .fx-ending:not(.is-done) .fx-s {animation:fx-s-color 1.1s ease-in-out 3.7s 1 both}
+  @keyframes fx-ending-reveal {from{opacity:0}to{opacity:1}}
+  @keyframes fx-s-color {from{color:var(--text)}}
+}
 .fx-store-hero p {margin:0;color:var(--text-muted);font-size:1rem;line-height:1.55;max-width:34em}
 .fx-hero-search {display:flex;gap:8px;max-width:520px}
 .fx-hero-search input {flex:1;min-width:0;padding:14px 16px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:1rem}
@@ -5218,6 +5227,7 @@ function renderDefinitions() {
           '<div class="fx-hero-buttons"><button type="button" data-fx="browse">'+(H.browseLabel||"Browse all plants")+'</button><button type="button" data-fx="map">Open nursery map</button></div></div>'+
           '<figure><img src="'+H.image+'" alt="'+(H.imageAlt||"")+'"><figcaption>'+(H.caption||"")+'</figcaption></figure>';
         view.insertBefore(sec,view.firstChild);
+        var fs=sec.querySelector(".fx-s");if(fs)fs.addEventListener("animationend",function(){var e=sec.querySelector(".fx-ending");if(e)e.classList.add("is-done");});
         var go=function(q){var i=document.getElementById("searchInput");if(i){i.value=q||"";i.dispatchEvent(new Event("input",{bubbles:true}));}var c=view.querySelector(".controls-wrap");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});};
         sec.querySelector("form").addEventListener("submit",function(e){e.preventDefault();go(sec.querySelector("input").value.trim());});
         sec.querySelector('[data-fx="browse"]').addEventListener("click",function(){go("");});
