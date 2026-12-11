@@ -2691,6 +2691,28 @@ html.fx-flag-index .legend-disclosure > summary { display: none; }
   .flag-nav-chip { padding: 6px 8px 6px 10px; font-size: .9rem; gap: 6px; }
 }
 </style>
+<style id="fx-store-extras">
+.fx-tag-sample{margin-top:10px;font:inherit;font-weight:700;font-size:.9rem;color:var(--text);background:transparent;border:1px dashed var(--border);border-radius:999px;padding:7px 14px;cursor:pointer}
+.fx-tag-sample:hover{border-color:var(--accent)}
+.fx-price{margin:8px 0 0;font-weight:800;font-size:1.02rem;color:var(--text)}
+.fx-product-link{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.fx-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9500;max-width:min(92vw,520px);padding:12px 16px;border-radius:12px;background:var(--bg-elev);color:var(--text);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:.92rem;line-height:1.4}
+.fx-contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;max-width:1240px;margin:28px auto 0;padding:22px 24px;border:1px solid var(--border);border-radius:18px;background:var(--bg-elev);color:var(--text-muted);font-size:.95rem;line-height:1.5}
+.fx-contact strong{color:var(--text)}
+.fx-contact a{color:var(--text);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.flag-nav-chip.types-only{border-style:dashed}
+.flag-nav-chip.types-only .flag-chip-count{font-size:.68em;letter-spacing:.06em;text-transform:uppercase;opacity:.75;font-weight:600}
+.flag-types{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,currentColor 22%,transparent)}
+.flag-types.only{margin-top:2px;padding-top:0;border-top:0}
+.flag-types-label{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65;font-weight:600;margin-bottom:6px}
+.flag-types-note{margin:0 0 10px;font-size:.92rem;opacity:.8;line-height:1.45}
+.flag-types-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.flag-types-list li{font-size:.86rem;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--flag,#888) 10%,transparent);border:1px solid color-mix(in srgb,var(--flag,#888) 28%,transparent)}
+.flag-types-sub{display:block;margin-top:8px;font-size:.8rem;opacity:.6}
+.flag-hint-link{display:inline-flex;align-items:center;gap:5px;font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--flag);text-underline-offset:3px;cursor:pointer}
+.flag-hint-link .mini-flag{width:9px;height:12px;border:0;background:var(--flag);clip-path:polygon(0 0,100% 30%,0 60%);display:inline-block}
+</style>
+<style id="fx-i18n-css">html[lang="es"] .kiosk-demo-card::before{content:"CONSULTA DE AUTOSERVICIO"}</style>
 </head>
 <body>
   <div class="container">
@@ -3866,7 +3888,7 @@ html.fx-flag-index .legend-disclosure > summary { display: none; }
     function renderResults() {
       els.results.innerHTML = "";
       if (!state.filtered.length) {
-        els.results.innerHTML = `<div class="empty">No plants match the current filters.</div>`;
+        els.results.innerHTML = (FX_FLAG_TYPES && els.searchInput.value.trim()) ? `<div class="empty">&ldquo;${escapeHtml(els.searchInput.value.trim())}&rdquo; isn&rsquo;t in this catalog preview yet.${fxFlagHintFor(els.searchInput.value)} Ask the ${escapeHtml(FX_TEAM)} team; it may still be in the nursery.</div>` : `<div class="empty">No plants match the current filters.</div>`;
         return;
       }
       const visiblePlants = state.filtered.slice(0, state.visibleCount);
@@ -3901,8 +3923,9 @@ html.fx-flag-index .legend-disclosure > summary { display: none; }
               ${(plant.height || plant.width) ? `Mature size: ${plant.height || "—"} × ${plant.width || "—"}` : ""}
             </div>
             ${extraTags.length ? `<div class="tag-row">${extraTags.map(t => `<span class="tag">${t}</span>`).join("")}</div>` : ""}
+            ${fxPriceHtml(plant)}
             <div class="card-actions">
-            <button type="button" class="btn product-btn fx-add-btn" data-sku="${escapeHtml(plant.sku || "")}" data-name="${escapeHtml(plant.name || "")}" data-size="${escapeHtml(plant.size || "")}" data-price="${escapeHtml(plant.price || "")}" data-img="${escapeHtml(img || "")}">Add to list</button>
+            ${fxProductLinkHtml(plant)}<button type="button" class="btn product-btn fx-add-btn" data-sku="${escapeHtml(plant.sku || "")}" data-name="${escapeHtml(plant.name || "")}" data-size="${escapeHtml(plant.size || "")}" data-price="${escapeHtml(plant.price || "")}" data-img="${escapeHtml(img || "")}">Add to list</button>
             </div>
           </div>
         `;
@@ -4140,8 +4163,103 @@ function renderDefinitions() {
         g.plants = Array.from(byBase.values()).sort((x, y) => sortKey(x.name).localeCompare(sortKey(y.name)));
         g.plants.forEach(p => p.sizes.sort((x, y) => (parseFloat(x.size) || 0) - (parseFloat(y.size) || 0)));
       });
+      const ftypes = (window.FX_STORE && FX_STORE.FLAG_TYPES) || {};
+      groups.forEach((g, id) => {
+        g.types = (ftypes[id] || []).filter(t => { const k = normalizeText(t); return k && !g.plants.some(p => normalizeText(p.name).includes(k)); }).sort((a, b) => a.localeCompare(b));
+      });
       fxFlagIndexCache = { n: items.length, groups };
       return groups;
+    }
+    const FX_FLAG_TYPES = !!(window.FX_STORE && FX_STORE.FLAG_TYPES);
+    const FX_TEAM = (window.FX_STORE && (FX_STORE.TEAM_NAME || (FX_STORE.BRAND && FX_STORE.BRAND.name))) || "store";
+    function fxFlagTypesHtml(g) {
+      if (!g.types || !g.types.length) return "";
+      const list = g.types.map(t => `<li>${escapeHtml(t)}</li>`).join("");
+      if (!g.plants.length) return `<div class="flag-types only"><p class="flag-types-note">Plant types at this flag. They aren't in the catalog preview yet, so ask the ${escapeHtml(FX_TEAM)} team what's in stock.</p><ul class="flag-types-list">${list}</ul></div>`;
+      return `<div class="flag-types"><span class="flag-types-label">Also at this flag</span><ul class="flag-types-list">${list}</ul><span class="flag-types-sub">Not in the catalog preview yet. Ask the team.</span></div>`;
+    }
+    function fxFlagHintFor(query) {
+      if (!FX_FLAG_TYPES) return "";
+      const q = normalizeText(query || "").replace(/(es|s)$/, "");
+      if (q.length < 3) return "";
+      for (const [id, g] of fxFlagIndexData()) {
+        const t = (g.types || []).find(t => { const n = normalizeText(t); return n.startsWith(q) || n.split(" ").some(w => w.startsWith(q)); });
+        if (t) { const c = FLAG_COLORS[g.marker.color] || g.marker.color; return ` Look near the <button type="button" class="flag-hint-link" data-flag-hint="${id}" style="--flag:${c}"><span class="mini-flag"></span>${titleCase(g.marker.color)} flag</button>${g.place ? ` (${escapeHtml(g.place)})` : ""}, where ${escapeHtml(t.toLowerCase())} usually grows.`; }
+      }
+      return "";
+    }
+    function fxPriceHtml(plant) {
+      if (!(window.FX_STORE && FX_STORE.SHOW_PRICE) || !plant || !plant.price) return "";
+      return `<div class="fx-price">${escapeHtml(String(plant.price))}</div>`;
+    }
+    function fxProductUrl(plant) {
+      const L = window.FX_STORE && FX_STORE.PRODUCT_LINK;
+      if (!L || !plant) return "";
+      if (plant.link) return plant.link;
+      if (L.pattern) return L.pattern.replace("{sku}", encodeURIComponent(plant.sku || ""));
+      return L.demo ? "#product-" + encodeURIComponent(plant.sku || "") : "";
+    }
+    function fxProductLinkHtml(plant) {
+      const url = fxProductUrl(plant);
+      if (!url) return "";
+      const L = FX_STORE.PRODUCT_LINK;
+      const demo = url.charAt(0) === "#";
+      return `<a class="btn secondary fx-product-link" href="${escapeHtml(url)}"${demo ? ` data-fx-demo-product="${escapeHtml(plant.sku || "")}"` : ` target="_blank" rel="noopener noreferrer"`} data-sku="${escapeHtml(plant.sku || "")}">${escapeHtml(L.label || "View product")}</a>`;
+    }
+    function fxToast(html) {
+      let t = document.querySelector(".fx-toast");
+      if (!t) { t = document.createElement("div"); t.className = "fx-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+      t.innerHTML = html; t.hidden = false;
+      clearTimeout(fxToast._t); fxToast._t = setTimeout(() => { t.hidden = true; }, 4200);
+    }
+    document.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest("[data-fx-demo-product]");
+      if (!a) return;
+      e.preventDefault();
+      fxToast(`Demo store: in a live setup this opens ${escapeHtml(FX_TEAM)}&rsquo;s online product page for SKU <strong>${escapeHtml(a.dataset.fxDemoProduct)}</strong>.`);
+    });
+    function fxInitStoreExtras() {
+      const S = window.FX_STORE || {};
+      const C = S.CONTACT;
+      if (C && !document.querySelector(".fx-contact")) {
+        const foot = document.querySelector(".site-footer");
+        const box = document.createElement("section");
+        box.className = "fx-contact"; box.setAttribute("aria-label", "Store information");
+        box.innerHTML = `<div><strong>${escapeHtml(C.name || "")}</strong>${C.address ? `<br>${escapeHtml(C.address)}` : ""}</div>
+          <div>${C.phone ? `<a href="tel:${escapeHtml(C.phoneHref || C.phone)}">${escapeHtml(C.phone)}</a>` : ""}${C.hours ? `<br>${escapeHtml(C.hours)}` : ""}</div>
+          <div>${C.infoUrl ? `<a href="${escapeHtml(C.infoUrl)}"${C.infoUrl.charAt(0) === "#" ? "" : ` target="_blank" rel="noopener noreferrer"`}>${escapeHtml(C.infoLabel || "Store information")}</a><br>` : ""}${C.note ? escapeHtml(C.note) : "Powered by Foxfield Studio"}</div>`;
+        if (foot) foot.parentNode.insertBefore(box, foot); else document.body.appendChild(box);
+      }
+      const T = S.TAG_SCAN;
+      if (T && els.scanPanel) {
+        els.scanPanel.hidden = false;
+        const h = els.scanPanel.querySelector(".scan-panel-toggle strong"), sub = els.scanPanel.querySelector(".scan-panel-toggle span:not(.chevron)");
+        if (h) { h.removeAttribute("data-i18n"); h.textContent = T.title || "Find by plant tag"; }
+        if (sub) { sub.removeAttribute("data-i18n"); sub.textContent = T.sub || "Enter or scan a SKU from a plant tag."; }
+        if (T.example && !els.scanPanel.querySelector(".fx-tag-sample")) {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "fx-tag-sample";
+          b.textContent = `Try a sample tag: ${T.example}`;
+          b.addEventListener("click", () => runSkuLookup(T.example, "manual"));
+          const st = document.getElementById("scanStatus");
+          if (st) st.parentNode.insertBefore(b, st); else els.scanPanelContent.appendChild(b);
+        }
+        window.fxOpenTagScan = () => {
+          showView("browser");
+          setScanPanelOpen(true);
+          requestAnimationFrame(() => { els.scanPanel.scrollIntoView({ behavior: "smooth", block: "start" }); if (els.scanSkuInput) els.scanSkuInput.focus({ preventScroll: true }); });
+        };
+      }
+    }
+    let fxDeepLinkDone = false;
+    function fxAfterPlantsLoaded() {
+      if (fxDeepLinkDone) return; fxDeepLinkDone = true;
+      if (!(window.FX_STORE && FX_STORE.TAG_SCAN)) return;
+      let sku = ""; try { sku = new URLSearchParams(location.search).get("sku") || ""; } catch (e) {}
+      if (!sku) return;
+      showView("browser");
+      runSkuLookup(sku, "manual");
+      requestAnimationFrame(() => { const r = document.getElementById("results") || els.results; if (r) r.scrollIntoView({ behavior: "smooth", block: "start" }); });
     }
     function fxFlagPanelFor(nav) { return nav && nav.id === "kioskFlagIndex" ? document.getElementById("kioskFlagPanel") : document.getElementById("flagPanel"); }
     function fxEnsureFlagIndexDom() {
@@ -4168,13 +4286,14 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
     function fxRenderFlagIndex(container) {
       if (!container) return;
       const groups = fxFlagIndexData();
-      container.innerHTML = MAP_FLAG_MARKERS.filter(m => groups.get(m.id).plants.length).map(m => {
+      container.innerHTML = MAP_FLAG_MARKERS.filter(m => groups.get(m.id).plants.length || groups.get(m.id).types.length).map(m => {
         const g = groups.get(m.id);
         const color = FLAG_COLORS[m.color] || m.color;
-        return `<button type="button" class="flag-chip flag-nav-chip" data-flag-nav="${m.id}" aria-expanded="false" style="--flag:${color}" title="${escapeHtml(g.place)}">
+        const typesOnly = !g.plants.length;
+        return `<button type="button" class="flag-chip flag-nav-chip${typesOnly ? " types-only" : ""}" data-flag-nav="${m.id}" aria-expanded="false" style="--flag:${color}" title="${escapeHtml(g.place)}">
             <span class="mini-flag ${m.color === "white" ? "white" : ""}" style="--flag:${color}"></span>
             <span class="flag-chip-name">${titleCase(m.color)}</span>
-            <span class="flag-chip-count">${g.plants.length}</span>
+            <span class="flag-chip-count">${typesOnly ? "ask" : g.plants.length}</span>
             <span class="flag-plus" aria-hidden="true"></span>
           </button>`;
       }).join("");
@@ -4182,6 +4301,7 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
       if (panel && !panel.hidden && panel.dataset.flagId) fxShowFlagPanel(container, panel.dataset.flagId, false, false);
     }
     function fxFlagPlantListHtml(g, all, filter) {
+      if (!g.plants.length) return fxFlagTypesHtml(g);
       const q = normalizeText(filter || "");
       const matches = q ? g.plants.filter(p => normalizeText(p.name).includes(q)) : g.plants;
       const list = (all || q) ? matches : matches.slice(0, FX_FLAG_PREVIEW);
@@ -4211,11 +4331,12 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
         <div class="flag-panel-head">
           <span class="flag-panel-swatch" style="--flag:${color}"></span>
           <div class="flag-panel-title"><strong>${titleCase(m.color)} flag</strong><span class="flag-panel-place">${escapeHtml(g.place)}</span></div>
-          <span class="flag-panel-count"><b>${g.plants.length}</b> plant${g.plants.length === 1 ? "" : "s"}${sizeCount > g.plants.length ? ` · ${sizeCount} sizes` : ""}</span>
+          <span class="flag-panel-count">${g.plants.length ? `<b>${g.plants.length}</b> plant${g.plants.length === 1 ? "" : "s"}${sizeCount > g.plants.length ? ` · ${sizeCount} sizes` : ""}` : `<b>${g.types.length}</b> plant type${g.types.length === 1 ? "" : "s"}`}</span>
           <button type="button" class="flag-panel-close" aria-label="Close list">Close</button>
         </div>
         ${g.plants.length > 12 ? `<label class="flag-filter"><span class="sr-only">Filter plants at this flag</span><input type="search" class="flag-filter-input" placeholder="Filter ${g.plants.length} plants at this flag…" autocomplete="off"></label>` : ""}
-        <div class="flag-panel-body">${fxFlagPlantListHtml(g, all, "")}</div>`;
+        <div class="flag-panel-body">${fxFlagPlantListHtml(g, all, "")}</div>
+        ${g.plants.length ? fxFlagTypesHtml(g) : ""}`;
       panel.hidden = false;
       panel.classList.remove("reveal"); void panel.offsetWidth; panel.classList.add("reveal");
       nav.querySelectorAll(".flag-nav-chip").forEach(c => { const on = c.dataset.flagNav === flagId; c.classList.toggle("open", on); c.setAttribute("aria-expanded", on ? "true" : "false"); });
@@ -4247,6 +4368,8 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
       document.addEventListener("click", e => {
         const t = e.target;
         if (!t.closest) return;
+        const hint = t.closest(".flag-hint-link");
+        if (hint) { e.preventDefault(); if (state.view !== "kiosk" && state.view !== "finder") { const tf = document.getElementById("tabFinder"); if (tf) tf.click(); } setTimeout(() => fxOpenFlagIndex(hint.dataset.flagHint), 60); return; }
         const flag = t.closest(".map-fixed-flag[data-flag-id]");
         if (flag) { e.preventDefault(); e.stopPropagation(); fxOpenFlagIndex(flag.dataset.flagId); return; }
         const chip = t.closest(".flag-nav-chip");
@@ -4591,7 +4714,7 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
       const results = getVisibleFinderResults();
       if (!results.length) {
         const zoneNote = state.finderFocusedZoneId ? ` in ${escapeHtml(zoneTitle(state.finderFocusedZoneId))}` : "";
-        els.finderResults.innerHTML = `<div class="empty">No nursery matches found${zoneNote}. Try a different plant name, a different section, or clear a filter.</div>`;
+        els.finderResults.innerHTML = FX_FLAG_TYPES ? `<div class="empty">No nursery matches found${zoneNote}. It may not be in this catalog preview yet.${fxFlagHintFor(els.finderSearch ? els.finderSearch.value : "")} Ask the ${escapeHtml(FX_TEAM)} team, or try a different plant name or clear a filter.</div>` : `<div class="empty">No nursery matches found${zoneNote}. Try a different plant name, a different section, or clear a filter.</div>`;
         return;
       }
       els.finderResults.innerHTML = results.map(item => {
@@ -4903,7 +5026,7 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
     function renderKioskResults() {
       const total = state.kioskMatchCount || 0;
       if (!state.kioskResults.length) {
-        els.kioskResults.innerHTML = `<div class="empty">No matches in kiosk mode. Try another search or clear a quick filter.</div>`;
+        els.kioskResults.innerHTML = FX_FLAG_TYPES ? `<div class="empty">Not in this catalog preview yet.${fxFlagHintFor(els.kioskSearch ? els.kioskSearch.value : "")} Ask a team member; it may still be in the nursery. Or try another search.</div>` : `<div class="empty">No matches in kiosk mode. Try another search or clear a quick filter.</div>`;
         return;
       }
 
@@ -4999,10 +5122,11 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const rows = (Array.isArray(data) ? data : (Array.isArray(data?.plants) ? data.plants : []))
-          .map(r => { const c = { ...(r || {}) }; delete c.sku; delete c.price; return c; }); // public build: no SKUs or prices
+          .map(r => { const c = { ...(r || {}) }; if (!(window.FX_STORE && FX_STORE.TAG_SCAN)) delete c.sku; if (!(window.FX_STORE && FX_STORE.SHOW_PRICE)) delete c.price; return c; }); // public build: no SKUs or prices
         state.plants = normalizePlantsData(rows);
         state.kioskCatalogItems = buildKioskCatalogItems(state.plants);
         if (FX_FLAG_INDEX) { fxFlagIndexCache = null; renderFlagLegend(); }
+        setTimeout(fxAfterPlantsLoaded, 60);
         populateFilters(state.plants);
         renderTraitChips();
         applyFilters();
@@ -5117,6 +5241,7 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
     window.addEventListener("DOMContentLoaded", syncOwnerLogo, { once: true });
     updateScannerUi();
     wireEvents();
+    fxInitStoreExtras();
     initFinder();
     syncMobileMapUi();
     showView("browser");
@@ -5432,13 +5557,14 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
       if(H&&view){var sec=document.createElement("section");sec.className="fx-store-hero";sec.setAttribute("aria-label","Find a plant");
         sec.innerHTML='<div class="fx-store-hero-copy"><h2>'+H.titleHtml+'</h2><p>'+H.lead+'</p>'+
           '<form class="fx-hero-search" role="search"><input type="search" autocomplete="off" enterkeyhint="search" aria-label="Search plants" placeholder="'+(H.placeholder||"")+'"><button type="submit">Search</button></form>'+
-          '<div class="fx-hero-buttons"><button type="button" data-fx="browse">'+(H.browseLabel||"Browse all plants")+'</button><button type="button" data-fx="map">Open nursery map</button></div></div>'+
+          '<div class="fx-hero-buttons"><button type="button" data-fx="browse">'+(H.browseLabel||"Browse all plants")+'</button><button type="button" data-fx="map">Open nursery map</button>'+((window.FX_STORE&&FX_STORE.TAG_SCAN)?'<button type="button" data-fx="tag">'+(FX_STORE.TAG_SCAN.heroLabel||"Scan a plant tag")+'</button>':'')+'</div></div>'+
           '<figure><img src="'+H.image+'" alt="'+(H.imageAlt||"")+'">'+(H.badge?'<span class="fx-hero-badge">'+H.badge+'</span>':'')+'<figcaption>'+(H.caption||"")+'</figcaption></figure>';
         view.insertBefore(sec,view.firstChild);
         var fs=sec.querySelector(".fx-s");if(fs)fs.addEventListener("animationend",function(){var e=sec.querySelector(".fx-ending");if(e)e.classList.add("is-done");});
         var go=function(q){var i=document.getElementById("searchInput");if(i){i.value=q||"";i.dispatchEvent(new Event("input",{bubbles:true}));}var c=view.querySelector(".controls-wrap");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});};
         sec.querySelector("form").addEventListener("submit",function(e){e.preventDefault();go(sec.querySelector("input").value.trim());});
         sec.querySelector('[data-fx="browse"]').addEventListener("click",function(){go("");});
+        var tg=sec.querySelector('[data-fx="tag"]');if(tg)tg.addEventListener("click",function(){if(window.fxOpenTagScan)window.fxOpenTagScan();});
         sec.querySelector('[data-fx="map"]').addEventListener("click",function(){var t=document.getElementById("tabFinder");if(t)t.click();window.scrollTo({top:0,behavior:"smooth"});});
       }
       if(B.pageTitle) document.title=B.pageTitle;
@@ -5449,5 +5575,113 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
       document.querySelectorAll(".site-footer [data-store-slot]").forEach(function(el){var k=el.getAttribute("data-store-slot");if(k in slots)el.innerHTML=slots[k];});
     })();
   </script>
+<script id="fx-i18n">
+(function(){
+  var S=window.FX_STORE||{}; if(!S.I18N) return;
+  var D=Object.assign({}, {"Plant Browser": "Catálogo de plantas", "Nursery Finder": "Localizador de vivero", "Kiosk": "Quiosco", "Plant Finder": "Buscador de plantas", "App views": "Vistas de la app", "Back to Foxfield home": "Volver a Foxfield", "Dark / Light: Dark": "Oscuro / Claro: Oscuro", "Dark / Light: Light": "Oscuro / Claro: Claro", "Search catalog": "Buscar en el catálogo", "Search plants": "Buscar plantas", "Search": "Buscar", "Name, common name, genus": "Nombre, nombre común, género", "Exposure": "Exposición", "Plant group": "Grupo de plantas", "Color": "Color", "Height": "Altura", "Show": "Mostrar", "All exposures": "Todas las exposiciones", "All groups": "Todos los grupos", "All colors": "Todos los colores", "All heights": "Todas las alturas", "All cards": "Todas las tarjetas", "All Plants": "Todas las plantas", "Under 12\"": "Menos de 12\"", "Clear filters": "Borrar filtros", "Clear": "Borrar", "Clear Search": "Borrar búsqueda", "Category": "Categoría", "All nursery categories": "Todas las categorías del vivero", "Find it in the nursery": "Encuéntralo en el vivero", "Try hydrangea, Japanese maple, boxwood, redbud, hosta...": "Prueba hortensia, arce japonés, boj, ciclamor, hosta...", "Search roses, hydrangeas, Japanese maples, hostas...": "Busca rosas, hortensias, arces japoneses, hostas...", "How to use:": "Cómo usarlo:", "filter by plant type, sun, and traits, then select a plant to see its nursery section and field flag on the map. The closer-look map zooms to the selected section. Sample catalog and layout.": "filtra por tipo de planta, sol y características; luego elige una planta para ver su sección del vivero y su bandera en el mapa. El mapa de vista de cerca se acerca a la sección elegida. Catálogo y plano de ejemplo.", "Perennial browser, nursery finder, and customer kiosk in one app. The plant browser stays intact, while the Finder adds a full nursery map and a zoomed detail view for trees, shrubs, hoop houses, and field-flag lookups.": "Catálogo de perennes, localizador de vivero y quiosco para clientes en una sola app. El catálogo sigue igual, y el Localizador añade un mapa completo del vivero y una vista de detalle para árboles, arbustos, invernaderos y banderas de campo.", "Plant discovery + retail guidance": "Descubrimiento de plantas y orientación en tienda", "Lookup results": "Resultados de búsqueda", "Overview map": "Mapa general", "Closer look": "Vista de cerca", "Nursery notes": "Notas del vivero", "Quick results": "Resultados rápidos", "Customer Kiosk": "Quiosco para clientes", "Tap a result to highlight its location on the map and show directions from checkout.": "Toca un resultado para marcar su ubicación en el mapa y ver cómo llegar desde la caja.", "No match selected": "Ninguna planta seleccionada", "Go to:": "Ir a:", "Directions": "Cómo llegar", "Field flag": "Bandera de campo", "Field flag legend": "Leyenda de banderas de campo", "Field flags": "Banderas de campo", "Map view": "Vista del mapa", "Finder map view": "Vista del mapa del localizador", "Schematic": "Esquema", "Aerial": "Aérea", "beta": "beta", "Open larger map": "Abrir mapa más grande", "Nursery map": "Mapa del vivero", "Mobile map jump controls": "Saltos rápidos del mapa", "YOU ARE HERE": "ESTÁS AQUÍ", "You are here marker": "Marcador de tu ubicación", "You are here: customers start at": "Estás aquí: los clientes empiezan en", "customers begin at": "los clientes empiezan en", "checkout": "la caja", "Start here:": "Empieza aquí:", "Parking": "Estacionamiento", "Retail / Checkout": "Tienda / Caja", "Bagged Goods": "Productos en bolsa", "Sample layout — for illustration.": "Plano de ejemplo, solo como ilustración.", "Swipe the map horizontally on mobile. Use the quick jump buttons to move straight to the hoop houses or perennials.": "En el teléfono, desliza el mapa hacia los lados. Usa los botones rápidos para ir directo a los invernaderos o a las perennes.", "The full nursery stays visible, with the red start marker at checkout.": "Todo el vivero queda a la vista, con el marcador rojo de inicio en la caja.", "The map preview keeps the full nursery in view and always shows the red starting marker at checkout.": "La vista previa del mapa mantiene todo el vivero a la vista y siempre muestra el marcador rojo de inicio en la caja.", "The selected section zooms here so staff and customers can confirm the next move on a phone or kiosk.": "La sección elegida se amplía aquí para que el personal y los clientes confirmen el siguiente paso en un teléfono o en el quiosco.", "Closer look starts at checkout until you choose a plant or map section.": "La vista de cerca empieza en la caja hasta que elijas una planta o una sección del mapa.", "Store map link: set per location": "Enlace al mapa de la tienda: se configura por sucursal", "Store location link: set per location": "Enlace a la ubicación: se configura por sucursal", "In a store build, this opens a live map of your nursery’s location.": "En la versión para tu tienda, esto abre un mapa en vivo de la ubicación de tu vivero.", "In a store build, this opens your nursery's location": "En la versión para tu tienda, esto abre la ubicación de tu vivero", "Beta Map preview keeps the same Finder selection while showing the satellite-aligned nursery overlay.": "La vista previa del mapa beta conserva la misma selección mientras muestra el vivero sobre la foto aérea.", "An aerial view of a sample garden center with its zones mapped on top — a preview of what we build for your store.": "Vista aérea de un centro de jardinería de ejemplo con sus zonas marcadas encima: un adelanto de lo que construimos para tu tienda.", "For your store, we map your zones onto a real overhead view of your own yard — so customers get the same wayfinding as the schematic, on a layout they recognize on sight.": "Para tu tienda, marcamos tus zonas sobre una vista aérea real de tu propio vivero, así los clientes se orientan igual que con el esquema, en un plano que reconocen de inmediato.", "Want your store mapped like this?": "¿Quieres tu tienda en un mapa así?", "We map your zones onto a real overhead view of your yard, and can have Wayfinder live this season.": "Marcamos tus zonas sobre una vista aérea real de tu vivero y podemos tener Wayfinder funcionando esta temporada.", "Map my store with Foxfield →": "Mapear mi tienda con Foxfield →", "Tap a flag, here or on the map, to see the plants at that flag.": "Toca una bandera, aquí o en el mapa, para ver las plantas de esa bandera.", "Also at this flag": "También en esta bandera", "Not in the catalog preview yet. Ask the team.": "Aún no están en el catálogo de muestra. Pregunta al personal.", "Close": "Cerrar", "Close list": "Cerrar lista", "Filter plants at this flag": "Filtrar plantas de esta bandera", "plants": "plantas", "plant": "planta", "ask": "pregunta", "A cleaner front-of-house experience for customers: search fast, choose one result, and get a confident plain-English direction with a highlighted destination.": "Una experiencia más clara para los clientes: busca rápido, elige un resultado y recibe indicaciones sencillas con el destino resaltado.", "Customer mode:": "Modo cliente:", "larger search, simpler choices, calmer copy, and a cleaner map preview for a more premium self-serve feel.": "búsqueda más grande, opciones más simples, textos más tranquilos y un mapa más limpio para una experiencia de autoservicio más cuidada.", "Use the large search box or tap a quick button like Trees, Shade, or Pollinator.": "Usa el buscador grande o toca un botón rápido como Árboles, Sombra o Polinizadores.", "Tap one result card to lock in the destination and simplify the answer.": "Toca una tarjeta de resultado para fijar el destino y simplificar la respuesta.", "Show the customer the highlighted map, short direction, and larger map option if needed.": "Muestra al cliente el mapa resaltado, la indicación breve y, si hace falta, el mapa más grande.", "Select a result to show a short polished direction you can repeat to a customer.": "Elige un resultado para ver una indicación breve que puedes repetirle al cliente.", "Selected plants show a cleaner preview map with a stronger highlighted destination before the customer walks away.": "Las plantas elegidas muestran un mapa más limpio con el destino bien resaltado antes de que el cliente se vaya.", "Quick answers so staff and kiosk users can handle common questions without leaving the app.": "Respuestas rápidas para que el personal y los clientes en el quiosco resuelvan preguntas comunes sin salir de la app.", "Fast prompts": "Atajos", "Quick line": "Frase rápida", "Copy quick line": "Copiar frase rápida", "1. Search": "1. Busca", "2. Select": "2. Elige", "3. Go": "3. Ve", "Sun requirements": "Necesidades de sol", "Water requirements": "Necesidades de agua", "Container sizes": "Tamaños de maceta", "Full sun means about 6+ hours of direct light. Part sun or part shade means roughly 3–6 hours. Shade means bright light with little direct sun.": "Pleno sol significa unas 6 horas o más de luz directa. Media sombra significa entre 3 y 6 horas. Sombra significa luz brillante con poco sol directo.", "Most new plantings want about 1 inch of water per week. One deep soak usually beats several light waterings.": "La mayoría de las plantas recién sembradas necesitan como 1 pulgada de agua por semana. Un riego profundo suele ser mejor que varios riegos ligeros.", "QT and 1G are perennials; 2G–3G are larger perennials and shrubs; 5G and up are shrubs and trees. B&B means balled and burlapped, dug from the field.": "QT y 1G son perennes; 2G–3G son perennes más grandes y arbustos; 5G o más son arbustos y árboles. B&B significa con cepellón en arpillera, sacado del campo.", "Image unavailable": "Imagen no disponible", "No brochure traits listed": "Sin características en el folleto", "Add to list": "Agregar a la lista", "Added to list ✓": "Agregada a la lista ✓", "My List": "Mi lista", "My plant list": "Mi lista de plantas", "Show this at the counter, print it, or save it for later.": "Muéstrala en el mostrador, imprímela o guárdala para después.", "Scan with a phone to open the list — staff can scan to pull it": "Escanéala con un teléfono para abrir la lista; el personal puede escanearla para prepararla", "Save list": "Guardar lista", "Print": "Imprimir", "Show QR": "Mostrar QR", "Remove": "Quitar", "Increase quantity": "Aumentar cantidad", "Decrease quantity": "Disminuir cantidad", "No plants match the current filters.": "Ninguna planta coincide con los filtros actuales.", "No nursery matches found. Try a broader plant name, SKU, or clear a filter.": "No hay coincidencias en el vivero. Prueba un nombre más general, un SKU o quita un filtro.", "No nursery matches found. Try a different plant name, a different section, or clear a filter.": "No hay coincidencias en el vivero. Prueba otro nombre, otra sección o quita un filtro.", "No matches in kiosk mode. Try another search or clear a quick filter.": "No hay coincidencias. Prueba otra búsqueda o quita un filtro rápido.", "Not in this catalog preview yet. Ask a team member; it may still be in the nursery. Or try another search.": "Aún no está en el catálogo de muestra. Pregunta a alguien del personal; puede que sí esté en el vivero. O prueba otra búsqueda.", "Not in this catalog preview yet.": "Aún no está en el catálogo de muestra.", "Ask a team member; it may still be in the nursery. Or try another search.": "Pregunta a alguien del personal; puede que sí esté en el vivero. O prueba otra búsqueda.", "No nursery matches found. It may not be in this catalog preview yet.": "No hay coincidencias en el vivero. Puede que aún no esté en el catálogo de muestra.", "Look near the": "Busca cerca de la", "Find by plant tag": "Buscar por etiqueta", "Enter or scan the SKU printed on a plant tag.": "Escribe o escanea el SKU impreso en la etiqueta de la planta.", "Enter or scan a SKU from a plant tag.": "Escribe o escanea el SKU de la etiqueta de una planta.", "Enter or scan SKU": "Escribe o escanea el SKU", "SKU lookup": "Buscar SKU", "Find": "Buscar", "Find SKU": "Buscar SKU", "Scanner": "Escáner", "Start Scanner": "Iniciar escáner", "Stop Scanner": "Detener escáner", "Enter a SKU or scan a barcode.": "Escribe un SKU o escanea un código de barras.", "Scan a plant tag": "Escanear etiqueta", "View product": "Ver producto", "Store information": "Información de la tienda", "Photo credits": "Créditos de fotos", "Powered by Foxfield Studio": "Con tecnología de Foxfield Studio", "© 2026 Foxfield Studio": "© 2026 Foxfield Studio", "Demo store: in a live setup this opens Cedarwood’s online product page for SKU": "Tienda de demostración: en una tienda real, esto abre la página del producto en línea de Cedarwood para el SKU", "Browse all plants": "Ver todas las plantas", "Open nursery map": "Abrir mapa del vivero", "Find a plant": "Buscar una planta", "Interactive demo · Fictional nursery and sample catalog": "Demo interactiva · Vivero ficticio y catálogo de muestra", "Search any perennial, tree or shrub. We’ll show you what we carry and where to find it in the nursery.": "Busca cualquier perenne, árbol o arbusto. Te mostramos lo que tenemos y dónde encontrarlo en el vivero.", "Try hydrangea, redbud or prairie dropseed": "Prueba hortensia, ciclamor o pasto de pradera", "Plant Finder · Cedarwood Garden Center": "Buscador de plantas · Cedarwood Garden Center", "Perennials - Sun": "Perennes de sol", "Perennials - Shade": "Perennes de sombra", "Perennial Grasses": "Pastos perennes", "Perennials": "Perennes", "Peonies": "Peonías", "Roses": "Rosas", "Conifers": "Coníferas", "Ornamental Trees": "Árboles ornamentales", "Shade Trees": "Árboles de sombra", "Fruit Trees": "Árboles frutales", "Evergreen Shrubs": "Arbustos siempreverdes", "Evergreen Trees": "Árboles siempreverdes", "Flowering Shrubs": "Arbustos de flor", "Clematis": "Clemátides", "Trees": "Árboles", "Shrubs": "Arbustos", "Evergreens": "Siempreverdes", "Ornamental & Flowering Trees": "Árboles ornamentales y de flor", "Fruit Trees & Edibles": "Frutales y comestibles", "Fruit Trees & Berries": "Frutales y bayas", "Japanese Maples": "Arces japoneses", "Hydrangeas": "Hortensias", "Ornamental Grasses": "Pastos ornamentales", "Hoop Houses": "Invernaderos", "Hoop houses": "Invernaderos", "Sun Perennials": "Perennes de sol", "Shade Perennials": "Perennes de sombra", "Shade Shrubs": "Arbustos de sombra", "Other": "Otros", "Plant": "Planta", "Shrub": "Arbusto", "Tree": "Árbol", "Sun": "Sol", "Shade": "Sombra", "Mixed": "Mixta", "Deer Resistant": "Resistente a venados", "Pollinator Friendly": "Atrae polinizadores", "Pollinator": "Polinizadores", "Drought Tolerant": "Tolera la sequía", "Drought": "Sequía", "Wet Tolerant": "Tolera la humedad", "Attracts Birds": "Atrae aves", "Center": "Centro", "White": "Blanco", "Yellow": "Amarillo", "Pink": "Rosa", "Purple": "Morado", "Blue": "Azul", "Red": "Rojo", "Orange": "Naranja", "Lavender": "Lavanda", "Violet": "Violeta", "Mauve": "Malva", "Magenta": "Magenta", "Maroon": "Granate", "Coral": "Coral", "Cream": "Crema", "Crimson": "Carmesí", "Ivory": "Marfil", "Lilac": "Lila", "Rose": "Rosado", "Rose Pink": "Rosa intenso", "Rose Red": "Rojo rosado", "Pale Pink": "Rosa pálido", "Lemon Yellow": "Amarillo limón", "Greenish White": "Blanco verdoso", "Blue Violet": "Azul violeta", "Pink Striped": "Rosa a rayas", "Pink & Blue": "Rosa y azul", "Pink & Cream": "Rosa y crema", "Pink & White": "Rosa y blanco", "Pink or Blue": "Rosa o azul", "Red & Yellow": "Rojo y amarillo", "Yellow & Red": "Amarillo y rojo", "White & Purple": "Blanco y morado", "Lavender & White": "Lavanda y blanco", "Blue Foliage": "Follaje azul", "Blue Green Foliage": "Follaje verde azulado", "Copper Foliage": "Follaje cobrizo", "Evergreen Foliage": "Follaje siempreverde", "Gold Foliage": "Follaje dorado", "Green Foliage": "Follaje verde", "Green & White Foliage": "Follaje verde y blanco", "Red Foliage": "Follaje rojo", "Silver Foliage": "Follaje plateado", "Variegated Foliage": "Follaje variegado", "Red Fall Foliage": "Follaje rojo en otoño", "Gold Fall Color": "Color dorado en otoño", "Orange Fall Color": "Color naranja en otoño", "Red Fall Color": "Color rojo en otoño", "Rust Fall Color": "Color óxido en otoño", "Green Seed Heads": "Semillas verdes", "Purple Berries": "Bayas moradas", "Red Berries": "Bayas rojas", "Peeling Bark": "Corteza que se descascara", "Purple-tan Seedheads": "Semillas morado-canela", "Silver Plumes": "Penachos plateados", "Tan Plumes": "Penachos canela", "Wheat Plumes": "Penachos color trigo", "Black": "Negro", "Brown": "Café", "Teal": "Verde azulado", "“Hydrangeas are in Hoop House 2.”": "“Las hortensias están en el Invernadero 2.”", "“Look for the pink flag for flowering trees.”": "“Busca la bandera rosa para los árboles de flor.”", "“Shade plants are in the black-covered Shade House.”": "“Las plantas de sombra están en la Casa de Sombra de malla negra.”", "“Trees are at the very back of the yard.”": "“Los árboles están al fondo del vivero.”", "No nursery matches found. It may not be in this catalog preview yet. Look near the": "No hay coincidencias en el vivero. Puede que aún no esté en el catálogo de muestra. Busca cerca de la", "Not in this catalog preview yet. Look near the": "Aún no está en el catálogo de muestra. Busca cerca de la", "plant types": "tipos de planta", "plant type": "tipo de planta", "Concise customer cards: where to go, what flag to look for, and the most useful traits at a glance.": "Tarjetas breves para el cliente: adónde ir, qué bandera buscar y las características más útiles de un vistazo.", "The full nursery stays visible while each section uses darker blocks and reverse type for faster reading. Tap a result or any zone to highlight it.": "Todo el vivero queda a la vista, y cada sección usa bloques más oscuros y texto claro para leer más rápido. Toca un resultado o cualquier zona para resaltarla."}, (S.I18N.es||{}));
+  var LOW={}; Object.keys(D).forEach(function(k){ LOW[k.toLowerCase()]=D[k]; });
+  var FC={black:"negra",brown:"café",pink:"rosa",orange:"naranja",teal:"verde azulado",blue:"azul",purple:"morada",red:"roja",yellow:"amarilla",white:"blanca",green:"verde"};
+  function fc(c){ return FC[String(c||"").toLowerCase()]||c; }
+  function t1(x){ var r=tr(x); return r==null?x:r; }
+  var NW={matched:"coincidencias",visible:"visibles",loaded:"cargadas",sun:"sol",shade:"sombra",mixed:"mixta","active traits":"rasgos activos"};
+  var RULES=[
+    [/^(\d+) cards$/, function(m){return m[1]+" tarjetas";}],
+    [/^(\d+) match(es)?\.$/, function(m){return m[1]+(m[1]==="1"?" resultado.":" resultados.");}],
+    [/^(\d+) (matched|visible|loaded|sun|shade|mixed|active traits)$/, function(m){return m[1]+" "+NW[m[2]];}],
+    [/^Mature size: (.+)$/, function(m){return "Tamaño adulto: "+m[1];}],
+    [/^Size: (.+)$/, function(m){return "Tamaño: "+m[1];}],
+    [/^Filter (\d+) plants at this flag…$/, function(m){return "Filtrar las "+m[1]+" plantas de esta bandera…";}],
+    [/^Show all (\d+) plants$/, function(m){return "Ver las "+m[1]+" plantas";}],
+    [/^(?:Scanner found|Found) (\d+) match(?:es)? for (.+)\.$/, function(m){return (m[1]==="1"?"Se encontró 1 resultado":"Se encontraron "+m[1]+" resultados")+" para "+m[2]+".";}],
+    [/^No product found for SKU (.+)\.$/, function(m){return "No se encontró ningún producto con el SKU "+m[1]+".";}],
+    [/^Showing first (\d+) of (\d+) matches\.$/, function(m){return "Mostrando los primeros "+m[1]+" de "+m[2]+" resultados.";}],
+    [/^Try a sample tag: (.+)$/, function(m){return "Prueba una etiqueta de ejemplo: "+m[1];}],
+    [/^Go to (.+)$/, function(m){return "Ir a "+t1(m[1]);}],
+    [/^Hoop House (\d+)$/, function(m){return "Invernadero "+m[1];}],
+    [/^House (\d+)$/, function(m){return "Invernadero "+m[1];}],
+    [/^(black|brown|pink|orange|teal|blue|purple|red|yellow|white|green) flag(: show plants)?$/i, function(m){return "Bandera "+fc(m[1])+(m[2]?": ver plantas":"");}],
+    [/^Closer look: (.+?)\.(?: Look for (\w+) flag\.)?$/, function(m){return "Vista de cerca: "+t1(m[1])+"."+(m[2]?" Busca la bandera "+fc(m[2])+".":"");}],
+    [/^(.+) on the full map so the rest of the nursery remains visible\.(?: Matching cue: (\w+) flag\.)?$/, function(m){return t1(m[1])+" en el mapa completo, para que el resto del vivero siga a la vista."+(m[2]?" Pista: bandera "+fc(m[2])+".":"");}],
+    [/^Start at the red marker at checkout, then head to (.+?)\.(?: Look for the (\w+) flag\.)?$/, function(m){return "Empieza en el marcador rojo de la caja y luego ve a "+t1(m[1])+"."+(m[2]?" Busca la bandera "+fc(m[2])+".":"");}],
+    [/^“(.+)” isn’t in this catalog preview yet\.( Look near the)?$/, function(m){return "“"+m[1]+"” aún no está en el catálogo de muestra."+(m[2]?" Busca cerca de la":"");}],
+    [/^“(.+)” isn’t in this catalog preview yet\. Ask the (.+?) team; it may still be in the nursery\.$/, function(m){return "“"+m[1]+"” aún no está en el catálogo de muestra. Pregunta al personal de "+m[2]+"; puede que sí esté en el vivero.";}],
+    [/^\((.+)\), where (.+) usually grows\.(?: (.+))?$/, function(m){var y=LOW[m[2].toLowerCase()]; return "("+t1(m[1])+"), donde suele estar "+(y?y.toLowerCase():m[2])+"."+(m[3]?" "+t1(m[3]):"");}],
+    [/^Ask the (.+?) team; it may still be in the nursery\.$/, function(m){return "Pregunta al personal de "+m[1]+"; puede que sí esté en el vivero.";}],
+    [/^Ask the (.+?) team, or try a different plant name or clear a filter\.$/, function(m){return "Pregunta al personal de "+m[1]+", o prueba otro nombre o quita un filtro.";}],
+    [/^No nursery matches found\. It may not be in this catalog preview yet\. Ask the (.+?) team, or try a different plant name or clear a filter\.$/, function(m){return "No hay coincidencias en el vivero. Puede que aún no esté en el catálogo de muestra. Pregunta al personal de "+m[1]+", o prueba otro nombre o quita un filtro.";}],
+    [/^Plant types at this flag\. They aren't in the catalog preview yet, so ask the (.+?) team what's in stock\.$/, function(m){return "Tipos de planta en esta bandera. Aún no están en el catálogo de muestra, así que pregunta al personal de "+m[1]+" qué hay disponible.";}],
+    [/^(.+) \((\d+)\)$/, function(m){var x=tr(m[1]); return x==null?null:x+" ("+m[2]+")";}]
+  ];
+  (S.I18N.esRules||[]).forEach(function(r){ RULES.unshift([new RegExp(r[0]), function(m){ return r[1].replace(/\{(\d)\}/g,function(_,i){return t1(m[+i]);}).replace(/\$(\d)/g,function(_,i){return m[+i]||"";}); }]); });
+  function tr(x){
+    if(Object.prototype.hasOwnProperty.call(D,x)) return D[x];
+    for(var i=0;i<RULES.length;i++){ var m=x.match(RULES[i][0]); if(m){ var r=RULES[i][1](m); if(r!=null) return r; } }
+    var seps=[" • "," · "," — "];
+    for(var j=0;j<seps.length;j++){ if(x.indexOf(seps[j])>0){ var parts=x.split(seps[j]), hit=false; parts=parts.map(function(p){var q=tr(p); if(q!=null){hit=true; return q;} return p;}); if(hit) return parts.join(seps[j]); } }
+    return null;
+  }
+  var lang="en"; try{ if(localStorage.getItem("wayfinder-lang")==="es") lang="es"; }catch(e){}
+  var ORIG=new WeakMap(), OUT=new WeakMap(), AORIG=new WeakMap(), busy=false;
+  function skip(el){ return !el || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(el.tagName) || (el.closest && el.closest("[data-no-i18n], .fx-store-hero h2")); }
+  function doText(n){
+    if(skip(n.parentElement)) return;
+    if(OUT.get(n)===n.data) return;
+    var raw=n.data, core=raw.replace(/\s+/g," ").trim(); if(!core) return;
+    var x=tr(core); if(x==null) return;
+    var lead=/^\s/.test(raw)?" ":"", trail=/\s$/.test(raw)?" ":"";
+    ORIG.set(n,raw); var v=lead+x+trail; OUT.set(n,v); n.data=v;
+  }
+  function doAttrs(el){
+    ["placeholder","aria-label","title"].forEach(function(a){
+      var v=el.getAttribute(a); if(!v) return;
+      var o=AORIG.get(el)||{}; if(o[a+"_es"]===v) return;
+      var x=tr(v.trim()); if(x==null) return;
+      o[a]=v; o[a+"_es"]=x; AORIG.set(el,o); el.setAttribute(a,x);
+    });
+  }
+  function walk(root){
+    if(root.nodeType===3){ doText(root); return; }
+    if(root.nodeType!==1 || skip(root)) return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), n, list=[]; while((n=w.nextNode())) list.push(n); list.forEach(doText);
+    if(root.hasAttribute) doAttrs(root);
+    root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(doAttrs);
+  }
+  function restore(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), n;
+    while((n=w.nextNode())){ if(ORIG.has(n) && OUT.get(n)===n.data){ n.data=ORIG.get(n); OUT.delete(n); } }
+    document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(function(el){ var o=AORIG.get(el); if(!o) return; ["placeholder","aria-label","title"].forEach(function(a){ if(o[a]!=null && el.getAttribute(a)===o[a+"_es"]) el.setAttribute(a,o[a]); }); AORIG.delete(el); });
+  }
+  var heroEn=null, titleEn=document.title;
+  function hero(l){
+    var h=document.querySelector(".fx-store-hero h2"); var H=(S.BRAND&&S.BRAND.hero)||{}; if(!h) return;
+    if(heroEn==null) heroEn=H.titleHtml||h.innerHTML;
+    var es=H.es&&H.es.titleHtml; if(!es) return;
+    var html=l==="es"?es:heroEn; if(h.getAttribute("data-lang")===l) return;
+    h.innerHTML=html; h.setAttribute("data-lang",l);
+    var e=h.querySelector(".fx-ending"); if(e && document.body.getAttribute("data-fx-hero-seen")) e.classList.add("is-done");
+  }
+  var mo=new MutationObserver(function(recs){
+    if(busy||lang!=="es") return; busy=true;
+    recs.forEach(function(r){ if(r.type==="characterData") doText(r.target); else r.addedNodes.forEach(walk); if(r.type==="attributes") doAttrs(r.target); });
+    mo.takeRecords(); busy=false;
+  });
+  function apply(l){
+    lang=l; busy=true;
+    document.documentElement.lang=l;
+    hero(l);
+    if(l==="es"){ walk(document.body); var t=tr(document.title); if(t){ titleEn=document.title; document.title=t; } mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]}); }
+    else { mo.disconnect(); restore(); if(titleEn) document.title=titleEn; }
+    mo.takeRecords(); busy=false;
+  }
+  window.fxI18nApply=apply; window.fxTr=tr;
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("#langEn,#langEs"); if(!b) return;
+    document.body.setAttribute("data-fx-hero-seen","1");
+    setTimeout(function(){ apply(b.id==="langEs"?"es":"en"); },0);
+  });
+  setTimeout(function(){ document.body.setAttribute("data-fx-hero-seen","1"); }, 6000);
+  if(lang==="es") apply("es");
+})();
+</script>
 </body>
 </html>
