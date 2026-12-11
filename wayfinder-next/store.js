@@ -2,6 +2,9 @@
    Everything specific to one garden center lives in this file; the app reads it. */
 window.FX_STORE = {
   STORE: { name: "Cedarwood Garden Center", address: "4500 Demo Parkway, Heartland, KS", phone: "(555) 019-2834" },
+  LIST_KEY: "cedarwood",
+  HIDE_EMPTY_FLAG: true,
+  LOCATION_ORDER: ["Perennial Yard", "Shade House", "Hoop House 1", "Hoop House 2", "Hoop House 3", "Hoop House 4", "Hoop House 5", "Shrub Field", "Tree Field", "Bulk Yard"],
   NURSERY_MAPS_LINK: "https://www.google.com/maps",
   NURSERY_SATELLITE_BROWSER_LINK: "https://www.google.com/maps",
   OWNER_LOGO: "/images/foxfield-studio-mark.png",

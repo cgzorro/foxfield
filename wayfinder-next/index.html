@@ -4297,7 +4297,11 @@ function renderDefinitions() {
     }
 
     function sortFinderItems(items) {
+      const order = (window.FX_STORE && FX_STORE.LOCATION_ORDER) || null;
+      const rank = label => { if (!order) return 0; const i = order.indexOf(label); return i < 0 ? order.length : i; };
       return items.slice().sort((a, b) => {
+        const ar = rank(a.locationLabel) - rank(b.locationLabel);
+        if (ar !== 0) return ar;
         const az = a.locationLabel.localeCompare(b.locationLabel);
         if (az !== 0) return az;
         return a.name.localeCompare(b.name);
@@ -4329,7 +4333,7 @@ function renderDefinitions() {
                 <h3>${escapeHtml(item.name)}</h3>
                 <div class="finder-meta">${escapeHtml(item.locationLabel)} · ${escapeHtml(item.area)}</div>
               </div>
-              <span class="flag-inline"><span class="mini-flag" style="--flag:${flagColor}"></span>${titleCase(item.flagColor || "field")}</span>
+              ${(!item.flagColor && window.FX_STORE && FX_STORE.HIDE_EMPTY_FLAG) ? "" : `<span class="flag-inline"><span class="mini-flag" style="--flag:${flagColor}"></span>${titleCase(item.flagColor || "field")}</span>`}
             </div>
             <div class="finder-tag-row">
               <span class="location-badge">${escapeHtml(item.category)}</span>
@@ -4950,7 +4954,7 @@ function renderDefinitions() {
 <script>
 (function(){
   try{
-    var KEY="foxfield-wf-list", list=[];
+    var KEY="foxfield-wf-list"+((window.FX_STORE&&FX_STORE.LIST_KEY)?":"+FX_STORE.LIST_KEY:""), list=[];
     try{ list=JSON.parse(localStorage.getItem(KEY)||"[]")||[]; }catch(e){ list=[]; }
     var SKEY="foxfield-wf-saved", saved=[];
     try{ saved=JSON.parse(localStorage.getItem(SKEY)||"[]")||[]; }catch(e){ saved=[]; }
