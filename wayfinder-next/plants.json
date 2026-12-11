@@ -1,6 +1,396 @@
 [
  {
   "sku": "CED-PER-001",
+  "name": "Garden Peony",
+  "size": "2G",
+  "common": "Garden Peony",
+  "genus": "Paeonia",
+  "species": "Paeonia lactiflora",
+  "series": "",
+  "soil": "",
+  "section": "Perennials",
+  "category": "Perennials - Sun",
+  "plant_group": "Perennials - Sun",
+  "item_type": "perennial",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "2-3'",
+  "width": "2-3'",
+  "color": "White",
+  "drought": false,
+  "pollinator": false,
+  "deer": true,
+  "native": false,
+  "price": "$26.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Lactiflora1b.UME.jpg/500px-Lactiflora1b.UME.jpg",
+  "description": "Paeonia lactiflora. Mature size 2-3' tall × 2-3' wide. White in late spring. Deer Resistant.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "perennial-yard"
+   ],
+   "locationLabel": "Perennial Yard",
+   "area": "Sun perennials",
+   "flagColor": "teal",
+   "flagId": "flag-per-teal",
+   "topCategory": "Plant"
+  },
+  "photo_credit": "Photo: Ulf Eliasson, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-PER-002",
+  "name": "Tree Peony",
+  "size": "3G",
+  "common": "Tree Peony",
+  "genus": "Paeonia",
+  "species": "Paeonia suffruticosa",
+  "series": "",
+  "soil": "",
+  "section": "Perennials",
+  "category": "Perennials - Sun",
+  "plant_group": "Perennials - Sun",
+  "item_type": "perennial",
+  "tree_class": "",
+  "light": "Part Sun",
+  "height": "4-5'",
+  "width": "4-5'",
+  "color": "Pink",
+  "drought": false,
+  "pollinator": false,
+  "deer": true,
+  "native": false,
+  "price": "$49.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/PaeoniaSuffruticosa7.jpg/500px-PaeoniaSuffruticosa7.jpg",
+  "description": "Paeonia suffruticosa. Mature size 4-5' tall × 4-5' wide. Pink in spring. Deer Resistant.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "perennial-yard"
+   ],
+   "locationLabel": "Perennial Yard",
+   "area": "Sun perennials",
+   "flagColor": "teal",
+   "flagId": "flag-per-teal",
+   "topCategory": "Plant"
+  },
+  "photo_credit": "Photo: Fanghong, CC BY 2.5, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-PER-003",
+  "name": "Swamp Rose Mallow",
+  "size": "2G",
+  "common": "Swamp Rose Mallow",
+  "genus": "Hibiscus",
+  "species": "Hibiscus moscheutos",
+  "series": "",
+  "soil": "",
+  "section": "Perennials",
+  "category": "Perennials - Sun",
+  "plant_group": "Perennials - Sun",
+  "item_type": "perennial",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "4-6'",
+  "width": "3-4'",
+  "color": "Pink",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$22.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Swamp_rose-mallow.jpg/500px-Swamp_rose-mallow.jpg",
+  "description": "Hibiscus moscheutos. Mature size 4-6' tall × 3-4' wide. Pink in summer. Pollinator Friendly, Wet Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "perennial-yard"
+   ],
+   "locationLabel": "Perennial Yard",
+   "area": "Sun perennials",
+   "flagColor": "teal",
+   "flagId": "flag-per-teal",
+   "topCategory": "Plant"
+  },
+  "photo_credit": "Photo: The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-PER-004",
+  "name": "Halberd-leaf Rose Mallow",
+  "size": "2G",
+  "common": "Halberd-leaf Rose Mallow",
+  "genus": "Hibiscus",
+  "species": "Hibiscus laevis",
+  "series": "",
+  "soil": "",
+  "section": "Perennials",
+  "category": "Perennials - Sun",
+  "plant_group": "Perennials - Sun",
+  "item_type": "perennial",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "4-6'",
+  "width": "3-4'",
+  "color": "Pale Pink",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$22.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Hibiscus_laevis_Arkansas.jpg/500px-Hibiscus_laevis_Arkansas.jpg",
+  "description": "Hibiscus laevis. Mature size 4-6' tall × 3-4' wide. Pale Pink in summer. Pollinator Friendly, Wet Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "perennial-yard"
+   ],
+   "locationLabel": "Perennial Yard",
+   "area": "Sun perennials",
+   "flagColor": "teal",
+   "flagId": "flag-per-teal",
+   "topCategory": "Plant"
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-PER-005",
+  "name": "Blue Star",
+  "size": "1G",
+  "common": "Blue Star",
+  "genus": "Amsonia",
+  "species": "Amsonia tabernaemontana",
+  "series": "",
+  "soil": "",
+  "section": "Perennials",
+  "category": "Perennials - Sun",
+  "plant_group": "Perennials - Sun",
+  "item_type": "perennial",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "2-3'",
+  "width": "2-3'",
+  "color": "Blue",
+  "drought": true,
+  "pollinator": true,
+  "deer": true,
+  "native": true,
+  "price": "$14.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Amsonia_tabernaemontana.jpg/500px-Amsonia_tabernaemontana.jpg",
+  "description": "Amsonia tabernaemontana. Mature size 2-3' tall × 2-3' wide. Blue in spring. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "perennial-yard"
+   ],
+   "locationLabel": "Perennial Yard",
+   "area": "Sun perennials",
+   "flagColor": "teal",
+   "flagId": "flag-per-teal",
+   "topCategory": "Plant"
+  },
+  "photo_credit": "Photo: A. Barra, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-PER-006",
+  "name": "Arkansas Blue Star",
+  "size": "1G",
+  "common": "Arkansas Blue Star",
+  "genus": "Amsonia",
+  "species": "Amsonia hubrichtii",
+  "series": "",
+  "soil": "",
+  "section": "Perennials",
+  "category": "Perennials - Sun",
+  "plant_group": "Perennials - Sun",
+  "item_type": "perennial",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "2-3'",
+  "width": "3'",
+  "color": "Blue",
+  "drought": true,
+  "pollinator": true,
+  "deer": true,
+  "native": true,
+  "price": "$15.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Amsonia_hubrichtii.jpg/500px-Amsonia_hubrichtii.jpg",
+  "description": "Amsonia hubrichtii. Mature size 2-3' tall × 3' wide. Blue in spring. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "perennial-yard"
+   ],
+   "locationLabel": "Perennial Yard",
+   "area": "Sun perennials",
+   "flagColor": "teal",
+   "flagId": "flag-per-teal",
+   "topCategory": "Plant"
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-PER-007",
+  "name": "Mountain Mint",
+  "size": "1G",
+  "common": "Mountain Mint",
+  "genus": "Pycnanthemum",
+  "species": "Pycnanthemum virginianum",
+  "series": "",
+  "soil": "",
+  "section": "Perennials",
+  "category": "Perennials - Sun",
+  "plant_group": "Perennials - Sun",
+  "item_type": "perennial",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "2-3'",
+  "width": "2'",
+  "color": "White",
+  "drought": false,
+  "pollinator": true,
+  "deer": true,
+  "native": true,
+  "price": "$12.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Pycnanthemum-virginianum.JPG/500px-Pycnanthemum-virginianum.JPG",
+  "description": "Pycnanthemum virginianum. Mature size 2-3' tall × 2' wide. White in summer. Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "perennial-yard"
+   ],
+   "locationLabel": "Perennial Yard",
+   "area": "Sun perennials",
+   "flagColor": "teal",
+   "flagId": "flag-per-teal",
+   "topCategory": "Plant"
+  },
+  "photo_credit": "Photo: Hardyplants, Public domain, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-PER-008",
+  "name": "Cup Plant",
+  "size": "1G",
+  "common": "Cup Plant",
+  "genus": "Silphium",
+  "species": "Silphium perfoliatum",
+  "series": "",
+  "soil": "",
+  "section": "Perennials",
+  "category": "Perennials - Sun",
+  "plant_group": "Perennials - Sun",
+  "item_type": "perennial",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "5-8'",
+  "width": "3'",
+  "color": "Yellow",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$13.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Fleurs_de_Silphium_perfoli%C3%A9_%28Silphium_perfoliatum%29_02.jpg/500px-Fleurs_de_Silphium_perfoli%C3%A9_%28Silphium_perfoliatum%29_02.jpg",
+  "description": "Silphium perfoliatum. Mature size 5-8' tall × 3' wide. Yellow in summer. Pollinator Friendly, Wet Tolerant, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "perennial-yard"
+   ],
+   "locationLabel": "Perennial Yard",
+   "area": "Sun perennials",
+   "flagColor": "teal",
+   "flagId": "flag-per-teal",
+   "topCategory": "Plant"
+  },
+  "photo_credit": "Photo: JackyM59, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-PER-009",
+  "name": "Wild Petunia",
+  "size": "QT",
+  "common": "Wild Petunia",
+  "genus": "Ruellia",
+  "species": "Ruellia humilis",
+  "series": "",
+  "soil": "",
+  "section": "Perennials",
+  "category": "Perennials - Sun",
+  "plant_group": "Perennials - Sun",
+  "item_type": "perennial",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "1-2'",
+  "width": "1'",
+  "color": "Lavender",
+  "drought": true,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$8.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Ruellia_humilis.jpg/500px-Ruellia_humilis.jpg",
+  "description": "Ruellia humilis. Mature size 1-2' tall × 1' wide. Lavender in summer. Pollinator Friendly, Drought Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "perennial-yard"
+   ],
+   "locationLabel": "Perennial Yard",
+   "area": "Sun perennials",
+   "flagColor": "teal",
+   "flagId": "flag-per-teal",
+   "topCategory": "Plant"
+  },
+  "photo_credit": "Photo: peganum, CC BY-SA 2.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-PER-010",
+  "name": "Cobaea Beardtongue",
+  "size": "1G",
+  "common": "Cobaea Beardtongue",
+  "genus": "Penstemon",
+  "species": "Penstemon cobaea",
+  "series": "",
+  "soil": "",
+  "section": "Perennials",
+  "category": "Perennials - Sun",
+  "plant_group": "Perennials - Sun",
+  "item_type": "perennial",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "1-2'",
+  "width": "1.5'",
+  "color": "Lavender",
+  "drought": true,
+  "pollinator": true,
+  "deer": true,
+  "native": true,
+  "price": "$13.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Penstemon_cobaea_2.jpg/500px-Penstemon_cobaea_2.jpg",
+  "description": "Penstemon cobaea. Mature size 1-2' tall × 1.5' wide. Lavender in late spring. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "perennial-yard"
+   ],
+   "locationLabel": "Perennial Yard",
+   "area": "Sun perennials",
+   "flagColor": "teal",
+   "flagId": "flag-per-teal",
+   "topCategory": "Plant"
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-PER-011",
   "name": "Purple Coneflower",
   "size": "1G",
   "common": "Purple Coneflower",
@@ -39,7 +429,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-002",
+  "sku": "CED-PER-012",
   "name": "Coneflower 'PowWow Wild Berry'",
   "size": "1G",
   "common": "Coneflower",
@@ -78,45 +468,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-003",
-  "name": "Coneflower 'White Swan'",
-  "size": "1G",
-  "common": "Coneflower",
-  "genus": "Echinacea",
-  "species": "Echinacea purpurea 'White Swan'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2-3'",
-  "width": "1.5'",
-  "color": "White",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": true,
-  "price": "$15.99",
-  "link": "",
-  "image": "",
-  "description": "Echinacea purpurea 'White Swan'. Mature size 2-3' tall × 1.5' wide. White in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-004",
+  "sku": "CED-PER-013",
   "name": "Pale Purple Coneflower",
   "size": "1G",
   "common": "Pale Purple Coneflower",
@@ -155,7 +507,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-005",
+  "sku": "CED-PER-014",
   "name": "Black-Eyed Susan 'Goldsturm'",
   "size": "1G",
   "common": "Black-Eyed Susan",
@@ -194,7 +546,7 @@
   "photo_credit": "Photo: Jerzy Opioła, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-006",
+  "sku": "CED-PER-015",
   "name": "Black-Eyed Susan",
   "size": "1G",
   "common": "Black-Eyed Susan",
@@ -233,7 +585,7 @@
   "photo_credit": "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-007",
+  "sku": "CED-PER-016",
   "name": "Sweet Black-Eyed Susan",
   "size": "1G",
   "common": "Sweet Black-Eyed Susan",
@@ -272,7 +624,7 @@
   "photo_credit": "Photo: Aleksandrs Balodis, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-008",
+  "sku": "CED-PER-017",
   "name": "Blue False Indigo",
   "size": "2G",
   "common": "Blue False Indigo",
@@ -311,45 +663,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-009",
-  "name": "False Indigo 'Lemon Meringue'",
-  "size": "2G",
-  "common": "False Indigo",
-  "genus": "Baptisia",
-  "species": "Baptisia 'Lemon Meringue'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3'",
-  "width": "3'",
-  "color": "Yellow",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$29.99",
-  "link": "",
-  "image": "",
-  "description": "Baptisia 'Lemon Meringue'. Mature size 3' tall × 3' wide. Yellow in spring. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-010",
+  "sku": "CED-PER-018",
   "name": "White Wild Indigo",
   "size": "2G",
   "common": "White Wild Indigo",
@@ -388,7 +702,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-011",
+  "sku": "CED-PER-019",
   "name": "Bee Balm 'Jacob Cline'",
   "size": "1G",
   "common": "Bee Balm",
@@ -427,7 +741,7 @@
   "photo_credit": "Photo: Alex Abair, CC BY 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-012",
+  "sku": "CED-PER-020",
   "name": "Wild Bergamot",
   "size": "1G",
   "common": "Wild Bergamot",
@@ -466,45 +780,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-013",
-  "name": "Bee Balm 'Pardon My Purple'",
-  "size": "1G",
-  "common": "Bee Balm",
-  "genus": "Monarda",
-  "species": "Monarda didyma 'Pardon My Purple'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "10-12\"",
-  "width": "15\"",
-  "color": "Purple",
-  "drought": false,
-  "pollinator": true,
-  "deer": true,
-  "native": true,
-  "price": "$15.99",
-  "link": "",
-  "image": "",
-  "description": "Monarda didyma 'Pardon My Purple'. Mature size 10-12\" tall × 15\" wide. Purple in summer. Deer Resistant, Pollinator Friendly. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-014",
+  "sku": "CED-PER-021",
   "name": "Woodland Sage 'May Night'",
   "size": "1G",
   "common": "Woodland Sage",
@@ -543,7 +819,7 @@
   "photo_credit": "Photo: C T Johansson, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-015",
+  "sku": "CED-PER-022",
   "name": "Woodland Sage 'Caradonna'",
   "size": "1G",
   "common": "Woodland Sage",
@@ -582,45 +858,7 @@
   "photo_credit": "Photo: C T Johansson, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-016",
-  "name": "Woodland Sage 'Snow Hill'",
-  "size": "1G",
-  "common": "Woodland Sage",
-  "genus": "Salvia",
-  "species": "Salvia nemorosa 'Snow Hill'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1.5'",
-  "width": "1.5'",
-  "color": "White",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$12.99",
-  "link": "",
-  "image": "",
-  "description": "Salvia nemorosa 'Snow Hill'. Mature size 1.5' tall × 1.5' wide. White in late spring. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-017",
+  "sku": "CED-PER-023",
   "name": "Russian Sage",
   "size": "1G",
   "common": "Russian Sage",
@@ -659,45 +897,7 @@
   "photo_credit": "Photo: Rationalobserver, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-018",
-  "name": "Russian Sage 'Little Spire'",
-  "size": "1G",
-  "common": "Russian Sage",
-  "genus": "Perovskia",
-  "species": "Perovskia 'Little Spire'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2'",
-  "width": "1.5'",
-  "color": "Lavender",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$15.99",
-  "link": "",
-  "image": "",
-  "description": "Perovskia 'Little Spire'. Mature size 2' tall × 1.5' wide. Lavender in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-019",
+  "sku": "CED-PER-024",
   "name": "Catmint 'Walker's Low'",
   "size": "1G",
   "common": "Catmints Low'",
@@ -736,7 +936,7 @@
   "photo_credit": "Photo: KENPEI, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-020",
+  "sku": "CED-PER-025",
   "name": "Catmint 'Cat's Pajamas'",
   "size": "1G",
   "common": "Catmints Pajamas'",
@@ -775,83 +975,7 @@
   "photo_credit": "Photo: KENPEI, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-021",
-  "name": "Lavender 'Phenomenal'",
-  "size": "1G",
-  "common": "Lavender",
-  "genus": "Lavandula",
-  "species": "Lavandula x intermedia 'Phenomenal'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2-3'",
-  "width": "2-3'",
-  "color": "Lavender",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$15.99",
-  "link": "",
-  "image": "",
-  "description": "Lavandula x intermedia 'Phenomenal'. Mature size 2-3' tall × 2-3' wide. Lavender in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-022",
-  "name": "Lavender 'Hidcote'",
-  "size": "1G",
-  "common": "Lavender",
-  "genus": "Lavandula",
-  "species": "Lavandula angustifolia 'Hidcote'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1.5'",
-  "width": "1.5'",
-  "color": "Purple",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$13.99",
-  "link": "",
-  "image": "",
-  "description": "Lavandula angustifolia 'Hidcote'. Mature size 1.5' tall × 1.5' wide. Purple in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-023",
+  "sku": "CED-PER-026",
   "name": "Daylily 'Stella de Oro'",
   "size": "1G",
   "common": "Daylily",
@@ -890,7 +1014,7 @@
   "photo_credit": "Photo: Doronenko, CC BY 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-024",
+  "sku": "CED-PER-027",
   "name": "Daylily 'Happy Returns'",
   "size": "1G",
   "common": "Daylily",
@@ -929,197 +1053,7 @@
   "photo_credit": "Photo: Doronenko, CC BY 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-025",
-  "name": "Daylily 'Little Grapette'",
-  "size": "1G",
-  "common": "Daylily",
-  "genus": "Hemerocallis",
-  "species": "Hemerocallis 'Little Grapette'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1'",
-  "width": "1.5'",
-  "color": "Purple",
-  "drought": true,
-  "pollinator": false,
-  "deer": false,
-  "native": false,
-  "price": "$12.99",
-  "link": "",
-  "image": "",
-  "description": "Hemerocallis 'Little Grapette'. Mature size 1' tall × 1.5' wide. Purple in summer. Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-026",
-  "name": "Daylily 'Chicago Apache'",
-  "size": "1G",
-  "common": "Daylily",
-  "genus": "Hemerocallis",
-  "species": "Hemerocallis 'Chicago Apache'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2'",
-  "width": "2'",
-  "color": "Red",
-  "drought": true,
-  "pollinator": false,
-  "deer": false,
-  "native": false,
-  "price": "$12.99",
-  "link": "",
-  "image": "",
-  "description": "Hemerocallis 'Chicago Apache'. Mature size 2' tall × 2' wide. Red in summer. Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-027",
-  "name": "Daylily 'Primal Scream'",
-  "size": "1G",
-  "common": "Daylily",
-  "genus": "Hemerocallis",
-  "species": "Hemerocallis 'Primal Scream'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3'",
-  "width": "2'",
-  "color": "Orange",
-  "drought": true,
-  "pollinator": false,
-  "deer": false,
-  "native": false,
-  "price": "$14.99",
-  "link": "",
-  "image": "",
-  "description": "Hemerocallis 'Primal Scream'. Mature size 3' tall × 2' wide. Orange in summer. Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
   "sku": "CED-PER-028",
-  "name": "Peony 'Sarah Bernhardt'",
-  "size": "2G",
-  "common": "Peony",
-  "genus": "Paeonia",
-  "species": "Paeonia lactiflora 'Sarah Bernhardt'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3'",
-  "width": "3'",
-  "color": "Pink",
-  "drought": false,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$29.99",
-  "link": "",
-  "image": "",
-  "description": "Paeonia lactiflora 'Sarah Bernhardt'. Mature size 3' tall × 3' wide. Pink in late spring. Deer Resistant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-029",
-  "name": "Peony 'Festiva Maxima'",
-  "size": "2G",
-  "common": "Peony",
-  "genus": "Paeonia",
-  "species": "Paeonia lactiflora 'Festiva Maxima'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3'",
-  "width": "3'",
-  "color": "White",
-  "drought": false,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$29.99",
-  "link": "",
-  "image": "",
-  "description": "Paeonia lactiflora 'Festiva Maxima'. Mature size 3' tall × 3' wide. White in late spring. Deer Resistant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-030",
   "name": "Peony 'Karl Rosenfield'",
   "size": "2G",
   "common": "Peony",
@@ -1142,7 +1076,7 @@
   "native": false,
   "price": "$29.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Lactiflora1b.UME.jpg/500px-Lactiflora1b.UME.jpg",
   "description": "Paeonia lactiflora 'Karl Rosenfield'. Mature size 3' tall × 3' wide. Red in late spring. Deer Resistant.",
   "notes": "",
   "place": {
@@ -1154,86 +1088,11 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Ulf Eliasson, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-031",
-  "name": "Itoh Peony 'Bartzella'",
-  "size": "3G",
-  "common": "Itoh Peony",
-  "genus": "Paeonia",
-  "species": "Paeonia 'Bartzella'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2.5-3'",
-  "width": "3'",
-  "color": "Yellow",
-  "drought": false,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$59.99",
-  "link": "",
-  "image": "",
-  "description": "Paeonia 'Bartzella'. Mature size 2.5-3' tall × 3' wide. Yellow in late spring. Deer Resistant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-032",
-  "name": "Garden Phlox 'David'",
-  "size": "1G",
-  "common": "Garden Phlox",
-  "genus": "Phlox",
-  "species": "Phlox paniculata 'David'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3-4'",
-  "width": "2'",
-  "color": "White",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": true,
-  "price": "$13.99",
-  "link": "",
-  "image": "",
-  "description": "Phlox paniculata 'David'. Mature size 3-4' tall × 2' wide. White in summer. Pollinator Friendly. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-033",
+  "sku": "CED-PER-029",
   "name": "Garden Phlox 'Jeana'",
   "size": "1G",
   "common": "Garden Phlox",
@@ -1272,7 +1131,7 @@
   "photo_credit": "Photo: Kristian Peters, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-034",
+  "sku": "CED-PER-030",
   "name": "Garden Phlox 'Bright Eyes'",
   "size": "1G",
   "common": "Garden Phlox",
@@ -1311,45 +1170,7 @@
   "photo_credit": "Photo: Kristian Peters, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-035",
-  "name": "Creeping Phlox 'Emerald Blue'",
-  "size": "QT",
-  "common": "Creeping Phlox",
-  "genus": "Phlox",
-  "species": "Phlox subulata 'Emerald Blue'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "6\"",
-  "width": "2'",
-  "color": "Blue",
-  "drought": true,
-  "pollinator": false,
-  "deer": true,
-  "native": true,
-  "price": "$7.99",
-  "link": "",
-  "image": "",
-  "description": "Phlox subulata 'Emerald Blue'. Mature size 6\" tall × 2' wide. Blue in spring. Deer Resistant, Drought Tolerant. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-036",
+  "sku": "CED-PER-031",
   "name": "Creeping Phlox 'Candy Stripe'",
   "size": "QT",
   "common": "Creeping Phlox",
@@ -1388,7 +1209,7 @@
   "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-037",
+  "sku": "CED-PER-032",
   "name": "Stonecrop 'Autumn Joy'",
   "size": "1G",
   "common": "Stonecrop",
@@ -1427,7 +1248,7 @@
   "photo_credit": "Photo: André Karwath, CC BY-SA 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-038",
+  "sku": "CED-PER-033",
   "name": "Stonecrop 'Matrona'",
   "size": "1G",
   "common": "Stonecrop",
@@ -1466,7 +1287,7 @@
   "photo_credit": "Photo: André Karwath, CC BY-SA 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-039",
+  "sku": "CED-PER-034",
   "name": "Showy Stonecrop",
   "size": "1G",
   "common": "Showy Stonecrop",
@@ -1505,83 +1326,7 @@
   "photo_credit": "Photo: André Karwath, CC BY-SA 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-040",
-  "name": "Stonecrop 'Angelina'",
-  "size": "QT",
-  "common": "Stonecrop",
-  "genus": "Sedum",
-  "species": "Sedum rupestre 'Angelina'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "4-6\"",
-  "width": "2'",
-  "color": "Yellow",
-  "drought": true,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$7.99",
-  "link": "",
-  "image": "",
-  "description": "Sedum rupestre 'Angelina'. Mature size 4-6\" tall × 2' wide. Yellow in summer. Deer Resistant, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-041",
-  "name": "Stonecrop 'Dragon's Blood'",
-  "size": "QT",
-  "common": "Stonecrops Blood'",
-  "genus": "Sedum",
-  "species": "Sedum spurium 'Dragon's Blood'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "4-6\"",
-  "width": "2'",
-  "color": "Red",
-  "drought": true,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$7.99",
-  "link": "",
-  "image": "",
-  "description": "Sedum spurium 'Dragon's Blood'. Mature size 4-6\" tall × 2' wide. Red in summer. Deer Resistant, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-042",
+  "sku": "CED-PER-035",
   "name": "Coreopsis 'Zagreb'",
   "size": "1G",
   "common": "Coreopsis",
@@ -1620,7 +1365,7 @@
   "photo_credit": "Photo: Chrumps, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-043",
+  "sku": "CED-PER-036",
   "name": "Coreopsis 'Moonbeam'",
   "size": "1G",
   "common": "Coreopsis",
@@ -1659,7 +1404,7 @@
   "photo_credit": "Photo: Chrumps, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-044",
+  "sku": "CED-PER-037",
   "name": "Lanceleaf Coreopsis",
   "size": "1G",
   "common": "Lanceleaf Coreopsis",
@@ -1698,83 +1443,7 @@
   "photo_credit": "Photo: Qwertzy2, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-045",
-  "name": "Yarrow 'Moonshine'",
-  "size": "1G",
-  "common": "Yarrow",
-  "genus": "Achillea",
-  "species": "Achillea 'Moonshine'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2'",
-  "width": "2'",
-  "color": "Yellow",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$12.99",
-  "link": "",
-  "image": "",
-  "description": "Achillea 'Moonshine'. Mature size 2' tall × 2' wide. Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-046",
-  "name": "Yarrow 'Paprika'",
-  "size": "1G",
-  "common": "Yarrow",
-  "genus": "Achillea",
-  "species": "Achillea millefolium 'Paprika'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2'",
-  "width": "2'",
-  "color": "Red",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$12.99",
-  "link": "",
-  "image": "",
-  "description": "Achillea millefolium 'Paprika'. Mature size 2' tall × 2' wide. Red in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-047",
+  "sku": "CED-PER-038",
   "name": "Common Yarrow",
   "size": "1G",
   "common": "Common Yarrow",
@@ -1813,7 +1482,7 @@
   "photo_credit": "Photo: SAplants, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-048",
+  "sku": "CED-PER-039",
   "name": "Shasta Daisy 'Becky'",
   "size": "1G",
   "common": "Shasta Daisy",
@@ -1852,7 +1521,7 @@
   "photo_credit": "Photo: Captain-tucker, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-049",
+  "sku": "CED-PER-040",
   "name": "Shasta Daisy 'Snowcap'",
   "size": "1G",
   "common": "Shasta Daisy",
@@ -1891,45 +1560,7 @@
   "photo_credit": "Photo: Captain-tucker, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-050",
-  "name": "Blanket Flower 'Arizona Sun'",
-  "size": "1G",
-  "common": "Blanket Flower",
-  "genus": "Gaillardia",
-  "species": "Gaillardia x grandiflora 'Arizona Sun'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1'",
-  "width": "1'",
-  "color": "Red & Yellow",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$12.99",
-  "link": "",
-  "image": "",
-  "description": "Gaillardia x grandiflora 'Arizona Sun'. Mature size 1' tall × 1' wide. Red & Yellow in summer–fall. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-051",
+  "sku": "CED-PER-041",
   "name": "Butterfly Weed",
   "size": "1G",
   "common": "Butterfly Weed",
@@ -1968,7 +1599,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-052",
+  "sku": "CED-PER-042",
   "name": "Swamp Milkweed",
   "size": "1G",
   "common": "Swamp Milkweed",
@@ -2007,7 +1638,7 @@
   "photo_credit": "Photo: Teune, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-053",
+  "sku": "CED-PER-043",
   "name": "Common Milkweed",
   "size": "1G",
   "common": "Common Milkweed",
@@ -2046,7 +1677,7 @@
   "photo_credit": "Photo: Amos Oliver Doyle, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-054",
+  "sku": "CED-PER-044",
   "name": "New England Aster",
   "size": "1G",
   "common": "New England Aster",
@@ -2085,7 +1716,7 @@
   "photo_credit": "Photo: The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-055",
+  "sku": "CED-PER-045",
   "name": "Aster 'October Skies'",
   "size": "1G",
   "common": "Aster",
@@ -2124,7 +1755,7 @@
   "photo_credit": "Photo: aarongunnar, CC BY 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-056",
+  "sku": "CED-PER-046",
   "name": "Aster 'Purple Dome'",
   "size": "1G",
   "common": "Aster",
@@ -2163,7 +1794,7 @@
   "photo_credit": "Photo: The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-057",
+  "sku": "CED-PER-047",
   "name": "Smooth Aster",
   "size": "1G",
   "common": "Smooth Aster",
@@ -2202,7 +1833,7 @@
   "photo_credit": "Photo: Kathleen Houlahan Chayer, CC0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-058",
+  "sku": "CED-PER-048",
   "name": "Dense Blazing Star",
   "size": "1G",
   "common": "Dense Blazing Star",
@@ -2241,7 +1872,7 @@
   "photo_credit": "Photo: H. Zell, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-059",
+  "sku": "CED-PER-049",
   "name": "Blazing Star 'Kobold'",
   "size": "1G",
   "common": "Blazing Star",
@@ -2280,7 +1911,7 @@
   "photo_credit": "Photo: H. Zell, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-060",
+  "sku": "CED-PER-050",
   "name": "Rough Blazing Star",
   "size": "1G",
   "common": "Rough Blazing Star",
@@ -2319,7 +1950,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-061",
+  "sku": "CED-PER-051",
   "name": "False Sunflower",
   "size": "1G",
   "common": "False Sunflower",
@@ -2358,7 +1989,7 @@
   "photo_credit": "Photo: Alvesgaspar, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-062",
+  "sku": "CED-PER-052",
   "name": "Swamp Sunflower",
   "size": "1G",
   "common": "Swamp Sunflower",
@@ -2397,7 +2028,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-063",
+  "sku": "CED-PER-053",
   "name": "Maximilian Sunflower",
   "size": "1G",
   "common": "Maximilian Sunflower",
@@ -2436,45 +2067,7 @@
   "photo_credit": "Photo: Jim Pisarowicz, NPS, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-064",
-  "name": "Sneezeweed 'Mardi Gras'",
-  "size": "1G",
-  "common": "Sneezeweed",
-  "genus": "Helenium",
-  "species": "Helenium autumnale 'Mardi Gras'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3'",
-  "width": "2'",
-  "color": "Orange & Yellow",
-  "drought": false,
-  "pollinator": true,
-  "deer": true,
-  "native": true,
-  "price": "$13.99",
-  "link": "",
-  "image": "",
-  "description": "Helenium autumnale 'Mardi Gras'. Mature size 3' tall × 2' wide. Orange & Yellow in late summer. Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-065",
+  "sku": "CED-PER-054",
   "name": "Anise Hyssop 'Blue Fortune'",
   "size": "1G",
   "common": "Anise Hyssop",
@@ -2513,45 +2106,7 @@
   "photo_credit": "Photo: Benh LIEU SONG, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-066",
-  "name": "Hummingbird Mint 'Kudos Mandarin'",
-  "size": "1G",
-  "common": "Hummingbird Mint",
-  "genus": "Agastache",
-  "species": "Agastache 'Kudos Mandarin'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1.5'",
-  "width": "1.5'",
-  "color": "Orange",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$14.99",
-  "link": "",
-  "image": "",
-  "description": "Agastache 'Kudos Mandarin'. Mature size 1.5' tall × 1.5' wide. Orange in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-067",
+  "sku": "CED-PER-055",
   "name": "Speedwell 'Royal Candles'",
   "size": "1G",
   "common": "Speedwell",
@@ -2590,45 +2145,7 @@
   "photo_credit": "Photo: Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-068",
-  "name": "Speedwell 'Red Fox'",
-  "size": "1G",
-  "common": "Speedwell",
-  "genus": "Veronica",
-  "species": "Veronica spicata 'Red Fox'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1-1.5'",
-  "width": "1.5'",
-  "color": "Pink",
-  "drought": false,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$12.99",
-  "link": "",
-  "image": "",
-  "description": "Veronica spicata 'Red Fox'. Mature size 1-1.5' tall × 1.5' wide. Pink in summer. Deer Resistant, Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-069",
+  "sku": "CED-PER-056",
   "name": "Culver's Root",
   "size": "1G",
   "common": "Culver's Root",
@@ -2667,83 +2184,7 @@
   "photo_credit": "Photo: Crazytwoknobs, CC BY 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-070",
-  "name": "Beardtongue 'Husker Red'",
-  "size": "1G",
-  "common": "Beardtongue",
-  "genus": "Penstemon",
-  "species": "Penstemon digitalis 'Husker Red'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2-3'",
-  "width": "1.5'",
-  "color": "White",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": true,
-  "price": "$12.99",
-  "link": "",
-  "image": "",
-  "description": "Penstemon digitalis 'Husker Red'. Mature size 2-3' tall × 1.5' wide. White in late spring. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-071",
-  "name": "Beardtongue 'Dark Towers'",
-  "size": "1G",
-  "common": "Beardtongue",
-  "genus": "Penstemon",
-  "species": "Penstemon 'Dark Towers'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2-3'",
-  "width": "1.5'",
-  "color": "Pink",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$13.99",
-  "link": "",
-  "image": "",
-  "description": "Penstemon 'Dark Towers'. Mature size 2-3' tall × 1.5' wide. Pink in late spring. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-072",
+  "sku": "CED-PER-057",
   "name": "Ironweed 'Iron Butterfly'",
   "size": "1G",
   "common": "Ironweed",
@@ -2782,7 +2223,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-073",
+  "sku": "CED-PER-058",
   "name": "Joe Pye Weed 'Little Joe'",
   "size": "1G",
   "common": "Joe Pye Weed",
@@ -2821,7 +2262,7 @@
   "photo_credit": "Photo: Pollinator, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-074",
+  "sku": "CED-PER-059",
   "name": "Joe Pye Weed 'Baby Joe'",
   "size": "1G",
   "common": "Joe Pye Weed",
@@ -2860,7 +2301,7 @@
   "photo_credit": "Photo: Pollinator, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-075",
+  "sku": "CED-PER-060",
   "name": "Goldenrod 'Fireworks'",
   "size": "1G",
   "common": "Goldenrod",
@@ -2899,121 +2340,7 @@
   "photo_credit": "Photo: Mason Brock, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-076",
-  "name": "Tickseed 'Full Moon'",
-  "size": "1G",
-  "common": "Tickseed",
-  "genus": "Coreopsis",
-  "species": "Coreopsis 'Full Moon'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2'",
-  "width": "2'",
-  "color": "Pale Yellow",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$13.99",
-  "link": "",
-  "image": "",
-  "description": "Coreopsis 'Full Moon'. Mature size 2' tall × 2' wide. Pale Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-077",
-  "name": "Hardy Hibiscus 'Midnight Marvel'",
-  "size": "3G",
-  "common": "Hardy Hibiscus",
-  "genus": "Hibiscus",
-  "species": "Hibiscus 'Midnight Marvel'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "4'",
-  "width": "4'",
-  "color": "Red",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": false,
-  "price": "$34.99",
-  "link": "",
-  "image": "",
-  "description": "Hibiscus 'Midnight Marvel'. Mature size 4' tall × 4' wide. Red in late summer. Pollinator Friendly, Wet Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-078",
-  "name": "Hardy Hibiscus 'Cherry Choco Latte'",
-  "size": "3G",
-  "common": "Hardy Hibiscus",
-  "genus": "Hibiscus",
-  "species": "Hibiscus 'Cherry Choco Latte'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "4'",
-  "width": "4'",
-  "color": "White & Red",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": false,
-  "price": "$34.99",
-  "link": "",
-  "image": "",
-  "description": "Hibiscus 'Cherry Choco Latte'. Mature size 4' tall × 4' wide. White & Red in late summer. Pollinator Friendly, Wet Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-079",
+  "sku": "CED-PER-061",
   "name": "Pincushion Flower 'Butterfly Blue'",
   "size": "1G",
   "common": "Pincushion Flower",
@@ -3052,7 +2379,7 @@
   "photo_credit": "Photo: Stan Shebs, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-080",
+  "sku": "CED-PER-062",
   "name": "Balloon Flower",
   "size": "1G",
   "common": "Balloon Flower",
@@ -3091,7 +2418,7 @@
   "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-081",
+  "sku": "CED-PER-063",
   "name": "Gaura 'Whirling Butterflies'",
   "size": "1G",
   "common": "Gaura",
@@ -3130,7 +2457,7 @@
   "photo_credit": "Photo: Didier Descouens, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-082",
+  "sku": "CED-PER-064",
   "name": "Missouri Evening Primrose",
   "size": "1G",
   "common": "Missouri Evening Primrose",
@@ -3169,7 +2496,7 @@
   "photo_credit": "Photo: Mason Brock, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-083",
+  "sku": "CED-PER-065",
   "name": "Rattlesnake Master",
   "size": "1G",
   "common": "Rattlesnake Master",
@@ -3208,7 +2535,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-084",
+  "sku": "CED-PER-066",
   "name": "Globe Thistle 'Taplow Blue'",
   "size": "1G",
   "common": "Globe Thistle",
@@ -3247,7 +2574,7 @@
   "photo_credit": "Photo: JackyM59, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-085",
+  "sku": "CED-PER-067",
   "name": "Purple Prairie Clover",
   "size": "1G",
   "common": "Purple Prairie Clover",
@@ -3286,7 +2613,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-086",
+  "sku": "CED-PER-068",
   "name": "Prairie Smoke",
   "size": "1G",
   "common": "Prairie Smoke",
@@ -3325,7 +2652,7 @@
   "photo_credit": "Photo: Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-087",
+  "sku": "CED-PER-069",
   "name": "Pasque Flower",
   "size": "1G",
   "common": "Pasque Flower",
@@ -3364,45 +2691,7 @@
   "photo_credit": "Photo: Bernard Dupont, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-088",
-  "name": "Iris 'Immortality'",
-  "size": "1G",
-  "common": "Iris",
-  "genus": "Iris",
-  "species": "Iris germanica 'Immortality'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2.5-3'",
-  "width": "1.5'",
-  "color": "White",
-  "drought": true,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$13.99",
-  "link": "",
-  "image": "",
-  "description": "Iris germanica 'Immortality'. Mature size 2.5-3' tall × 1.5' wide. White in late spring. Deer Resistant, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-089",
+  "sku": "CED-PER-070",
   "name": "Siberian Iris 'Caesar's Brother'",
   "size": "1G",
   "common": "Siberian Iriss Brother'",
@@ -3441,7 +2730,7 @@
   "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0 at, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-090",
+  "sku": "CED-PER-071",
   "name": "Blue Flag Iris",
   "size": "1G",
   "common": "Blue Flag Iris",
@@ -3480,45 +2769,7 @@
   "photo_credit": "Photo: D. Gordon E. Robertson, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-091",
-  "name": "Ornamental Onion 'Millenium'",
-  "size": "1G",
-  "common": "Ornamental Onion",
-  "genus": "Allium",
-  "species": "Allium 'Millenium'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1.5'",
-  "width": "1.5'",
-  "color": "Rose Purple",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$14.99",
-  "link": "",
-  "image": "",
-  "description": "Allium 'Millenium'. Mature size 1.5' tall × 1.5' wide. Rose Purple in late summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-092",
+  "sku": "CED-PER-072",
   "name": "Hollyhock 'Halo Mix'",
   "size": "1G",
   "common": "Hollyhock",
@@ -3557,7 +2808,7 @@
   "photo_credit": "Photo: PJDespa, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-093",
+  "sku": "CED-PER-073",
   "name": "Foxglove Beardtongue",
   "size": "1G",
   "common": "Foxglove Beardtongue",
@@ -3596,7 +2847,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-094",
+  "sku": "CED-PER-074",
   "name": "Red Hot Poker 'Papaya Popsicle'",
   "size": "1G",
   "common": "Red Hot Poker",
@@ -3635,7 +2886,7 @@
   "photo_credit": "Photo: yakovlev.alexey, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-095",
+  "sku": "CED-PER-075",
   "name": "Obedient Plant",
   "size": "1G",
   "common": "Obedient Plant",
@@ -3674,7 +2925,7 @@
   "photo_credit": "Photo: Hardyplants, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-096",
+  "sku": "CED-PER-076",
   "name": "Spiderwort 'Sweet Kate'",
   "size": "1G",
   "common": "Spiderwort",
@@ -3713,7 +2964,7 @@
   "photo_credit": "Photo: Jon Zander, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-097",
+  "sku": "CED-PER-077",
   "name": "Lamb's Ear 'Helene von Stein'",
   "size": "1G",
   "common": "LambHelene von Stein'",
@@ -3752,7 +3003,7 @@
   "photo_credit": "Photo: Jean-Pol Grandmont, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-098",
+  "sku": "CED-PER-078",
   "name": "Sea Thrift",
   "size": "QT",
   "common": "Sea Thrift",
@@ -3791,45 +3042,7 @@
   "photo_credit": "Photo: Wilson44691, CC0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-099",
-  "name": "Ice Plant 'Fire Spinner'",
-  "size": "QT",
-  "common": "Ice Plant",
-  "genus": "Delosperma",
-  "species": "Delosperma 'Fire Spinner'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2\"",
-  "width": "1.5'",
-  "color": "Orange & Magenta",
-  "drought": true,
-  "pollinator": false,
-  "deer": false,
-  "native": false,
-  "price": "$9.99",
-  "link": "",
-  "image": "",
-  "description": "Delosperma 'Fire Spinner'. Mature size 2\" tall × 1.5' wide. Orange & Magenta in spring. Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-100",
+  "sku": "CED-PER-079",
   "name": "Dianthus 'Firewitch'",
   "size": "QT",
   "common": "Dianthus",
@@ -3868,45 +3081,7 @@
   "photo_credit": "Photo: Kurt Stüber, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-101",
-  "name": "Hardy Geranium 'Rozanne'",
-  "size": "1G",
-  "common": "Hardy Geranium",
-  "genus": "Geranium",
-  "species": "Geranium 'Rozanne'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Sun",
-  "plant_group": "Perennials - Sun",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1.5-2'",
-  "width": "2-3'",
-  "color": "Violet Blue",
-  "drought": false,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$15.99",
-  "link": "",
-  "image": "",
-  "description": "Geranium 'Rozanne'. Mature size 1.5-2' tall × 2-3' wide. Violet Blue in summer–fall. Deer Resistant, Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Sun perennials",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-102",
+  "sku": "CED-PER-080",
   "name": "Rose Campion",
   "size": "1G",
   "common": "Rose Campion",
@@ -3929,7 +3104,7 @@
   "native": false,
   "price": "$11.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Prikneus0348.jpg/500px-Prikneus0348.jpg",
   "description": "Lychnis coronaria. Mature size 2-3' tall × 1.5' wide. Magenta in summer. Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
@@ -3941,10 +3116,11 @@
    "flagColor": "teal",
    "flagId": "flag-per-teal",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Algont, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-103",
+  "sku": "CED-PER-081",
   "name": "Prairie Coneflower",
   "size": "1G",
   "common": "Prairie Coneflower",
@@ -3983,7 +3159,7 @@
   "photo_credit": "Photo: Stickpen, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-104",
+  "sku": "CED-PER-082",
   "name": "Switchgrass 'Northwind'",
   "size": "2G",
   "common": "Switchgrass",
@@ -4022,45 +3198,7 @@
   "photo_credit": "Photo: Warren Gretz, DOE/NREL, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-105",
-  "name": "Switchgrass 'Shenandoah'",
-  "size": "2G",
-  "common": "Switchgrass",
-  "genus": "Panicum",
-  "species": "Panicum virgatum 'Shenandoah'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennial Grasses",
-  "plant_group": "Perennial Grasses",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3-4'",
-  "width": "2-3'",
-  "color": "Red Foliage",
-  "drought": true,
-  "pollinator": false,
-  "deer": true,
-  "native": true,
-  "price": "$18.99",
-  "link": "",
-  "image": "",
-  "description": "Panicum virgatum 'Shenandoah'. Mature size 3-4' tall × 2-3' wide. Red Foliage in late summer. Deer Resistant, Drought Tolerant, Wet Tolerant, Attracts Birds. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "perennial-yard"
-   ],
-   "locationLabel": "Perennial Yard",
-   "area": "Ornamental grasses",
-   "flagColor": "teal",
-   "flagId": "flag-per-teal",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-PER-106",
+  "sku": "CED-PER-083",
   "name": "Little Bluestem 'The Blues'",
   "size": "1G",
   "common": "Little Bluestem",
@@ -4099,7 +3237,7 @@
   "photo_credit": "Photo: USDA, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-107",
+  "sku": "CED-PER-084",
   "name": "Little Bluestem 'Standing Ovation'",
   "size": "1G",
   "common": "Little Bluestem",
@@ -4138,7 +3276,7 @@
   "photo_credit": "Photo: USDA, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-108",
+  "sku": "CED-PER-085",
   "name": "Prairie Dropseed",
   "size": "1G",
   "common": "Prairie Dropseed",
@@ -4177,7 +3315,7 @@
   "photo_credit": "Photo: Daderot, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-109",
+  "sku": "CED-PER-086",
   "name": "Big Bluestem",
   "size": "1G",
   "common": "Big Bluestem",
@@ -4216,7 +3354,7 @@
   "photo_credit": "Photo: Matt Lavin, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-110",
+  "sku": "CED-PER-087",
   "name": "Feather Reed Grass 'Karl Foerster'",
   "size": "2G",
   "common": "Feather Reed Grass",
@@ -4255,7 +3393,7 @@
   "photo_credit": "Photo: David J. Stang, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-111",
+  "sku": "CED-PER-088",
   "name": "Maiden Grass 'Morning Light'",
   "size": "2G",
   "common": "Maiden Grass",
@@ -4294,7 +3432,7 @@
   "photo_credit": "Photo: 松岡明芳, CC BY 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-112",
+  "sku": "CED-PER-089",
   "name": "Fountain Grass 'Hameln'",
   "size": "2G",
   "common": "Fountain Grass",
@@ -4333,7 +3471,7 @@
   "photo_credit": "Photo: Daderot, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-113",
+  "sku": "CED-PER-090",
   "name": "Blue Fescue 'Elijah Blue'",
   "size": "1G",
   "common": "Blue Fescue",
@@ -4372,7 +3510,7 @@
   "photo_credit": "Photo: Averater, CC BY 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-114",
+  "sku": "CED-PER-091",
   "name": "Blue Oat Grass",
   "size": "1G",
   "common": "Blue Oat Grass",
@@ -4411,7 +3549,7 @@
   "photo_credit": "Photo: Sten Porse, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-PER-115",
+  "sku": "CED-PER-092",
   "name": "Northern Sea Oats",
   "size": "1G",
   "common": "Northern Sea Oats",
@@ -4451,49 +3589,11 @@
  },
  {
   "sku": "CED-SHA-001",
-  "name": "Hosta 'Sum and Substance'",
-  "size": "2G",
-  "common": "Hosta",
-  "genus": "Hosta",
-  "species": "Hosta 'Sum and Substance'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Shade",
-  "height": "2.5-3'",
-  "width": "5-6'",
-  "color": "Chartreuse Foliage",
-  "drought": false,
-  "pollinator": false,
-  "deer": false,
-  "native": false,
-  "price": "$19.99",
-  "link": "",
-  "image": "",
-  "description": "Hosta 'Sum and Substance'. Mature size 2.5-3' tall × 5-6' wide. Chartreuse Foliage in summer. Shade Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shade-house"
-   ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-SHA-002",
-  "name": "Hosta 'Patriot'",
+  "name": "Lenten Rose",
   "size": "1G",
-  "common": "Hosta",
-  "genus": "Hosta",
-  "species": "Hosta 'Patriot'",
+  "common": "Lenten Rose",
+  "genus": "Helleborus",
+  "species": "Helleborus orientalis",
   "series": "",
   "soil": "",
   "section": "Perennials",
@@ -4503,54 +3603,16 @@
   "tree_class": "",
   "light": "Shade",
   "height": "1-1.5'",
-  "width": "2.5'",
-  "color": "Green & White Foliage",
-  "drought": false,
+  "width": "1.5'",
+  "color": "Rose",
+  "drought": true,
   "pollinator": false,
-  "deer": false,
-  "native": false,
-  "price": "$14.99",
-  "link": "",
-  "image": "",
-  "description": "Hosta 'Patriot'. Mature size 1-1.5' tall × 2.5' wide. Green & White Foliage in summer. Shade Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shade-house"
-   ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-SHA-003",
-  "name": "Hosta 'Frances Williams'",
-  "size": "2G",
-  "common": "Hosta",
-  "genus": "Hosta",
-  "species": "Hosta 'Frances Williams'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Shade",
-  "height": "2'",
-  "width": "4'",
-  "color": "Blue & Gold Foliage",
-  "drought": false,
-  "pollinator": false,
-  "deer": false,
+  "deer": true,
   "native": false,
   "price": "$19.99",
   "link": "",
-  "image": "",
-  "description": "Hosta 'Frances Williams'. Mature size 2' tall × 4' wide. Blue & Gold Foliage in summer. Shade Tolerant.",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Helleborus_orientalis._Lenteroos_04.JPG/500px-Helleborus_orientalis._Lenteroos_04.JPG",
+  "description": "Helleborus orientalis. Mature size 1-1.5' tall × 1.5' wide. Rose in late winter. Shade Tolerant, Deer Resistant, Drought Tolerant.",
   "notes": "",
   "place": {
    "zoneIds": [
@@ -4561,10 +3623,11 @@
    "flagColor": "blue",
    "flagId": "flag-shade-blue",
    "topCategory": "Plant"
-  }
+  },
+  "photo_credit": "Photo: Dominicus Johannes Bergsma, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-004",
+  "sku": "CED-SHA-002",
   "name": "Hosta 'Blue Angel'",
   "size": "2G",
   "common": "Hosta",
@@ -4603,45 +3666,7 @@
   "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-005",
-  "name": "Hosta 'June'",
-  "size": "1G",
-  "common": "Hosta",
-  "genus": "Hosta",
-  "species": "Hosta 'June'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Shade",
-  "height": "1-1.5'",
-  "width": "2'",
-  "color": "Gold & Blue Foliage",
-  "drought": false,
-  "pollinator": false,
-  "deer": false,
-  "native": false,
-  "price": "$15.99",
-  "link": "",
-  "image": "",
-  "description": "Hosta 'June'. Mature size 1-1.5' tall × 2' wide. Gold & Blue Foliage in summer. Shade Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shade-house"
-   ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-SHA-006",
+  "sku": "CED-SHA-003",
   "name": "Hosta 'Blue Mouse Ears'",
   "size": "QT",
   "common": "Hosta",
@@ -4680,7 +3705,7 @@
   "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-007",
+  "sku": "CED-SHA-004",
   "name": "Japanese Painted Fern",
   "size": "1G",
   "common": "Japanese Painted Fern",
@@ -4719,7 +3744,7 @@
   "photo_credit": "Photo: Derek Ramsey, CC BY-SA 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-008",
+  "sku": "CED-SHA-005",
   "name": "Ostrich Fern",
   "size": "1G",
   "common": "Ostrich Fern",
@@ -4758,7 +3783,7 @@
   "photo_credit": "Photo: The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-009",
+  "sku": "CED-SHA-006",
   "name": "Christmas Fern",
   "size": "1G",
   "common": "Christmas Fern",
@@ -4797,7 +3822,7 @@
   "photo_credit": "Photo: Wasp32, CC BY 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-010",
+  "sku": "CED-SHA-007",
   "name": "Autumn Fern",
   "size": "1G",
   "common": "Autumn Fern",
@@ -4836,121 +3861,7 @@
   "photo_credit": "Photo: KENPEI, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-011",
-  "name": "Coral Bells 'Palace Purple'",
-  "size": "1G",
-  "common": "Coral Bells",
-  "genus": "Heuchera",
-  "species": "Heuchera micrantha 'Palace Purple'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Part Shade",
-  "height": "1-1.5'",
-  "width": "1.5'",
-  "color": "Purple Foliage",
-  "drought": false,
-  "pollinator": true,
-  "deer": true,
-  "native": true,
-  "price": "$13.99",
-  "link": "",
-  "image": "",
-  "description": "Heuchera micrantha 'Palace Purple'. Mature size 1-1.5' tall × 1.5' wide. Purple Foliage in late spring. Shade Tolerant, Deer Resistant, Pollinator Friendly. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shade-house"
-   ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-SHA-012",
-  "name": "Coral Bells 'Caramel'",
-  "size": "1G",
-  "common": "Coral Bells",
-  "genus": "Heuchera",
-  "species": "Heuchera 'Caramel'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Part Shade",
-  "height": "1'",
-  "width": "1.5'",
-  "color": "Amber Foliage",
-  "drought": false,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$14.99",
-  "link": "",
-  "image": "",
-  "description": "Heuchera 'Caramel'. Mature size 1' tall × 1.5' wide. Amber Foliage in late spring. Shade Tolerant, Deer Resistant, Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shade-house"
-   ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-SHA-013",
-  "name": "Coral Bells 'Obsidian'",
-  "size": "1G",
-  "common": "Coral Bells",
-  "genus": "Heuchera",
-  "species": "Heuchera 'Obsidian'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Part Shade",
-  "height": "10\"",
-  "width": "1.5'",
-  "color": "Black Foliage",
-  "drought": false,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$14.99",
-  "link": "",
-  "image": "",
-  "description": "Heuchera 'Obsidian'. Mature size 10\" tall × 1.5' wide. Black Foliage in late spring. Shade Tolerant, Deer Resistant, Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shade-house"
-   ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-SHA-014",
+  "sku": "CED-SHA-008",
   "name": "Alumroot",
   "size": "1G",
   "common": "Alumroot",
@@ -4989,7 +3900,7 @@
   "photo_credit": "Photo: Geographer, CC BY 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-015",
+  "sku": "CED-SHA-009",
   "name": "Astilbe 'Visions'",
   "size": "1G",
   "common": "Astilbe",
@@ -5028,45 +3939,7 @@
   "photo_credit": "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-016",
-  "name": "Astilbe 'Bridal Veil'",
-  "size": "1G",
-  "common": "Astilbe",
-  "genus": "Astilbe",
-  "species": "Astilbe x arendsii 'Bridal Veil'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Part Shade",
-  "height": "2'",
-  "width": "1.5'",
-  "color": "White",
-  "drought": false,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$13.99",
-  "link": "",
-  "image": "",
-  "description": "Astilbe x arendsii 'Bridal Veil'. Mature size 2' tall × 1.5' wide. White in summer. Shade Tolerant, Deer Resistant, Wet Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shade-house"
-   ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-SHA-017",
+  "sku": "CED-SHA-010",
   "name": "Bleeding Heart",
   "size": "1G",
   "common": "Bleeding Heart",
@@ -5105,45 +3978,7 @@
   "photo_credit": "Photo: Wuzur, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-018",
-  "name": "Fernleaf Bleeding Heart 'Luxuriant'",
-  "size": "1G",
-  "common": "Fernleaf Bleeding Heart",
-  "genus": "Dicentra",
-  "species": "Dicentra 'Luxuriant'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Part Shade",
-  "height": "1-1.5'",
-  "width": "1.5'",
-  "color": "Pink",
-  "drought": false,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$13.99",
-  "link": "",
-  "image": "",
-  "description": "Dicentra 'Luxuriant'. Mature size 1-1.5' tall × 1.5' wide. Pink in spring–summer. Shade Tolerant, Deer Resistant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shade-house"
-   ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-SHA-019",
+  "sku": "CED-SHA-011",
   "name": "Siberian Bugloss 'Jack Frost'",
   "size": "1G",
   "common": "Siberian Bugloss",
@@ -5182,7 +4017,7 @@
   "photo_credit": "Photo: Didier Descouens, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-020",
+  "sku": "CED-SHA-012",
   "name": "Lungwort 'Raspberry Splash'",
   "size": "1G",
   "common": "Lungwort",
@@ -5221,45 +4056,7 @@
   "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-021",
-  "name": "Lenten Rose 'Ivory Prince'",
-  "size": "1G",
-  "common": "Lenten Rose",
-  "genus": "Helleborus",
-  "species": "Helleborus 'Ivory Prince'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Shade",
-  "height": "1-1.5'",
-  "width": "1.5'",
-  "color": "Ivory",
-  "drought": true,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$19.99",
-  "link": "",
-  "image": "",
-  "description": "Helleborus 'Ivory Prince'. Mature size 1-1.5' tall × 1.5' wide. Ivory in late winter. Shade Tolerant, Deer Resistant, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shade-house"
-   ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-SHA-022",
+  "sku": "CED-SHA-013",
   "name": "Barrenwort",
   "size": "1G",
   "common": "Barrenwort",
@@ -5298,7 +4095,7 @@
   "photo_credit": "Photo: Peter coxhead, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-023",
+  "sku": "CED-SHA-014",
   "name": "Wild Ginger",
   "size": "1G",
   "common": "Wild Ginger",
@@ -5337,7 +4134,7 @@
   "photo_credit": "Photo: Fritzflohrreynolds, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-024",
+  "sku": "CED-SHA-015",
   "name": "Woodland Phlox",
   "size": "1G",
   "common": "Woodland Phlox",
@@ -5376,7 +4173,7 @@
   "photo_credit": "Photo: Wilson44691, CC0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-025",
+  "sku": "CED-SHA-016",
   "name": "Wild Columbine",
   "size": "1G",
   "common": "Wild Columbine",
@@ -5415,7 +4212,7 @@
   "photo_credit": "Photo: Ragesoss, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-026",
+  "sku": "CED-SHA-017",
   "name": "Toad Lily",
   "size": "1G",
   "common": "Toad Lily",
@@ -5454,7 +4251,7 @@
   "photo_credit": "Photo: Alofok, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-027",
+  "sku": "CED-SHA-018",
   "name": "Turtlehead 'Hot Lips'",
   "size": "1G",
   "common": "Turtlehead",
@@ -5493,7 +4290,7 @@
   "photo_credit": "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-028",
+  "sku": "CED-SHA-019",
   "name": "Great Blue Lobelia",
   "size": "1G",
   "common": "Great Blue Lobelia",
@@ -5532,7 +4329,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-029",
+  "sku": "CED-SHA-020",
   "name": "Cardinal Flower",
   "size": "1G",
   "common": "Cardinal Flower",
@@ -5571,45 +4368,7 @@
   "photo_credit": "Photo: Thomas G. Barnes, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-030",
-  "name": "Solomon's Seal 'Variegatum'",
-  "size": "1G",
-  "common": "SolomonVariegatum'",
-  "genus": "Polygonatum",
-  "species": "Polygonatum odoratum 'Variegatum'",
-  "series": "",
-  "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
-  "tree_class": "",
-  "light": "Shade",
-  "height": "1.5-2'",
-  "width": "1.5'",
-  "color": "White",
-  "drought": false,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$14.99",
-  "link": "",
-  "image": "",
-  "description": "Polygonatum odoratum 'Variegatum'. Mature size 1.5-2' tall × 1.5' wide. White in spring. Shade Tolerant, Deer Resistant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shade-house"
-   ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
- },
- {
-  "sku": "CED-SHA-031",
+  "sku": "CED-SHA-021",
   "name": "Tufted Sedge",
   "size": "1G",
   "common": "Tufted Sedge",
@@ -5648,7 +4407,7 @@
   "photo_credit": "Photo: BotaFlo, CC0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-032",
+  "sku": "CED-SHA-022",
   "name": "Plantain-Leaved Sedge",
   "size": "1G",
   "common": "Plantain-Leaved Sedge",
@@ -5687,7 +4446,7 @@
   "photo_credit": "Photo: Halpaugh, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-033",
+  "sku": "CED-SHA-023",
   "name": "Japanese Forest Grass 'All Gold'",
   "size": "1G",
   "common": "Japanese Forest Grass",
@@ -5726,7 +4485,7 @@
   "photo_credit": "Photo: Derek Ramsey, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-034",
+  "sku": "CED-SHA-024",
   "name": "Spotted Dead Nettle 'Purple Dragon'",
   "size": "QT",
   "common": "Spotted Dead Nettle",
@@ -5765,45 +4524,787 @@
   "photo_credit": "Photo: Tomasz Kuran, CC BY 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHA-035",
-  "name": "Creeping Jenny 'Goldilocks'",
-  "size": "QT",
-  "common": "Creeping Jenny",
-  "genus": "Lysimachia",
-  "species": "Lysimachia nummularia 'Goldilocks'",
+  "sku": "CED-SHR-001",
+  "name": "Pink Knock Out Rose",
+  "size": "3G",
+  "common": "Pink Knock Out Rose",
+  "genus": "Rosa",
+  "species": "Rosa 'Radcon'",
   "series": "",
   "soil": "",
-  "section": "Perennials",
-  "category": "Perennials - Shade",
-  "plant_group": "Perennials - Shade",
-  "item_type": "perennial",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
   "tree_class": "",
-  "light": "Part Shade",
-  "height": "2-4\"",
-  "width": "2'",
-  "color": "Gold Foliage",
+  "light": "Full Sun",
+  "height": "3-4'",
+  "width": "3-4'",
+  "color": "Pink",
   "drought": false,
-  "pollinator": false,
+  "pollinator": true,
   "deer": false,
   "native": false,
-  "price": "$7.99",
+  "price": "$36.99",
   "link": "",
-  "image": "",
-  "description": "Lysimachia nummularia 'Goldilocks'. Mature size 2-4\" tall × 2' wide. Gold Foliage in summer. Shade Tolerant, Wet Tolerant.",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Rosa_Knockout_Pink_0zz.jpg/500px-Rosa_Knockout_Pink_0zz.jpg",
+  "description": "Rosa 'Radcon'. Mature size 3-4' tall × 3-4' wide. Pink in late spring–fall. Pollinator Friendly.",
   "notes": "",
   "place": {
    "zoneIds": [
-    "shade-house"
+    "house3"
    ],
-   "locationLabel": "Shade House",
-   "area": "Shade perennials",
-   "flagColor": "blue",
-   "flagId": "flag-shade-blue",
-   "topCategory": "Plant"
-  }
+   "locationLabel": "Hoop House 3",
+   "area": "Roses",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: David J. Stang, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-001",
+  "sku": "CED-SHR-002",
+  "name": "Rugosa Rose",
+  "size": "3G",
+  "common": "Rugosa Rose",
+  "genus": "Rosa",
+  "species": "Rosa rugosa",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "4-6'",
+  "width": "4-6'",
+  "color": "Magenta",
+  "drought": true,
+  "pollinator": false,
+  "deer": true,
+  "native": false,
+  "price": "$32.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Rosa_rugosa_Tokyo.JPG/500px-Rosa_rugosa_Tokyo.JPG",
+  "description": "Rosa rugosa. Mature size 4-6' tall × 4-6' wide. Magenta in late spring–summer. Deer Resistant, Drought Tolerant, Attracts Birds.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house3"
+   ],
+   "locationLabel": "Hoop House 3",
+   "area": "Roses",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Qwert1234, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-003",
+  "name": "Prairie Rose",
+  "size": "3G",
+  "common": "Prairie Rose",
+  "genus": "Rosa",
+  "species": "Rosa setigera",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "3-6'",
+  "width": "6-12'",
+  "color": "Pink",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$29.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Rosa_setigera.jpg/500px-Rosa_setigera.jpg",
+  "description": "Rosa setigera. Mature size 3-6' tall × 6-12' wide. Pink in summer. Pollinator Friendly, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house3"
+   ],
+   "locationLabel": "Hoop House 3",
+   "area": "Roses",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-004",
+  "name": "Pasture Rose",
+  "size": "2G",
+  "common": "Pasture Rose",
+  "genus": "Rosa",
+  "species": "Rosa carolina",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "1-3'",
+  "width": "2-4'",
+  "color": "Pink",
+  "drought": true,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$24.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Pasture_Rose%2C_flowers_and_leaves.jpg/500px-Pasture_Rose%2C_flowers_and_leaves.jpg",
+  "description": "Rosa carolina. Mature size 1-3' tall × 2-4' wide. Pink in late spring. Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house3"
+   ],
+   "locationLabel": "Hoop House 3",
+   "area": "Roses",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: D. Gordon E. Robertson, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-005",
+  "name": "Prairie Wild Rose",
+  "size": "2G",
+  "common": "Prairie Wild Rose",
+  "genus": "Rosa",
+  "species": "Rosa arkansana",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "1-2'",
+  "width": "2'",
+  "color": "Pink",
+  "drought": true,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$24.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Rosa_arkansana.jpg/500px-Rosa_arkansana.jpg",
+  "description": "Rosa arkansana. Mature size 1-2' tall × 2' wide. Pink in summer. Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house3"
+   ],
+   "locationLabel": "Hoop House 3",
+   "area": "Roses",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Alexwcovington, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-006",
+  "name": "Smooth Rose",
+  "size": "3G",
+  "common": "Smooth Rose",
+  "genus": "Rosa",
+  "species": "Rosa blanda",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "3-5'",
+  "width": "3-5'",
+  "color": "Pink",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$29.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Rosa_blanda.jpg/500px-Rosa_blanda.jpg",
+  "description": "Rosa blanda. Mature size 3-5' tall × 3-5' wide. Pink in late spring. Pollinator Friendly, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house3"
+   ],
+   "locationLabel": "Hoop House 3",
+   "area": "Roses",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: A. Barra, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-007",
+  "name": "Witch Hazel",
+  "size": "5G",
+  "common": "Witch Hazel",
+  "genus": "Hamamelis",
+  "species": "Hamamelis virginiana",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Part Shade",
+  "height": "15-20'",
+  "width": "15-20'",
+  "color": "Yellow",
+  "drought": false,
+  "pollinator": false,
+  "deer": true,
+  "native": true,
+  "price": "$59.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG/500px-Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG",
+  "description": "Hamamelis virginiana. Mature size 15-20' tall × 15-20' wide. Yellow in fall. Shade Tolerant, Deer Resistant, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house1"
+   ],
+   "locationLabel": "Hoop House 1",
+   "area": "Japanese Maples & Shade Shrubs",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-008",
+  "name": "Spicebush",
+  "size": "3G",
+  "common": "Spicebush",
+  "genus": "Lindera",
+  "species": "Lindera benzoin",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Part Shade",
+  "height": "6-12'",
+  "width": "6-12'",
+  "color": "Yellow",
+  "drought": false,
+  "pollinator": false,
+  "deer": true,
+  "native": true,
+  "price": "$39.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Spicebush_%284506720062%29.jpg/500px-Spicebush_%284506720062%29.jpg",
+  "description": "Lindera benzoin. Mature size 6-12' tall × 6-12' wide. Yellow in early spring. Shade Tolerant, Deer Resistant, Wet Tolerant, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house1"
+   ],
+   "locationLabel": "Hoop House 1",
+   "area": "Japanese Maples & Shade Shrubs",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Jason Hollinger, CC BY 2.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-009",
+  "name": "Sweetshrub",
+  "size": "3G",
+  "common": "Sweetshrub",
+  "genus": "Calycanthus",
+  "species": "Calycanthus floridus",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Part Shade",
+  "height": "6-9'",
+  "width": "6-12'",
+  "color": "Maroon",
+  "drought": false,
+  "pollinator": false,
+  "deer": true,
+  "native": true,
+  "price": "$39.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/%28MHNT%29_Calycanthus_floridus_-_Les_Martels%2C_Giroussens_Tarn.jpg/500px-%28MHNT%29_Calycanthus_floridus_-_Les_Martels%2C_Giroussens_Tarn.jpg",
+  "description": "Calycanthus floridus. Mature size 6-9' tall × 6-12' wide. Maroon in late spring. Shade Tolerant, Deer Resistant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house1"
+   ],
+   "locationLabel": "Hoop House 1",
+   "area": "Japanese Maples & Shade Shrubs",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Didier Descouens, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-010",
+  "name": "Dwarf Fothergilla",
+  "size": "3G",
+  "common": "Dwarf Fothergilla",
+  "genus": "Fothergilla",
+  "species": "Fothergilla gardenii",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Part Shade",
+  "height": "2-3'",
+  "width": "2-4'",
+  "color": "White",
+  "drought": false,
+  "pollinator": true,
+  "deer": true,
+  "native": true,
+  "price": "$39.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Fothergilla_gardenii_Flowers_and_Foliage.jpg/500px-Fothergilla_gardenii_Flowers_and_Foliage.jpg",
+  "description": "Fothergilla gardenii. Mature size 2-3' tall × 2-4' wide. White in spring. Shade Tolerant, Deer Resistant, Pollinator Friendly. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house1"
+   ],
+   "locationLabel": "Hoop House 1",
+   "area": "Japanese Maples & Shade Shrubs",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Lyonothamnus, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-011",
+  "name": "Highbush Blueberry",
+  "size": "3G",
+  "common": "Highbush Blueberry",
+  "genus": "Vaccinium",
+  "species": "Vaccinium corymbosum",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "5-8'",
+  "width": "5-8'",
+  "color": "White",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$29.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Vaccinium_corymbosum%2801%29.jpg/500px-Vaccinium_corymbosum%2801%29.jpg",
+  "description": "Vaccinium corymbosum. Mature size 5-8' tall × 5-8' wide. White in spring. Pollinator Friendly, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house5"
+   ],
+   "locationLabel": "Hoop House 5",
+   "area": "Fruit & Edibles",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-012",
+  "name": "Red Raspberry",
+  "size": "2G",
+  "common": "Red Raspberry",
+  "genus": "Rubus",
+  "species": "Rubus idaeus",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "4-6'",
+  "width": "3-4'",
+  "color": "White",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": false,
+  "price": "$19.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Fert%C5%91di_k%C3%A1rmin_m%C3%A1lna.JPG/500px-Fert%C5%91di_k%C3%A1rmin_m%C3%A1lna.JPG",
+  "description": "Rubus idaeus. Mature size 4-6' tall × 3-4' wide. White in summer. Pollinator Friendly, Attracts Birds.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house5"
+   ],
+   "locationLabel": "Hoop House 5",
+   "area": "Fruit & Edibles",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Kollányi Gábor, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-013",
+  "name": "Blackberry",
+  "size": "2G",
+  "common": "Blackberry",
+  "genus": "Rubus",
+  "species": "Rubus fruticosus",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "4-6'",
+  "width": "3-4'",
+  "color": "White",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": false,
+  "price": "$19.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Ripe%2C_ripening%2C_and_green_blackberries.jpg/500px-Ripe%2C_ripening%2C_and_green_blackberries.jpg",
+  "description": "Rubus fruticosus. Mature size 4-6' tall × 3-4' wide. White in summer. Pollinator Friendly, Attracts Birds.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house5"
+   ],
+   "locationLabel": "Hoop House 5",
+   "area": "Fruit & Edibles",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Ragesoss, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-014",
+  "name": "American Elderberry",
+  "size": "3G",
+  "common": "American Elderberry",
+  "genus": "Sambucus",
+  "species": "Sambucus canadensis",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "5-12'",
+  "width": "5-12'",
+  "color": "White",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$29.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Sambucus_nigra_subsp_canadensis_-_Indiana.jpg/500px-Sambucus_nigra_subsp_canadensis_-_Indiana.jpg",
+  "description": "Sambucus canadensis. Mature size 5-12' tall × 5-12' wide. White in summer. Pollinator Friendly, Wet Tolerant, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house5"
+   ],
+   "locationLabel": "Hoop House 5",
+   "area": "Fruit & Edibles",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Wikimedia Commons contributor, CC BY 2.5, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-015",
+  "name": "Northern Bush Honeysuckle",
+  "size": "3G",
+  "common": "Northern Bush Honeysuckle",
+  "genus": "Diervilla",
+  "species": "Diervilla lonicera",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "2-4'",
+  "width": "3-5'",
+  "color": "Yellow",
+  "drought": true,
+  "pollinator": true,
+  "deer": true,
+  "native": true,
+  "price": "$29.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Northern_bush_honeysuckle.jpg/500px-Northern_bush_honeysuckle.jpg",
+  "description": "Diervilla lonicera. Mature size 2-4' tall × 3-5' wide. Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "shrub-field"
+   ],
+   "locationLabel": "Shrub Field",
+   "area": "Flowering shrubs",
+   "flagColor": "orange",
+   "flagId": "flag-shrub-orange",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: US Fish and Wildlife Service, Public domain, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-016",
+  "name": "Buttonbush",
+  "size": "3G",
+  "common": "Buttonbush",
+  "genus": "Cephalanthus",
+  "species": "Cephalanthus occidentalis",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "5-10'",
+  "width": "4-8'",
+  "color": "White",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$34.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Cephalanthus_occidentalis_occidentalis1.jpg/500px-Cephalanthus_occidentalis_occidentalis1.jpg",
+  "description": "Cephalanthus occidentalis. Mature size 5-10' tall × 4-8' wide. White in summer. Pollinator Friendly, Wet Tolerant, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "shrub-field"
+   ],
+   "locationLabel": "Shrub Field",
+   "area": "Flowering shrubs",
+   "flagColor": "orange",
+   "flagId": "flag-shrub-orange",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: The Cosmonaut, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-017",
+  "name": "American Beautyberry",
+  "size": "3G",
+  "common": "American Beautyberry",
+  "genus": "Callicarpa",
+  "species": "Callicarpa americana",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Part Sun",
+  "height": "3-6'",
+  "width": "3-6'",
+  "color": "Purple Berries",
+  "drought": false,
+  "pollinator": false,
+  "deer": true,
+  "native": true,
+  "price": "$34.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Callicarpa_americana_infructescence.jpg/500px-Callicarpa_americana_infructescence.jpg",
+  "description": "Callicarpa americana. Mature size 3-6' tall × 3-6' wide. Purple Berries in fall. Deer Resistant, Attracts Birds. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "shrub-field"
+   ],
+   "locationLabel": "Shrub Field",
+   "area": "Flowering shrubs",
+   "flagColor": "orange",
+   "flagId": "flag-shrub-orange",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Alex Abair, CC BY 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-018",
+  "name": "New Jersey Tea",
+  "size": "2G",
+  "common": "New Jersey Tea",
+  "genus": "Ceanothus",
+  "species": "Ceanothus americanus",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "2-3'",
+  "width": "3-5'",
+  "color": "White",
+  "drought": true,
+  "pollinator": true,
+  "deer": true,
+  "native": true,
+  "price": "$24.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Ceanothus_americanus1.jpg/500px-Ceanothus_americanus1.jpg",
+  "description": "Ceanothus americanus. Mature size 2-3' tall × 3-5' wide. White in late spring. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "shrub-field"
+   ],
+   "locationLabel": "Shrub Field",
+   "area": "Flowering shrubs",
+   "flagColor": "orange",
+   "flagId": "flag-shrub-orange",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: USFWS, Public domain, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-019",
+  "name": "Shrubby St. John's Wort",
+  "size": "3G",
+  "common": "Shrubby St. John's Wort",
+  "genus": "Hypericum",
+  "species": "Hypericum prolificum",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "3-4'",
+  "width": "3-4'",
+  "color": "Yellow",
+  "drought": true,
+  "pollinator": true,
+  "deer": true,
+  "native": true,
+  "price": "$29.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Hypericum_prolificum_Arkansas.jpg/500px-Hypericum_prolificum_Arkansas.jpg",
+  "description": "Hypericum prolificum. Mature size 3-4' tall × 3-4' wide. Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "shrub-field"
+   ],
+   "locationLabel": "Shrub Field",
+   "area": "Flowering shrubs",
+   "flagColor": "orange",
+   "flagId": "flag-shrub-orange",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-020",
+  "name": "Meadowsweet",
+  "size": "3G",
+  "common": "Meadowsweet",
+  "genus": "Spiraea",
+  "species": "Spiraea alba",
+  "series": "",
+  "soil": "",
+  "section": "Shrubs",
+  "category": "Flowering Shrubs",
+  "plant_group": "Flowering Shrubs",
+  "item_type": "shrub",
+  "tree_class": "",
+  "light": "Full Sun",
+  "height": "3-4'",
+  "width": "3-4'",
+  "color": "White",
+  "drought": false,
+  "pollinator": true,
+  "deer": false,
+  "native": true,
+  "price": "$29.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Spiraea.alba.-.lindsey.jpg/500px-Spiraea.alba.-.lindsey.jpg",
+  "description": "Spiraea alba. Mature size 3-4' tall × 3-4' wide. White in summer. Pollinator Friendly, Wet Tolerant. North American native species.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "shrub-field"
+   ],
+   "locationLabel": "Shrub Field",
+   "area": "Flowering shrubs",
+   "flagColor": "orange",
+   "flagId": "flag-shrub-orange",
+   "topCategory": "Shrub"
+  },
+  "photo_credit": "Photo: James K. Lindsey, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-SHR-021",
   "name": "Limelight Hydrangea",
   "size": "3G",
   "common": "Limelight Hydrangea",
@@ -5842,7 +5343,7 @@
   "photo_credit": "Photo: Hedwig Storch, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-002",
+  "sku": "CED-SHR-022",
   "name": "Little Lime Hydrangea",
   "size": "3G",
   "common": "Little Lime Hydrangea",
@@ -5881,7 +5382,7 @@
   "photo_credit": "Photo: Hedwig Storch, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-003",
+  "sku": "CED-SHR-023",
   "name": "Quick Fire Hydrangea",
   "size": "3G",
   "common": "Quick Fire Hydrangea",
@@ -5920,7 +5421,7 @@
   "photo_credit": "Photo: Hedwig Storch, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-004",
+  "sku": "CED-SHR-024",
   "name": "Bobo Hydrangea",
   "size": "3G",
   "common": "Bobo Hydrangea",
@@ -5959,7 +5460,7 @@
   "photo_credit": "Photo: Hedwig Storch, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-005",
+  "sku": "CED-SHR-025",
   "name": "Incrediball Smooth Hydrangea",
   "size": "3G",
   "common": "Incrediball Smooth Hydrangea",
@@ -5998,7 +5499,7 @@
   "photo_credit": "Photo: H. Zell, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-006",
+  "sku": "CED-SHR-026",
   "name": "Annabelle Smooth Hydrangea",
   "size": "3G",
   "common": "Annabelle Smooth Hydrangea",
@@ -6037,7 +5538,7 @@
   "photo_credit": "Photo: H. Zell, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-007",
+  "sku": "CED-SHR-027",
   "name": "Oakleaf Hydrangea 'Ruby Slippers'",
   "size": "3G",
   "common": "Oakleaf Hydrangea",
@@ -6076,7 +5577,7 @@
   "photo_credit": "Photo: Eric in SF, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-008",
+  "sku": "CED-SHR-028",
   "name": "Endless Summer Hydrangea",
   "size": "3G",
   "common": "Endless Summer Hydrangea",
@@ -6115,7 +5616,7 @@
   "photo_credit": "Photo: belvedere04, CC BY 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-009",
+  "sku": "CED-SHR-029",
   "name": "American Cranberrybush Viburnum",
   "size": "3G",
   "common": "American Cranberrybush Viburnum",
@@ -6154,7 +5655,7 @@
   "photo_credit": "Photo: Edward Tremel, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-010",
+  "sku": "CED-SHR-030",
   "name": "Arrowwood Viburnum 'Blue Muffin'",
   "size": "3G",
   "common": "Arrowwood Viburnum",
@@ -6193,7 +5694,7 @@
   "photo_credit": "Photo: Ted Bodner, CC BY 3.0 us, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-011",
+  "sku": "CED-SHR-031",
   "name": "Koreanspice Viburnum",
   "size": "3G",
   "common": "Koreanspice Viburnum",
@@ -6232,121 +5733,7 @@
   "photo_credit": "Photo: Sgerbic, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-012",
-  "name": "Ninebark 'Diablo'",
-  "size": "3G",
-  "common": "Ninebark",
-  "genus": "Physocarpus",
-  "species": "Physocarpus opulifolius 'Monlo'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "8-10'",
-  "width": "6-8'",
-  "color": "White",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": true,
-  "price": "$39.99",
-  "link": "",
-  "image": "",
-  "description": "Physocarpus opulifolius 'Monlo'. Mature size 8-10' tall × 6-8' wide. White in spring. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shrub-field"
-   ],
-   "locationLabel": "Shrub Field",
-   "area": "Flowering shrubs",
-   "flagColor": "orange",
-   "flagId": "flag-shrub-orange",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-013",
-  "name": "Ninebark 'Little Devil'",
-  "size": "3G",
-  "common": "Ninebark",
-  "genus": "Physocarpus",
-  "species": "Physocarpus opulifolius 'Donna May'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3-4'",
-  "width": "3-4'",
-  "color": "Pink",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": true,
-  "price": "$39.99",
-  "link": "",
-  "image": "",
-  "description": "Physocarpus opulifolius 'Donna May'. Mature size 3-4' tall × 3-4' wide. Pink in spring. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shrub-field"
-   ],
-   "locationLabel": "Shrub Field",
-   "area": "Flowering shrubs",
-   "flagColor": "orange",
-   "flagId": "flag-shrub-orange",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-014",
-  "name": "Ninebark 'Summer Wine'",
-  "size": "3G",
-  "common": "Ninebark",
-  "genus": "Physocarpus",
-  "species": "Physocarpus opulifolius 'Seward'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "5-6'",
-  "width": "5-6'",
-  "color": "Pink",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": true,
-  "price": "$39.99",
-  "link": "",
-  "image": "",
-  "description": "Physocarpus opulifolius 'Seward'. Mature size 5-6' tall × 5-6' wide. Pink in spring. Deer Resistant, Pollinator Friendly, Drought Tolerant, Attracts Birds. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shrub-field"
-   ],
-   "locationLabel": "Shrub Field",
-   "area": "Flowering shrubs",
-   "flagColor": "orange",
-   "flagId": "flag-shrub-orange",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-015",
+  "sku": "CED-SHR-032",
   "name": "Boxwood 'Green Velvet'",
   "size": "3G",
   "common": "Boxwood",
@@ -6385,7 +5772,7 @@
   "photo_credit": "Photo: MPF, CC BY 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-016",
+  "sku": "CED-SHR-033",
   "name": "Boxwood 'Green Mountain'",
   "size": "3G",
   "common": "Boxwood",
@@ -6424,7 +5811,7 @@
   "photo_credit": "Photo: MPF, CC BY 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-017",
+  "sku": "CED-SHR-034",
   "name": "Boxwood 'Wintergreen'",
   "size": "3G",
   "common": "Boxwood",
@@ -6463,159 +5850,7 @@
   "photo_credit": "Photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-018",
-  "name": "Knock Out Rose",
-  "size": "3G",
-  "common": "Knock Out Rose",
-  "genus": "Rosa",
-  "species": "Rosa 'Radrazz'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3-4'",
-  "width": "3-4'",
-  "color": "Red",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": false,
-  "price": "$36.99",
-  "link": "",
-  "image": "",
-  "description": "Rosa 'Radrazz'. Mature size 3-4' tall × 3-4' wide. Red in late spring–fall. Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "house3"
-   ],
-   "locationLabel": "Hoop House 3",
-   "area": "Roses",
-   "flagColor": "purple",
-   "flagId": "flag-house-purple",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-019",
-  "name": "Double Knock Out Rose",
-  "size": "3G",
-  "common": "Double Knock Out Rose",
-  "genus": "Rosa",
-  "species": "Rosa 'Radtko'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3-4'",
-  "width": "3-4'",
-  "color": "Cherry Red",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": false,
-  "price": "$36.99",
-  "link": "",
-  "image": "",
-  "description": "Rosa 'Radtko'. Mature size 3-4' tall × 3-4' wide. Cherry Red in late spring–fall. Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "house3"
-   ],
-   "locationLabel": "Hoop House 3",
-   "area": "Roses",
-   "flagColor": "purple",
-   "flagId": "flag-house-purple",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-020",
-  "name": "Drift Rose 'Coral'",
-  "size": "2G",
-  "common": "Drift Rose",
-  "genus": "Rosa",
-  "species": "Rosa 'Meidrifora'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1.5-2'",
-  "width": "2-3'",
-  "color": "Coral",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": false,
-  "price": "$29.99",
-  "link": "",
-  "image": "",
-  "description": "Rosa 'Meidrifora'. Mature size 1.5-2' tall × 2-3' wide. Coral in late spring–fall. Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "house3"
-   ],
-   "locationLabel": "Hoop House 3",
-   "area": "Roses",
-   "flagColor": "purple",
-   "flagId": "flag-house-purple",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-021",
-  "name": "Oso Easy Rose 'Paprika'",
-  "size": "2G",
-  "common": "Oso Easy Rose",
-  "genus": "Rosa",
-  "species": "Rosa 'ChewMayTime'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1.5-2'",
-  "width": "2'",
-  "color": "Orange",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": false,
-  "price": "$29.99",
-  "link": "",
-  "image": "",
-  "description": "Rosa 'ChewMayTime'. Mature size 1.5-2' tall × 2' wide. Orange in late spring–fall. Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "house3"
-   ],
-   "locationLabel": "Hoop House 3",
-   "area": "Roses",
-   "flagColor": "purple",
-   "flagId": "flag-house-purple",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-022",
+  "sku": "CED-SHR-035",
   "name": "Spirea 'Goldflame'",
   "size": "3G",
   "common": "Spirea",
@@ -6654,45 +5889,7 @@
   "photo_credit": "Photo: TheNoob1337, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-023",
-  "name": "Spirea 'Double Play Candy Corn'",
-  "size": "3G",
-  "common": "Spirea",
-  "genus": "Spiraea",
-  "species": "Spiraea japonica 'NCSX1'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1.5-2'",
-  "width": "2-3'",
-  "color": "Purple",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$34.99",
-  "link": "",
-  "image": "",
-  "description": "Spiraea japonica 'NCSX1'. Mature size 1.5-2' tall × 2-3' wide. Purple in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shrub-field"
-   ],
-   "locationLabel": "Shrub Field",
-   "area": "Flowering shrubs",
-   "flagColor": "orange",
-   "flagId": "flag-shrub-orange",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-024",
+  "sku": "CED-SHR-036",
   "name": "Bridalwreath Spirea",
   "size": "3G",
   "common": "Bridalwreath Spirea",
@@ -6731,7 +5928,7 @@
   "photo_credit": "Photo: Prazak, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-025",
+  "sku": "CED-SHR-037",
   "name": "Weigela 'Wine & Roses'",
   "size": "3G",
   "common": "Weigela",
@@ -6754,46 +5951,8 @@
   "native": false,
   "price": "$36.99",
   "link": "",
-  "image": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Dipsacales_-_Weigela_florida_-_1.jpg/500px-Dipsacales_-_Weigela_florida_-_1.jpg",
   "description": "Weigela florida 'Alexandra'. Mature size 4-5' tall × 4-5' wide. Pink in spring. Deer Resistant, Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "house3"
-   ],
-   "locationLabel": "Hoop House 3",
-   "area": "Roses",
-   "flagColor": "purple",
-   "flagId": "flag-house-purple",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-026",
-  "name": "Weigela 'My Monet'",
-  "size": "2G",
-  "common": "Weigela",
-  "genus": "Weigela",
-  "species": "Weigela florida 'Verweig'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "1-1.5'",
-  "width": "1.5-2'",
-  "color": "Pink",
-  "drought": false,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$29.99",
-  "link": "",
-  "image": "",
-  "description": "Weigela florida 'Verweig'. Mature size 1-1.5' tall × 1.5-2' wide. Pink in spring. Deer Resistant, Pollinator Friendly.",
   "notes": "",
   "place": {
    "zoneIds": [
@@ -6804,10 +5963,11 @@
    "flagColor": "orange",
    "flagId": "flag-shrub-orange",
    "topCategory": "Shrub"
-  }
+  },
+  "photo_credit": "Photo: Emőke Dénes, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-027",
+  "sku": "CED-SHR-038",
   "name": "Lilac 'Miss Kim'",
   "size": "3G",
   "common": "Lilac",
@@ -6846,7 +6006,7 @@
   "photo_credit": "Photo: Kurt Stüber, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-028",
+  "sku": "CED-SHR-039",
   "name": "Common Lilac",
   "size": "3G",
   "common": "Common Lilac",
@@ -6885,7 +6045,7 @@
   "photo_credit": "Photo: Jjron, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-029",
+  "sku": "CED-SHR-040",
   "name": "Bloomerang Lilac",
   "size": "3G",
   "common": "Bloomerang Lilac",
@@ -6924,83 +6084,7 @@
   "photo_credit": "Photo: Marisa DeMeglio, CC BY 2.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-030",
-  "name": "Butterfly Bush 'Miss Molly'",
-  "size": "3G",
-  "common": "Butterfly Bush",
-  "genus": "Buddleja",
-  "species": "Buddleja 'Miss Molly'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "4-5'",
-  "width": "4-5'",
-  "color": "Magenta",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$36.99",
-  "link": "",
-  "image": "",
-  "description": "Buddleja 'Miss Molly'. Mature size 4-5' tall × 4-5' wide. Magenta in summer–fall. Deer Resistant, Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shrub-field"
-   ],
-   "locationLabel": "Shrub Field",
-   "area": "Flowering shrubs",
-   "flagColor": "orange",
-   "flagId": "flag-shrub-orange",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-031",
-  "name": "Smooth Sumac 'Tiger Eyes'",
-  "size": "3G",
-  "common": "Smooth Sumac",
-  "genus": "Rhus",
-  "species": "Rhus typhina 'Bailtiger'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "5-6'",
-  "width": "5-6'",
-  "color": "Gold Foliage",
-  "drought": true,
-  "pollinator": false,
-  "deer": true,
-  "native": true,
-  "price": "$39.99",
-  "link": "",
-  "image": "",
-  "description": "Rhus typhina 'Bailtiger'. Mature size 5-6' tall × 5-6' wide. Gold Foliage. Deer Resistant, Drought Tolerant, Attracts Birds. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shrub-field"
-   ],
-   "locationLabel": "Shrub Field",
-   "area": "Flowering shrubs",
-   "flagColor": "orange",
-   "flagId": "flag-shrub-orange",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-032",
+  "sku": "CED-SHR-041",
   "name": "Fragrant Sumac 'Gro-Low'",
   "size": "3G",
   "common": "Fragrant Sumac",
@@ -7039,7 +6123,7 @@
   "photo_credit": "Photo: Bruce Marlin, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-033",
+  "sku": "CED-SHR-042",
   "name": "Red Twig Dogwood",
   "size": "3G",
   "common": "Red Twig Dogwood",
@@ -7078,7 +6162,7 @@
   "photo_credit": "Photo: Sulfur, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-034",
+  "sku": "CED-SHR-043",
   "name": "Red Twig Dogwood 'Arctic Fire'",
   "size": "3G",
   "common": "Red Twig Dogwood",
@@ -7117,7 +6201,7 @@
   "photo_credit": "Photo: Sulfur, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-035",
+  "sku": "CED-SHR-044",
   "name": "Gray Dogwood",
   "size": "3G",
   "common": "Gray Dogwood",
@@ -7156,7 +6240,7 @@
   "photo_credit": "Photo: Mitternacht90, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-036",
+  "sku": "CED-SHR-045",
   "name": "Black Chokeberry 'Low Scape Mound'",
   "size": "3G",
   "common": "Black Chokeberry",
@@ -7195,7 +6279,7 @@
   "photo_credit": "Photo: Manfred Sause, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-037",
+  "sku": "CED-SHR-046",
   "name": "Black Chokeberry",
   "size": "3G",
   "common": "Black Chokeberry",
@@ -7234,7 +6318,7 @@
   "photo_credit": "Photo: Manfred Sause, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-038",
+  "sku": "CED-SHR-047",
   "name": "Winterberry Holly 'Berry Poppins'",
   "size": "3G",
   "common": "Winterberry Holly",
@@ -7273,45 +6357,7 @@
   "photo_credit": "Photo: SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-039",
-  "name": "Summersweet 'Ruby Spice'",
-  "size": "3G",
-  "common": "Summersweet",
-  "genus": "Clethra",
-  "species": "Clethra alnifolia 'Ruby Spice'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Part Shade",
-  "height": "4-6'",
-  "width": "4-6'",
-  "color": "Pink",
-  "drought": false,
-  "pollinator": true,
-  "deer": true,
-  "native": true,
-  "price": "$36.99",
-  "link": "",
-  "image": "",
-  "description": "Clethra alnifolia 'Ruby Spice'. Mature size 4-6' tall × 4-6' wide. Pink in summer. Shade Tolerant, Deer Resistant, Pollinator Friendly, Wet Tolerant. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shrub-field"
-   ],
-   "locationLabel": "Shrub Field",
-   "area": "Flowering shrubs",
-   "flagColor": "orange",
-   "flagId": "flag-shrub-orange",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-040",
+  "sku": "CED-SHR-048",
   "name": "Virginia Sweetspire 'Little Henry'",
   "size": "3G",
   "common": "Virginia Sweetspire",
@@ -7350,45 +6396,7 @@
   "photo_credit": "Photo: SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-041",
-  "name": "Elderberry 'Black Lace'",
-  "size": "3G",
-  "common": "Elderberry",
-  "genus": "Sambucus",
-  "species": "Sambucus nigra 'Eva'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "6-8'",
-  "width": "6-8'",
-  "color": "Pink",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": false,
-  "price": "$39.99",
-  "link": "",
-  "image": "",
-  "description": "Sambucus nigra 'Eva'. Mature size 6-8' tall × 6-8' wide. Pink in summer. Pollinator Friendly, Wet Tolerant, Attracts Birds.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shrub-field"
-   ],
-   "locationLabel": "Shrub Field",
-   "area": "Flowering shrubs",
-   "flagColor": "orange",
-   "flagId": "flag-shrub-orange",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-042",
+  "sku": "CED-SHR-049",
   "name": "Burning Bush 'Compactus'",
   "size": "3G",
   "common": "Burning Bush",
@@ -7427,7 +6435,7 @@
   "photo_credit": "Photo: Chris Barton, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-043",
+  "sku": "CED-SHR-050",
   "name": "Forsythia 'Show Off'",
   "size": "3G",
   "common": "Forsythia",
@@ -7466,83 +6474,7 @@
   "photo_credit": "Photo: Jerzy Opioła, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-044",
-  "name": "Rose of Sharon 'Blue Chiffon'",
-  "size": "3G",
-  "common": "Rose of Sharon",
-  "genus": "Hibiscus",
-  "species": "Hibiscus syriacus 'Notwoodthree'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "8-12'",
-  "width": "6-10'",
-  "color": "Blue",
-  "drought": true,
-  "pollinator": true,
-  "deer": false,
-  "native": false,
-  "price": "$39.99",
-  "link": "",
-  "image": "",
-  "description": "Hibiscus syriacus 'Notwoodthree'. Mature size 8-12' tall × 6-10' wide. Blue in summer. Pollinator Friendly, Drought Tolerant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shrub-field"
-   ],
-   "locationLabel": "Shrub Field",
-   "area": "Flowering shrubs",
-   "flagColor": "orange",
-   "flagId": "flag-shrub-orange",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-045",
-  "name": "Bush Honeysuckle 'Kodiak Orange'",
-  "size": "3G",
-  "common": "Bush Honeysuckle",
-  "genus": "Diervilla",
-  "species": "Diervilla 'G2X88544'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Flowering Shrubs",
-  "plant_group": "Flowering Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "3-4'",
-  "width": "3-4'",
-  "color": "Yellow",
-  "drought": true,
-  "pollinator": true,
-  "deer": true,
-  "native": true,
-  "price": "$34.99",
-  "link": "",
-  "image": "",
-  "description": "Diervilla 'G2X88544'. Mature size 3-4' tall × 3-4' wide. Yellow in summer. Deer Resistant, Pollinator Friendly, Drought Tolerant. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "shrub-field"
-   ],
-   "locationLabel": "Shrub Field",
-   "area": "Flowering shrubs",
-   "flagColor": "orange",
-   "flagId": "flag-shrub-orange",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-046",
+  "sku": "CED-SHR-051",
   "name": "Arborvitae 'Emerald Green'",
   "size": "5G",
   "common": "Arborvitae",
@@ -7581,7 +6513,7 @@
   "photo_credit": "Photo: Wikimedia Commons contributor, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-047",
+  "sku": "CED-SHR-052",
   "name": "Arborvitae 'Green Giant'",
   "size": "5G",
   "common": "Arborvitae",
@@ -7620,7 +6552,7 @@
   "photo_credit": "Photo: MPF, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-048",
+  "sku": "CED-SHR-053",
   "name": "Juniper 'Blue Rug'",
   "size": "3G",
   "common": "Juniper",
@@ -7659,45 +6591,7 @@
   "photo_credit": "Photo: SriMesh, CC BY 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-049",
-  "name": "Juniper 'Grey Owl'",
-  "size": "3G",
-  "common": "Juniper",
-  "genus": "Juniperus",
-  "species": "Juniperus virginiana 'Grey Owl'",
-  "series": "",
-  "soil": "",
-  "section": "Shrubs",
-  "category": "Evergreen Shrubs",
-  "plant_group": "Evergreen Shrubs",
-  "item_type": "shrub",
-  "tree_class": "",
-  "light": "Full Sun",
-  "height": "2-3'",
-  "width": "4-6'",
-  "color": "Evergreen Foliage",
-  "drought": true,
-  "pollinator": false,
-  "deer": true,
-  "native": true,
-  "price": "$39.99",
-  "link": "",
-  "image": "",
-  "description": "Juniperus virginiana 'Grey Owl'. Mature size 2-3' tall × 4-6' wide. Evergreen Foliage. Deer Resistant, Drought Tolerant, Attracts Birds. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "house4"
-   ],
-   "locationLabel": "Hoop House 4",
-   "area": "Evergreen Shrubs",
-   "flagColor": "purple",
-   "flagId": "flag-house-purple",
-   "topCategory": "Shrub"
-  }
- },
- {
-  "sku": "CED-SHR-050",
+  "sku": "CED-SHR-054",
   "name": "Yew 'Densiformis'",
   "size": "3G",
   "common": "Yew",
@@ -7736,7 +6630,7 @@
   "photo_credit": "Photo: Anand Kulanthaivel, CC0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-051",
+  "sku": "CED-SHR-055",
   "name": "Dwarf Alberta Spruce",
   "size": "3G",
   "common": "Dwarf Alberta Spruce",
@@ -7775,7 +6669,7 @@
   "photo_credit": "Photo: dmcdevit, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-SHR-052",
+  "sku": "CED-SHR-056",
   "name": "Holly 'Blue Princess'",
   "size": "3G",
   "common": "Holly",
@@ -7815,6 +6709,45 @@
  },
  {
   "sku": "CED-TRE-001",
+  "name": "Japanese Maple",
+  "size": "7G",
+  "common": "Japanese Maple",
+  "genus": "Acer",
+  "species": "Acer palmatum",
+  "series": "",
+  "soil": "",
+  "section": "Trees",
+  "category": "Ornamental Trees",
+  "plant_group": "Ornamental Trees",
+  "item_type": "tree",
+  "tree_class": "Ornamental Trees",
+  "light": "Part Shade",
+  "height": "15-25'",
+  "width": "15-25'",
+  "color": "Green Foliage",
+  "drought": false,
+  "pollinator": false,
+  "deer": true,
+  "native": false,
+  "price": "$99.99",
+  "link": "",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Acer_palmatum0.jpg/500px-Acer_palmatum0.jpg",
+  "description": "Acer palmatum. Mature size 15-25' tall × 15-25' wide. Green Foliage. Shade Tolerant, Deer Resistant.",
+  "notes": "",
+  "place": {
+   "zoneIds": [
+    "house1"
+   ],
+   "locationLabel": "Hoop House 1",
+   "area": "Japanese Maples & Shade Shrubs",
+   "flagColor": "purple",
+   "flagId": "flag-house-purple",
+   "topCategory": "Tree"
+  },
+  "photo_credit": "Photo: Kurt Stüber, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ {
+  "sku": "CED-TRE-002",
   "name": "Eastern Redbud",
   "size": "15G",
   "common": "Eastern Redbud",
@@ -7853,83 +6786,7 @@
   "photo_credit": "Photo: Greg Hume, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-002",
-  "name": "Redbud 'Forest Pansy'",
-  "size": "15G",
-  "common": "Redbud",
-  "genus": "Cercis",
-  "species": "Cercis canadensis 'Forest Pansy'",
-  "series": "",
-  "soil": "",
-  "section": "Trees",
-  "category": "Ornamental Trees",
-  "plant_group": "Ornamental Trees",
-  "item_type": "tree",
-  "tree_class": "Ornamental Trees",
-  "light": "Part Sun",
-  "height": "20-30'",
-  "width": "25-35'",
-  "color": "Pink",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": true,
-  "price": "$179.99",
-  "link": "",
-  "image": "",
-  "description": "Cercis canadensis 'Forest Pansy'. Mature size 20-30' tall × 25-35' wide. Pink in spring. Pollinator Friendly, Attracts Birds. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "tree-field"
-   ],
-   "locationLabel": "Tree Field",
-   "area": "Ornamental & flowering trees",
-   "flagColor": "pink",
-   "flagId": "flag-tree-pink",
-   "topCategory": "Tree"
-  }
- },
- {
   "sku": "CED-TRE-003",
-  "name": "Redbud 'Ruby Falls'",
-  "size": "15G",
-  "common": "Redbud",
-  "genus": "Cercis",
-  "species": "Cercis canadensis 'Ruby Falls'",
-  "series": "",
-  "soil": "",
-  "section": "Trees",
-  "category": "Ornamental Trees",
-  "plant_group": "Ornamental Trees",
-  "item_type": "tree",
-  "tree_class": "Ornamental Trees",
-  "light": "Part Sun",
-  "height": "6-8'",
-  "width": "5-6'",
-  "color": "Pink",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": true,
-  "price": "$189.99",
-  "link": "",
-  "image": "",
-  "description": "Cercis canadensis 'Ruby Falls'. Mature size 6-8' tall × 5-6' wide. Pink in spring. Pollinator Friendly, Attracts Birds. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "tree-field"
-   ],
-   "locationLabel": "Tree Field",
-   "area": "Ornamental & flowering trees",
-   "flagColor": "pink",
-   "flagId": "flag-tree-pink",
-   "topCategory": "Tree"
-  }
- },
- {
-  "sku": "CED-TRE-004",
   "name": "Serviceberry 'Autumn Brilliance'",
   "size": "15G",
   "common": "Serviceberry",
@@ -7968,7 +6825,7 @@
   "photo_credit": "Photo: BlueCanoe, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-005",
+  "sku": "CED-TRE-004",
   "name": "Downy Serviceberry",
   "size": "15G",
   "common": "Downy Serviceberry",
@@ -8007,7 +6864,7 @@
   "photo_credit": "Photo: Dcrjsr, CC BY 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-006",
+  "sku": "CED-TRE-005",
   "name": "Flowering Dogwood",
   "size": "10G",
   "common": "Flowering Dogwood",
@@ -8046,7 +6903,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-007",
+  "sku": "CED-TRE-006",
   "name": "Kousa Dogwood",
   "size": "10G",
   "common": "Kousa Dogwood",
@@ -8085,7 +6942,7 @@
   "photo_credit": "Photo: Henryhartley, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-008",
+  "sku": "CED-TRE-007",
   "name": "Red Maple 'October Glory'",
   "size": "25G",
   "common": "Red Maple",
@@ -8124,7 +6981,7 @@
   "photo_credit": "Photo: Gilles Ayotte, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-009",
+  "sku": "CED-TRE-008",
   "name": "Red Maple 'Red Sunset'",
   "size": "25G",
   "common": "Red Maple",
@@ -8163,7 +7020,7 @@
   "photo_credit": "Photo: Gilles Ayotte, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-010",
+  "sku": "CED-TRE-009",
   "name": "Sugar Maple 'Legacy'",
   "size": "25G",
   "common": "Sugar Maple",
@@ -8202,7 +7059,7 @@
   "photo_credit": "Photo: Superior National Forest, CC BY 2.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-011",
+  "sku": "CED-TRE-010",
   "name": "Freeman Maple 'Autumn Blaze'",
   "size": "25G",
   "common": "Freeman Maple",
@@ -8241,7 +7098,7 @@
   "photo_credit": "Photo: Famartin, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-012",
+  "sku": "CED-TRE-011",
   "name": "Shantung Maple",
   "size": "15G",
   "common": "Shantung Maple",
@@ -8280,83 +7137,7 @@
   "photo_credit": "Photo: Derek Ramsey, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-013",
-  "name": "Japanese Maple 'Bloodgood'",
-  "size": "7G",
-  "common": "Japanese Maple",
-  "genus": "Acer",
-  "species": "Acer palmatum 'Bloodgood'",
-  "series": "",
-  "soil": "",
-  "section": "Trees",
-  "category": "Ornamental Trees",
-  "plant_group": "Ornamental Trees",
-  "item_type": "tree",
-  "tree_class": "Ornamental Trees",
-  "light": "Part Shade",
-  "height": "15-20'",
-  "width": "15-20'",
-  "color": "Red Foliage",
-  "drought": false,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$129.99",
-  "link": "",
-  "image": "",
-  "description": "Acer palmatum 'Bloodgood'. Mature size 15-20' tall × 15-20' wide. Red Foliage. Shade Tolerant, Deer Resistant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "house1"
-   ],
-   "locationLabel": "Hoop House 1",
-   "area": "Japanese Maples",
-   "flagColor": "purple",
-   "flagId": "flag-house-purple",
-   "topCategory": "Tree"
-  }
- },
- {
-  "sku": "CED-TRE-014",
-  "name": "Japanese Maple 'Crimson Queen'",
-  "size": "7G",
-  "common": "Japanese Maple",
-  "genus": "Acer",
-  "species": "Acer palmatum var. dissectum 'Crimson Queen'",
-  "series": "",
-  "soil": "",
-  "section": "Trees",
-  "category": "Ornamental Trees",
-  "plant_group": "Ornamental Trees",
-  "item_type": "tree",
-  "tree_class": "Ornamental Trees",
-  "light": "Part Shade",
-  "height": "8-10'",
-  "width": "10-12'",
-  "color": "Red Foliage",
-  "drought": false,
-  "pollinator": false,
-  "deer": true,
-  "native": false,
-  "price": "$149.99",
-  "link": "",
-  "image": "",
-  "description": "Acer palmatum var. dissectum 'Crimson Queen'. Mature size 8-10' tall × 10-12' wide. Red Foliage. Shade Tolerant, Deer Resistant.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "house1"
-   ],
-   "locationLabel": "Hoop House 1",
-   "area": "Japanese Maples",
-   "flagColor": "purple",
-   "flagId": "flag-house-purple",
-   "topCategory": "Tree"
-  }
- },
- {
-  "sku": "CED-TRE-015",
+  "sku": "CED-TRE-012",
   "name": "Swamp White Oak",
   "size": "25G",
   "common": "Swamp White Oak",
@@ -8395,7 +7176,7 @@
   "photo_credit": "Photo: Bruce Marlin, CC BY-SA 2.5, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-016",
+  "sku": "CED-TRE-013",
   "name": "Bur Oak",
   "size": "25G",
   "common": "Bur Oak",
@@ -8434,45 +7215,7 @@
   "photo_credit": "Photo: Heath Cajandig, CC BY 2.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-017",
-  "name": "Shingle Oak",
-  "size": "25G",
-  "common": "Shingle Oak",
-  "genus": "Quercus",
-  "species": "Quercus imbricaria",
-  "series": "",
-  "soil": "",
-  "section": "Trees",
-  "category": "Shade Trees",
-  "plant_group": "Shade Trees",
-  "item_type": "tree",
-  "tree_class": "Shade Trees",
-  "light": "Full Sun",
-  "height": "50-60'",
-  "width": "50-60'",
-  "color": "Green Foliage",
-  "drought": true,
-  "pollinator": false,
-  "deer": false,
-  "native": true,
-  "price": "$229.99",
-  "link": "",
-  "image": "",
-  "description": "Quercus imbricaria. Mature size 50-60' tall × 50-60' wide. Green Foliage. Drought Tolerant, Attracts Birds. North American native species.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "tree-field"
-   ],
-   "locationLabel": "Tree Field",
-   "area": "Shade trees",
-   "flagColor": "brown",
-   "flagId": "flag-tree-brown",
-   "topCategory": "Tree"
-  }
- },
- {
-  "sku": "CED-TRE-018",
+  "sku": "CED-TRE-014",
   "name": "Chinkapin Oak",
   "size": "25G",
   "common": "Chinkapin Oak",
@@ -8511,7 +7254,7 @@
   "photo_credit": "Photo: Turner Brockman, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-019",
+  "sku": "CED-TRE-015",
   "name": "River Birch 'Heritage'",
   "size": "15G",
   "common": "River Birch",
@@ -8550,7 +7293,7 @@
   "photo_credit": "Photo: Greg Hume, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-020",
+  "sku": "CED-TRE-016",
   "name": "Ginkgo 'Autumn Gold'",
   "size": "25G",
   "common": "Ginkgo",
@@ -8589,7 +7332,7 @@
   "photo_credit": "Photo: Cayambe, Ginkgotree, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-021",
+  "sku": "CED-TRE-017",
   "name": "Kentucky Coffeetree 'Espresso'",
   "size": "25G",
   "common": "Kentucky Coffeetree",
@@ -8628,7 +7371,7 @@
   "photo_credit": "Photo: Jean-Pol Grandmont, CC BY 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-022",
+  "sku": "CED-TRE-018",
   "name": "Thornless Honeylocust 'Skyline'",
   "size": "25G",
   "common": "Thornless Honeylocust",
@@ -8667,7 +7410,7 @@
   "photo_credit": "Photo: Plant Image Library, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-023",
+  "sku": "CED-TRE-019",
   "name": "Black Gum",
   "size": "25G",
   "common": "Black Gum",
@@ -8706,7 +7449,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-024",
+  "sku": "CED-TRE-020",
   "name": "Bald Cypress",
   "size": "25G",
   "common": "Bald Cypress",
@@ -8745,7 +7488,7 @@
   "photo_credit": "Photo: USDA NRCS, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-025",
+  "sku": "CED-TRE-021",
   "name": "American Linden 'Redmond'",
   "size": "25G",
   "common": "American Linden",
@@ -8784,7 +7527,7 @@
   "photo_credit": "Photo: Plant Image Library, CC BY-SA 2.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-026",
+  "sku": "CED-TRE-022",
   "name": "Crabapple 'Prairifire'",
   "size": "15G",
   "common": "Crabapple",
@@ -8823,7 +7566,7 @@
   "photo_credit": "Photo: Bruce Marlin, CC BY 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-027",
+  "sku": "CED-TRE-023",
   "name": "Crabapple 'Royal Raindrops'",
   "size": "15G",
   "common": "Crabapple",
@@ -8862,7 +7605,7 @@
   "photo_credit": "Photo: Bruce Marlin, CC BY 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-028",
+  "sku": "CED-TRE-024",
   "name": "Saucer Magnolia",
   "size": "15G",
   "common": "Saucer Magnolia",
@@ -8901,7 +7644,7 @@
   "photo_credit": "Photo: Jean Tosti, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-029",
+  "sku": "CED-TRE-025",
   "name": "Star Magnolia 'Royal Star'",
   "size": "15G",
   "common": "Star Magnolia",
@@ -8940,45 +7683,7 @@
   "photo_credit": "Photo: Myrabella, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-030",
-  "name": "Japanese Tree Lilac 'Ivory Silk'",
-  "size": "15G",
-  "common": "Japanese Tree Lilac",
-  "genus": "Syringa",
-  "species": "Syringa reticulata 'Ivory Silk'",
-  "series": "",
-  "soil": "",
-  "section": "Trees",
-  "category": "Ornamental Trees",
-  "plant_group": "Ornamental Trees",
-  "item_type": "tree",
-  "tree_class": "Ornamental Trees",
-  "light": "Full Sun",
-  "height": "20-25'",
-  "width": "15-20'",
-  "color": "Ivory",
-  "drought": false,
-  "pollinator": true,
-  "deer": true,
-  "native": false,
-  "price": "$159.99",
-  "link": "",
-  "image": "",
-  "description": "Syringa reticulata 'Ivory Silk'. Mature size 20-25' tall × 15-20' wide. Ivory in early summer. Deer Resistant, Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "tree-field"
-   ],
-   "locationLabel": "Tree Field",
-   "area": "Ornamental & flowering trees",
-   "flagColor": "pink",
-   "flagId": "flag-tree-pink",
-   "topCategory": "Tree"
-  }
- },
- {
-  "sku": "CED-TRE-031",
+  "sku": "CED-TRE-026",
   "name": "Fringe Tree",
   "size": "10G",
   "common": "Fringe Tree",
@@ -9017,7 +7722,7 @@
   "photo_credit": "Photo: Eric Hunt, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-032",
+  "sku": "CED-TRE-027",
   "name": "Pawpaw",
   "size": "7G",
   "common": "Pawpaw",
@@ -9056,7 +7761,7 @@
   "photo_credit": "Photo: Scott Bauer, USDA, Public domain, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-033",
+  "sku": "CED-TRE-028",
   "name": "American Persimmon",
   "size": "7G",
   "common": "American Persimmon",
@@ -9095,83 +7800,7 @@
   "photo_credit": "Photo: Peterwchen, CC BY-SA 4.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-034",
-  "name": "Apple 'Honeycrisp'",
-  "size": "7G",
-  "common": "Apple",
-  "genus": "Malus",
-  "species": "Malus domestica 'Honeycrisp'",
-  "series": "",
-  "soil": "",
-  "section": "Trees",
-  "category": "Fruit Trees",
-  "plant_group": "Fruit Trees",
-  "item_type": "tree",
-  "tree_class": "Fruit Trees",
-  "light": "Full Sun",
-  "height": "12-15'",
-  "width": "12-15'",
-  "color": "White",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": false,
-  "price": "$69.99",
-  "link": "",
-  "image": "",
-  "description": "Malus domestica 'Honeycrisp'. Mature size 12-15' tall × 12-15' wide. White in spring. Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "house5"
-   ],
-   "locationLabel": "Hoop House 5",
-   "area": "Fruit & Edibles",
-   "flagColor": "purple",
-   "flagId": "flag-house-purple",
-   "topCategory": "Tree"
-  }
- },
- {
-  "sku": "CED-TRE-035",
-  "name": "Peach 'Reliance'",
-  "size": "7G",
-  "common": "Peach",
-  "genus": "Prunus",
-  "species": "Prunus persica 'Reliance'",
-  "series": "",
-  "soil": "",
-  "section": "Trees",
-  "category": "Fruit Trees",
-  "plant_group": "Fruit Trees",
-  "item_type": "tree",
-  "tree_class": "Fruit Trees",
-  "light": "Full Sun",
-  "height": "12-15'",
-  "width": "12-15'",
-  "color": "Pink",
-  "drought": false,
-  "pollinator": true,
-  "deer": false,
-  "native": false,
-  "price": "$69.99",
-  "link": "",
-  "image": "",
-  "description": "Prunus persica 'Reliance'. Mature size 12-15' tall × 12-15' wide. Pink in spring. Pollinator Friendly.",
-  "notes": "",
-  "place": {
-   "zoneIds": [
-    "house5"
-   ],
-   "locationLabel": "Hoop House 5",
-   "area": "Fruit & Edibles",
-   "flagColor": "purple",
-   "flagId": "flag-house-purple",
-   "topCategory": "Tree"
-  }
- },
- {
-  "sku": "CED-TRE-036",
+  "sku": "CED-TRE-029",
   "name": "Norway Spruce",
   "size": "B&B 6'",
   "common": "Norway Spruce",
@@ -9210,7 +7839,7 @@
   "photo_credit": "Photo: Ivar Leidus, CC BY-SA 3.0 ee, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-037",
+  "sku": "CED-TRE-030",
   "name": "White Fir (Concolor Fir)",
   "size": "B&B 6'",
   "common": "White Fir (Concolor Fir)",
@@ -9249,7 +7878,7 @@
   "photo_credit": "Photo: Puncsos, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-038",
+  "sku": "CED-TRE-031",
   "name": "Eastern Red Cedar 'Taylor'",
   "size": "15G",
   "common": "Eastern Red Cedar",
@@ -9288,7 +7917,7 @@
   "photo_credit": "Photo: Famartin, CC BY-SA 3.0, via Wikimedia Commons"
  },
  {
-  "sku": "CED-TRE-039",
+  "sku": "CED-TRE-032",
   "name": "Eastern White Pine",
   "size": "B&B 6'",
   "common": "Eastern White Pine",

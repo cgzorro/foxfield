@@ -18,7 +18,7 @@ window.FX_STORE = {
     { title: "Shade trees", text: "Large trees grown for shade and fall color: maples, oaks, birch, ginkgo, linden and more. Look for the brown flag in the Tree Field." },
     { title: "Ornamental trees", text: "Smaller trees, usually 15–30 feet, chosen for spring bloom or fall color: redbud, serviceberry, dogwood, crabapple, magnolia. Pink flag in the Tree Field." },
     { title: "Evergreen trees", text: "Spruce, fir, pine and upright cedars that hold color all winter. Black flag at the end of the Tree Field." },
-    { title: "Hoop houses", text: "Five covered houses on the right side of the yard: 1 Japanese maples, 2 hydrangeas, 3 roses, 4 evergreen shrubs, 5 fruit trees and edibles." },
+    { title: "Hoop houses", text: "Five covered houses on the right side of the yard: 1 Japanese maples and shade shrubs, 2 hydrangeas, 3 roses, 4 evergreen shrubs, 5 fruit trees and berries." },
     { title: "Shade House", text: "The black-covered house closest to the perennials. Hostas, ferns, coral bells and other plants for shade live here." },
     { title: "Sun requirements", text: "Full sun means about 6+ hours of direct light. Part sun or part shade means roughly 3–6 hours. Shade means bright light with little direct sun." },
     { title: "Container sizes", text: "QT and 1G are perennials; 2G–3G are larger perennials and shrubs; 5G and up are shrubs and trees. B&B means balled and burlapped, dug from the field." },
@@ -31,7 +31,7 @@ window.FX_STORE = {
     { id: "bulk-yard", title: "Bulk Yard", subtitle: "Mulch, rock & soil", shape: "rect", x: 37, y: 340, w: 126, h: 380, centerX: 100, centerY: 520 },
     { id: "perennial-yard", title: "Perennial Yard", subtitle: "Sun perennials & grasses", shape: "rect", x: 187, y: 432, w: 420, h: 236, centerX: 397, centerY: 540 },
     { id: "shade-house", title: "Shade House", subtitle: "Hostas, ferns & shade plants", shape: "pill", x: 632, y: 432, w: 330, h: 44, centerX: 797, centerY: 452 },
-    { id: "house1", title: "1", subtitle: "Japanese Maples", shape: "pill", x: 648, y: 484, w: 314, h: 42, centerX: 805, centerY: 503 },
+    { id: "house1", title: "1", subtitle: "Maples & Shade Shrubs", shape: "pill", x: 648, y: 484, w: 314, h: 42, centerX: 805, centerY: 503 },
     { id: "house2", title: "2", subtitle: "Hydrangeas", shape: "pill", x: 648, y: 532, w: 314, h: 42, centerX: 805, centerY: 551 },
     { id: "house3", title: "3", subtitle: "Roses", shape: "pill", x: 648, y: 580, w: 314, h: 42, centerX: 805, centerY: 599 },
     { id: "house4", title: "4", subtitle: "Evergreen Shrubs", shape: "pill", x: 648, y: 628, w: 314, h: 42, centerX: 805, centerY: 647 },
@@ -59,11 +59,12 @@ window.FX_STORE = {
     { name: "Shade Trees", category: "Tree", zoneIds: ["tree-field"], locationLabel: "Tree Field", area: "Shade trees", flagColor: "brown", flagId: "flag-tree-brown", aliases: ["maple", "oak", "birch", "linden"] },
     { name: "Ornamental & Flowering Trees", category: "Tree", zoneIds: ["tree-field"], locationLabel: "Tree Field", area: "Ornamental & flowering trees", flagColor: "pink", flagId: "flag-tree-pink", aliases: ["redbud", "serviceberry", "dogwood", "crabapple", "magnolia"] },
     { name: "Evergreen Trees", category: "Tree", zoneIds: ["tree-field"], locationLabel: "Tree Field", area: "Evergreen trees", flagColor: "black", flagId: "flag-tree-black", aliases: ["spruce", "pine", "fir", "conifer"] },
-    { name: "Japanese Maples", category: "Tree", zoneIds: ["house1"], locationLabel: "Hoop House 1", area: "Japanese Maples", flagColor: "purple", flagId: "flag-house-purple" },
+    { name: "Japanese Maples", category: "Tree", zoneIds: ["house1"], locationLabel: "Hoop House 1", area: "Japanese Maples & Shade Shrubs", flagColor: "purple", flagId: "flag-house-purple" },
     { name: "Hydrangeas", category: "Shrub", zoneIds: ["house2"], locationLabel: "Hoop House 2", area: "Hydrangeas", flagColor: "purple", flagId: "flag-house-purple" },
     { name: "Roses", category: "Shrub", zoneIds: ["house3"], locationLabel: "Hoop House 3", area: "Roses", flagColor: "purple", flagId: "flag-house-purple" },
+    { name: "Shade Shrubs", category: "Shrub", zoneIds: ["house1"], locationLabel: "Hoop House 1", area: "Japanese Maples & Shade Shrubs", flagColor: "purple", flagId: "flag-house-purple", aliases: ["witch hazel", "spicebush", "fothergilla"] },
     { name: "Evergreen Shrubs", category: "Shrub", zoneIds: ["house4"], locationLabel: "Hoop House 4", area: "Evergreen Shrubs", flagColor: "purple", flagId: "flag-house-purple", aliases: ["boxwood", "yew", "holly", "arborvitae", "juniper"] },
-    { name: "Fruit Trees & Edibles", category: "Tree", zoneIds: ["house5"], locationLabel: "Hoop House 5", area: "Fruit & Edibles", flagColor: "purple", flagId: "flag-house-purple", aliases: ["apple", "peach", "pawpaw", "fruit"] },
+    { name: "Fruit Trees & Berries", category: "Tree", zoneIds: ["house5"], locationLabel: "Hoop House 5", area: "Fruit & Edibles", flagColor: "purple", flagId: "flag-house-purple", aliases: ["blueberry", "raspberry", "blackberry", "pawpaw", "fruit"] },
     { name: "Flowering Shrubs", category: "Shrub", zoneIds: ["shrub-field"], locationLabel: "Shrub Field", area: "Flowering shrubs", flagColor: "orange", flagId: "flag-shrub-orange" },
     { name: "Shade Perennials", category: "Plant", zoneIds: ["shade-house"], locationLabel: "Shade House", area: "Shade perennials", flagColor: "blue", flagId: "flag-shade-blue", aliases: ["hosta", "fern", "coral bells"] },
     { name: "Sun Perennials", category: "Plant", zoneIds: ["perennial-yard"], locationLabel: "Perennial Yard", area: "Sun perennials", flagColor: "teal", flagId: "flag-per-teal" },
@@ -146,7 +147,7 @@ function finderCategoryMatch(item, category) {
   if (cat === "shade trees") return group === "shade trees" || (has("tree-field") && blob.includes("shade trees"));
   if (cat === "ornamental trees") return group === "ornamental trees" || blob.includes("ornamental & flowering");
   if (cat === "fruit trees") return group === "fruit trees" || has("house5");
-  if (cat === "japanese maples") return blob.includes("japanese maple") || has("house1");
+  if (cat === "japanese maples") return blob.includes("japanese maple");
   if (cat === "hydrangeas") return blob.includes("hydrangea") || has("house2");
   if (cat === "roses") return group === "roses" || has("house3");
   if (cat === "grasses") return group === "perennial grasses" || blob.includes("ornamental grasses");
