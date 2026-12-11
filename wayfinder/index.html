@@ -2623,6 +2623,7 @@ html[data-theme="light"] .fx-store-hero h2 .fx-s {color:#4d7a44}
 .fx-hero-buttons {display:flex;gap:10px;flex-wrap:wrap}
 .fx-hero-buttons button {padding:11px 15px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:600;cursor:pointer}
 .fx-store-hero figure {margin:0;position:relative;min-height:260px}
+.fx-store-hero .fx-hero-badge {position:absolute;top:14px;left:14px;z-index:1;padding:6px 12px;border-radius:999px;background:rgba(16,21,16,.78);color:#f3f6ec;font:600 .78rem/1.2 Inter, "Segoe UI", Arial, sans-serif;letter-spacing:.01em;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.18)}
 .fx-store-hero figure img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .fx-store-hero figcaption {position:absolute;right:12px;bottom:12px;background:rgba(10,14,10,.72);color:#eef2f6;font-size:.8rem;padding:6px 10px;border-radius:8px}
 @media (max-width: 860px){
@@ -2636,6 +2637,58 @@ html[data-theme="light"] .fx-store-hero h2 .fx-s {color:#4d7a44}
   .fx-store-hero figure {min-height:200px}
   body.fx-branded .view-tab {padding:9px 11px !important;font-size:.82rem !important}
   body.fx-branded .view-tab .tab-icon {display:none}
+}
+</style>
+<style id="fx-flag-index">
+.map-fixed-flag.flag-link { cursor: pointer; pointer-events: all; }
+.map-fixed-flag.flag-link .map-fixed-flag-inner { transition: transform .18s ease; }
+.map-fixed-flag.flag-link:hover, .map-fixed-flag.flag-link:focus-visible, .map-fixed-flag.nav-active { opacity: 1; outline: none; }
+.map-fixed-flag.flag-link:hover .map-fixed-flag-inner, .map-fixed-flag.flag-link:focus-visible .map-fixed-flag-inner, .map-fixed-flag.nav-active .map-fixed-flag-inner { transform: scale(1.22); }
+.map-fixed-flag.nav-active .map-flag-glow { opacity: .38; }
+.flag-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; scroll-margin-top: 90px; }
+.flag-nav-chip { cursor: pointer; font: inherit; font-weight: 700; gap: 8px; padding: 8px 10px 8px 12px; position: relative; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.flag-nav-chip:hover { border-color: var(--flag); transform: translateY(-1px); }
+.flag-nav-chip.open { border-color: var(--flag); background: color-mix(in srgb, var(--flag) 14%, var(--bg-soft)); }
+.flag-chip-count { font-size: .78rem; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.flag-plus { width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%; background: color-mix(in srgb, var(--flag) 22%, transparent); position: relative; }
+.flag-plus::before, .flag-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 2px; border-radius: 2px; background: var(--text); transform: translate(-50%, -50%); transition: transform .22s ease; }
+.flag-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.flag-nav-chip.open .flag-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+.flag-panel { margin-top: 12px; border: 1px solid var(--border); border-top: 4px solid var(--flag); border-radius: 16px; background: var(--bg-soft); padding: 16px 18px 14px; box-shadow: 0 10px 28px rgba(0,0,0,.16); }
+.flag-panel[hidden] { display: none !important; }
+.flag-panel.reveal { animation: fxFlagPanelIn .28s ease-out; }
+@keyframes fxFlagPanelIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.flag-panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--text); }
+.flag-panel-swatch { width: 0; height: 0; border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 22px solid var(--flag); filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); flex: 0 0 auto; }
+.flag-panel-title { display: flex; flex-direction: column; line-height: 1.2; flex: 1 1 auto; min-width: 0; }
+.flag-panel-title strong { font-size: 1.12rem; }
+.flag-panel-place { color: var(--text-muted); font-weight: 600; font-size: .92rem; }
+.flag-panel-count { margin-left: auto; color: var(--text-muted); font-size: .9rem; white-space: nowrap; }
+.flag-panel-count b { color: var(--text); font-variant-numeric: tabular-nums; }
+.flag-panel-close { background: none; border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px; font: inherit; font-weight: 700; color: var(--text); cursor: pointer; }
+.flag-panel-close:hover { border-color: var(--text-muted); }
+.flag-filter { display: block; margin: 0 0 12px; }
+.flag-filter-input { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 12px; background: var(--bg, transparent); color: var(--text); font: inherit; padding: 10px 14px; }
+.flag-filter-input:focus { outline: 2px solid color-mix(in srgb, var(--flag) 60%, transparent); outline-offset: 1px; }
+.flag-index-list { list-style: none; margin: 0 0 10px; padding: 0; columns: 3 220px; column-gap: 22px; }
+.flag-plant { break-inside: avoid; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 5px 0; border-bottom: 1px dashed color-mix(in srgb, var(--border) 70%, transparent); }
+.flag-index-item { background: none; border: 0; padding: 0; text-align: left; color: var(--text); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.flag-index-item:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.flag-sizes { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.flag-size { font: inherit; font-size: .72rem; font-weight: 700; color: var(--text-muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; cursor: pointer; }
+.flag-size:hover { border-color: var(--flag); color: var(--text); }
+.flag-index-more { font: inherit; font-weight: 700; color: var(--text); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.flag-index-more:hover { border-color: var(--flag); }
+.flag-empty-note { color: var(--text-muted); margin: 4px 0 8px; }
+html.fx-flag-index .legend-disclosure > summary { display: none; }
+@media (max-width: 760px) {
+  .flag-index-list { columns: 1; }
+  .flag-panel { padding: 14px; }
+  .flag-panel-head { flex-wrap: wrap; }
+  .flag-panel-count { margin-left: 0; order: 4; width: 100%; }
+  .flag-panel-close { margin-left: auto; }
+  .flag-nav { gap: 6px; }
+  .flag-nav-chip { padding: 6px 8px 6px 10px; font-size: .9rem; gap: 6px; }
 }
 </style>
 </head>
@@ -4059,7 +4112,162 @@ function renderDefinitions() {
       `).join("");
     }
 
+    const FX_FLAG_INDEX = !!(window.FX_STORE && FX_STORE.FLAG_INDEX);
+    const FX_FLAG_PREVIEW = 24;
+    const FX_SIZE_RE = /\s+((?:#\s?\d+)|(?:\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?\s*(?:g|gal|gallon|qt|quart|"|in|inch|'|ft|cal|mm))|(?:b&b|bb|bareroot|br))\.?$/i;
+    let fxFlagIndexCache = null;
+    function fxSplitSize(name) {
+      let base = String(name || "").trim(), sizes = [], m;
+      while ((m = base.match(FX_SIZE_RE))) { sizes.unshift(m[1].replace(/\s+/g, "")); base = base.slice(0, m.index).trim(); }
+      return { base, size: sizes.join(" ") };
+    }
+    function fxFlagIndexData() {
+      const cat = Array.isArray(state.kioskCatalogItems) ? state.kioskCatalogItems : [];
+      const items = cat.length ? cat : getFinderItems();
+      if (fxFlagIndexCache && fxFlagIndexCache.n === items.length) return fxFlagIndexCache.groups;
+      const places = (window.FX_STORE && FX_STORE.FLAG_PLACES) || {};
+      const groups = new Map(MAP_FLAG_MARKERS.map(m => [m.id, { marker: m, items: [], plants: [], place: places[m.id] || m.note || "" }]));
+      items.forEach(item => { const g = groups.get(resolveFinderFlagId(item)); if (g) g.items.push(item); });
+      const sortKey = n => n.replace(/^[^A-Za-z0-9]+/, "").toLowerCase();
+      groups.forEach(g => {
+        const byBase = new Map();
+        g.items.forEach(item => {
+          const { base, size } = fxSplitSize(item.name);
+          const key = normalizeText(base);
+          if (!byBase.has(key)) byBase.set(key, { name: base, sizes: [] });
+          byBase.get(key).sizes.push({ id: item.id, size });
+        });
+        g.plants = Array.from(byBase.values()).sort((x, y) => sortKey(x.name).localeCompare(sortKey(y.name)));
+        g.plants.forEach(p => p.sizes.sort((x, y) => (parseFloat(x.size) || 0) - (parseFloat(y.size) || 0)));
+      });
+      fxFlagIndexCache = { n: items.length, groups };
+      return groups;
+    }
+    function fxFlagPanelFor(nav) { return nav && nav.id === "kioskFlagIndex" ? document.getElementById("kioskFlagPanel") : document.getElementById("flagPanel"); }
+    function fxEnsureFlagIndexDom() {
+      document.documentElement.classList.add("fx-flag-index");
+      const dark = FLAG_COLORS.black;
+      if (dark && !document.getElementById("fx-dark-flag-outline")) {
+        const st = document.createElement("style"); st.id = "fx-dark-flag-outline";
+        st.textContent = `html[data-theme="dark"] .mini-flag[style*="--flag:${dark}"], html[data-theme="dark"] .flag-panel-swatch[style*="--flag:${dark}"] { filter: drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff); }
+html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke-width: 2; }`;
+        document.head.appendChild(st);
+      }
+      const legend = els.flagLegend;
+      if (legend && !document.getElementById("flagPanel")) {
+        legend.classList.add("flag-nav");
+        legend.insertAdjacentHTML("afterend", '<div class="flag-panel" id="flagPanel" hidden></div>');
+        const help = legend.parentElement && legend.parentElement.querySelector(".map-help");
+        if (help) help.textContent = "Tap a flag, here or on the map, to see the plants at that flag.";
+      }
+      const cap = document.getElementById("kioskMapCaption");
+      if (cap && !document.getElementById("kioskFlagIndex")) {
+        cap.insertAdjacentHTML("afterend", '<details class="legend-disclosure kiosk-flag-index" id="kioskFlagDisclosure" open><summary>Field flags</summary><div class="flag-nav" id="kioskFlagIndex"></div><div class="flag-panel" id="kioskFlagPanel" hidden></div><p class="map-help">Tap a flag, here or on the map, to see the plants at that flag.</p></details>');
+      }
+    }
+    function fxRenderFlagIndex(container) {
+      if (!container) return;
+      const groups = fxFlagIndexData();
+      container.innerHTML = MAP_FLAG_MARKERS.filter(m => groups.get(m.id).plants.length).map(m => {
+        const g = groups.get(m.id);
+        const color = FLAG_COLORS[m.color] || m.color;
+        return `<button type="button" class="flag-chip flag-nav-chip" data-flag-nav="${m.id}" aria-expanded="false" style="--flag:${color}" title="${escapeHtml(g.place)}">
+            <span class="mini-flag ${m.color === "white" ? "white" : ""}" style="--flag:${color}"></span>
+            <span class="flag-chip-name">${titleCase(m.color)}</span>
+            <span class="flag-chip-count">${g.plants.length}</span>
+            <span class="flag-plus" aria-hidden="true"></span>
+          </button>`;
+      }).join("");
+      const panel = fxFlagPanelFor(container);
+      if (panel && !panel.hidden && panel.dataset.flagId) fxShowFlagPanel(container, panel.dataset.flagId, false, false);
+    }
+    function fxFlagPlantListHtml(g, all, filter) {
+      const q = normalizeText(filter || "");
+      const matches = q ? g.plants.filter(p => normalizeText(p.name).includes(q)) : g.plants;
+      const list = (all || q) ? matches : matches.slice(0, FX_FLAG_PREVIEW);
+      const more = matches.length - list.length;
+      if (!matches.length) return `<p class="flag-empty-note">No plants at this flag match “${escapeHtml(filter)}”.</p>`;
+      return `<ul class="flag-index-list">${list.map(p => `
+          <li class="flag-plant">
+            <button type="button" class="flag-index-item" data-item-id="${escapeHtml(p.sizes[0].id)}">${escapeHtml(p.name)}</button>
+            ${p.sizes.some(sz => sz.size) ? `<span class="flag-sizes">${p.sizes.filter(sz => sz.size).map(sz => `<button type="button" class="flag-size" data-item-id="${escapeHtml(sz.id)}">${escapeHtml(sz.size)}</button>`).join("")}</span>` : ""}
+          </li>`).join("")}</ul>
+        ${more > 0 ? `<button type="button" class="flag-index-more" data-flag-id="${g.marker.id}">Show all ${matches.length} plants</button>` : ""}`;
+    }
+    function fxHighlightMapFlag(flagId) {
+      document.querySelectorAll(".map-fixed-flag.nav-active").forEach(f => f.classList.remove("nav-active"));
+      if (flagId) document.querySelectorAll(`.map-fixed-flag[data-flag-id="${flagId}"]`).forEach(f => f.classList.add("nav-active"));
+    }
+    function fxShowFlagPanel(nav, flagId, all = false, scroll = true) {
+      const panel = fxFlagPanelFor(nav);
+      const g = fxFlagIndexData().get(flagId);
+      if (!panel || !g) return;
+      const m = g.marker;
+      const color = FLAG_COLORS[m.color] || m.color;
+      const sizeCount = g.items.length;
+      panel.dataset.flagId = flagId;
+      panel.style.setProperty("--flag", color);
+      panel.innerHTML = `
+        <div class="flag-panel-head">
+          <span class="flag-panel-swatch" style="--flag:${color}"></span>
+          <div class="flag-panel-title"><strong>${titleCase(m.color)} flag</strong><span class="flag-panel-place">${escapeHtml(g.place)}</span></div>
+          <span class="flag-panel-count"><b>${g.plants.length}</b> plant${g.plants.length === 1 ? "" : "s"}${sizeCount > g.plants.length ? ` · ${sizeCount} sizes` : ""}</span>
+          <button type="button" class="flag-panel-close" aria-label="Close list">Close</button>
+        </div>
+        ${g.plants.length > 12 ? `<label class="flag-filter"><span class="sr-only">Filter plants at this flag</span><input type="search" class="flag-filter-input" placeholder="Filter ${g.plants.length} plants at this flag…" autocomplete="off"></label>` : ""}
+        <div class="flag-panel-body">${fxFlagPlantListHtml(g, all, "")}</div>`;
+      panel.hidden = false;
+      panel.classList.remove("reveal"); void panel.offsetWidth; panel.classList.add("reveal");
+      nav.querySelectorAll(".flag-nav-chip").forEach(c => { const on = c.dataset.flagNav === flagId; c.classList.toggle("open", on); c.setAttribute("aria-expanded", on ? "true" : "false"); });
+      fxHighlightMapFlag(flagId);
+      if (scroll) requestAnimationFrame(() => nav.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+    function fxCloseFlagPanel(nav) {
+      const panel = fxFlagPanelFor(nav);
+      if (panel) { panel.hidden = true; panel.dataset.flagId = ""; }
+      if (nav) nav.querySelectorAll(".flag-nav-chip").forEach(c => { c.classList.remove("open"); c.setAttribute("aria-expanded", "false"); });
+      fxHighlightMapFlag("");
+    }
+    function fxOpenFlagIndex(flagId) {
+      const inKiosk = state.view === "kiosk";
+      const nav = inKiosk ? document.getElementById("kioskFlagIndex") : els.flagLegend;
+      const disclosure = inKiosk ? document.getElementById("kioskFlagDisclosure") : document.getElementById("legendDisclosure");
+      if (!nav) return;
+      if (!nav.children.length) fxRenderFlagIndex(nav);
+      if (disclosure) disclosure.open = true;
+      fxShowFlagPanel(nav, flagId);
+    }
+    if (FX_FLAG_INDEX) {
+      document.addEventListener("input", e => {
+        if (!e.target.matches || !e.target.matches(".flag-filter-input")) return;
+        const panel = e.target.closest(".flag-panel");
+        const g = fxFlagIndexData().get(panel.dataset.flagId);
+        if (g) panel.querySelector(".flag-panel-body").innerHTML = fxFlagPlantListHtml(g, false, e.target.value);
+      });
+      document.addEventListener("click", e => {
+        const t = e.target;
+        if (!t.closest) return;
+        const flag = t.closest(".map-fixed-flag[data-flag-id]");
+        if (flag) { e.preventDefault(); e.stopPropagation(); fxOpenFlagIndex(flag.dataset.flagId); return; }
+        const chip = t.closest(".flag-nav-chip");
+        if (chip) { const nav = chip.closest(".flag-nav"); if (chip.classList.contains("open")) fxCloseFlagPanel(nav); else fxShowFlagPanel(nav, chip.dataset.flagNav); return; }
+        const close = t.closest(".flag-panel-close");
+        if (close) { const panel = close.closest(".flag-panel"); fxCloseFlagPanel(panel.previousElementSibling); return; }
+        const more = t.closest(".flag-index-more");
+        if (more) { const panel = more.closest(".flag-panel"); const g = fxFlagIndexData().get(more.dataset.flagId); const f = (panel.querySelector(".flag-filter-input") || {}).value || ""; panel.querySelector(".flag-panel-body").innerHTML = fxFlagPlantListHtml(g, true, f); return; }
+        const pick = t.closest(".flag-index-item, .flag-size");
+        if (pick) {
+          const id = pick.dataset.itemId;
+          if (state.view === "kiosk") { selectKioskItem(id); const d = document.getElementById("kioskDetailPanel"); if (d) d.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          else { selectFinderItem(id, false); if (els.locationDetails) els.locationDetails.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        }
+      }, true);
+      document.addEventListener("keydown", e => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".map-fixed-flag[data-flag-id]")) { e.preventDefault(); fxOpenFlagIndex(e.target.dataset.flagId); }
+      });
+    }
     function renderFlagLegend() {
+      if (FX_FLAG_INDEX) { fxEnsureFlagIndexDom(); fxRenderFlagIndex(els.flagLegend); fxRenderFlagIndex(document.getElementById("kioskFlagIndex")); return; }
       const orderedColors = [];
       MAP_FLAG_MARKERS.forEach(marker => {
         if (!orderedColors.includes(marker.color)) orderedColors.push(marker.color);
@@ -4153,7 +4361,7 @@ function renderDefinitions() {
         const color = FLAG_COLORS[marker.color] || marker.color || "#777";
         const isActive = selectedFlagIds.has(marker.id);
         return `
-          <g class="map-fixed-flag${isActive ? " active" : ""}" aria-hidden="true" transform="translate(${marker.x} ${marker.y})">
+          <g class="map-fixed-flag${FX_FLAG_INDEX ? " flag-link" : ""}${isActive ? " active" : ""}"${FX_FLAG_INDEX ? ` data-flag-id="${marker.id}" role="button" tabindex="0" aria-label="${titleCase(marker.color)} flag: show plants"` : ` aria-hidden="true"`} transform="translate(${marker.x} ${marker.y})">
             <circle class="map-flag-glow" cx="-12" cy="2" r="26" fill="${color}"></circle>
             <g class="map-fixed-flag-inner">
               <line class="map-flag-stick" x1="-2" y1="10" x2="-2" y2="38"></line>
@@ -4302,7 +4510,7 @@ function renderDefinitions() {
 
     function syncMobileMapUi() {
       if (window.innerWidth <= 900) {
-        if (els.legendDisclosure) els.legendDisclosure.open = false;
+        if (els.legendDisclosure) els.legendDisclosure.open = !!(window.FX_STORE && FX_STORE.FLAG_INDEX);
       } else if (els.legendDisclosure) {
         els.legendDisclosure.open = true;
       }
@@ -4794,6 +5002,7 @@ function renderDefinitions() {
           .map(r => { const c = { ...(r || {}) }; delete c.sku; delete c.price; return c; }); // public build: no SKUs or prices
         state.plants = normalizePlantsData(rows);
         state.kioskCatalogItems = buildKioskCatalogItems(state.plants);
+        if (FX_FLAG_INDEX) { fxFlagIndexCache = null; renderFlagLegend(); }
         populateFilters(state.plants);
         renderTraitChips();
         applyFilters();
@@ -5224,7 +5433,7 @@ function renderDefinitions() {
         sec.innerHTML='<div class="fx-store-hero-copy"><h2>'+H.titleHtml+'</h2><p>'+H.lead+'</p>'+
           '<form class="fx-hero-search" role="search"><input type="search" autocomplete="off" enterkeyhint="search" aria-label="Search plants" placeholder="'+(H.placeholder||"")+'"><button type="submit">Search</button></form>'+
           '<div class="fx-hero-buttons"><button type="button" data-fx="browse">'+(H.browseLabel||"Browse all plants")+'</button><button type="button" data-fx="map">Open nursery map</button></div></div>'+
-          '<figure><img src="'+H.image+'" alt="'+(H.imageAlt||"")+'"><figcaption>'+(H.caption||"")+'</figcaption></figure>';
+          '<figure><img src="'+H.image+'" alt="'+(H.imageAlt||"")+'">'+(H.badge?'<span class="fx-hero-badge">'+H.badge+'</span>':'')+'<figcaption>'+(H.caption||"")+'</figcaption></figure>';
         view.insertBefore(sec,view.firstChild);
         var fs=sec.querySelector(".fx-s");if(fs)fs.addEventListener("animationend",function(){var e=sec.querySelector(".fx-ending");if(e)e.classList.add("is-done");});
         var go=function(q){var i=document.getElementById("searchInput");if(i){i.value=q||"";i.dispatchEvent(new Event("input",{bubbles:true}));}var c=view.querySelector(".controls-wrap");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});};
