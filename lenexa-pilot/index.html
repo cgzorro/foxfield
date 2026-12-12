@@ -3159,6 +3159,22 @@ body.kiosk-mode .flag-types-list li{font-size:1rem;padding:6px 12px}
 .sheet-head .sheet-title{flex:1;min-width:0}
 @media (max-width:640px){.finder-card.has-thumb{grid-template-columns:68px minmax(0,1fr);gap:12px}.finder-thumb{width:68px;height:68px;border-radius:12px}}
 </style>
+<style id="fx-header-depth">
+/* Header depth, matching the Cedarwood mark: raised card, inner hairline, lifted logo tile */
+html body .pilot-header{position:relative;border:1px solid color-mix(in srgb,var(--border) 85%,transparent);border-bottom:1px solid color-mix(in srgb,var(--border) 85%,transparent);border-radius:22px;padding:20px 26px 26px;margin-top:14px;background:linear-gradient(180deg,#fdfcf7 0%,#f6f4ec 100%);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(30,40,25,.05),0 10px 30px rgba(30,40,25,.07)}
+@property --lash-x{syntax:"<length>";inherits:true;initial-value:120px}
+html body .pilot-header{--lash-c:163,38,44}
+html body .pilot-header::after{content:"";position:absolute;left:26px;right:26px;bottom:12px;height:1px;background:linear-gradient(90deg,rgba(var(--lash-c),.10) 0,rgba(var(--lash-c),.16) calc(var(--lash-x) - 200px),rgba(var(--lash-c),.85) var(--lash-x),rgba(var(--lash-c),.16) calc(var(--lash-x) + 200px),rgba(var(--lash-c),.06) 100%);pointer-events:none;transition:--lash-x .45s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){html body .pilot-header::after{transition:none}}
+html[data-theme="dark"] body .pilot-header{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border-color:rgba(255,255,255,.08);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px rgba(0,0,0,.35)}
+html[data-theme="dark"] body .pilot-header{--lash-c:224,138,134}
+html body .pilot-brand{padding:9px 15px;border-radius:12px;box-shadow:0 1px 2px rgba(30,40,25,.08),0 8px 22px rgba(30,40,25,.12)}
+html[data-theme="dark"] body .pilot-brand{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.45)}
+html body .pilot-brand img{width:136px}
+html body .pilot-location strong{font-size:1.45rem}
+@media (max-width:900px){html body .pilot-header{padding:16px 16px 22px;border-radius:18px}html body .pilot-header::after{left:16px;right:16px;bottom:9px}}
+@media (max-width:600px){html body .pilot-header{padding:14px 10px 20px;gap:10px}html body .pilot-header::after{left:12px;right:12px;bottom:8px}html body .pilot-brand img{height:38px;width:auto}html body .pilot-location strong{font-size:1.15rem}html body .pilot-header .view-tab{padding:11px 2px !important;font-size:.78rem !important}html body .pilot-header .theme-toggle{margin-left:0}}
+</style>
 </head>
 <body>
   <div id="finderSheet" class="finder-sheet" hidden role="dialog" aria-label="Directions">
@@ -3224,6 +3240,21 @@ body.kiosk-mode .flag-types-list li{font-size:1rem;padding:6px 12px}
         </div>
       </div>
     </header>
+<script id="fx-lash">
+(function(){
+  var h=document.querySelector(".pilot-header"); if(!h) return;
+  function place(){
+    var t=h.querySelector(".view-tab.active"); if(!t) return;
+    var hr=h.getBoundingClientRect(), tr=t.getBoundingClientRect();
+    var inset=parseFloat(getComputedStyle(h,"::after").left)||0;
+    h.style.setProperty("--lash-x", Math.round(tr.left+tr.width/2-hr.left-inset)+"px");
+  }
+  new MutationObserver(place).observe(h,{subtree:true,attributes:true,attributeFilter:["class"]});
+  window.addEventListener("resize",place);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place);
+  place(); setTimeout(place,300);
+})();
+</script>
 
     <section class="pilot-hero" aria-labelledby="pilot-title">
       <div class="pilot-hero-copy">
