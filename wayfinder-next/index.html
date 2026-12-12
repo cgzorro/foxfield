@@ -2717,7 +2717,7 @@ html.fx-flag-index .legend-disclosure > summary { display: none; }
 <style id="fx-jump-css">html.fx-branded #overviewMapBoard{scroll-margin-top:76px}html.fx-branded #kioskMapBoard{scroll-margin-top:24px}</style>
 <style id="fx-lash-css">
 @property --lash-x{syntax:"<length>";inherits:true;initial-value:120px}
-body.fx-branded .fx-bar::after{left:2px;right:2px;opacity:1;background:linear-gradient(90deg,rgba(var(--accent-rgb,224,145,63),.10) 0,rgba(var(--accent-rgb,224,145,63),.18) calc(var(--lash-x) - 200px),rgba(var(--accent-rgb,224,145,63),.9) var(--lash-x),rgba(var(--accent-rgb,224,145,63),.18) calc(var(--lash-x) + 200px),rgba(var(--accent-rgb,224,145,63),.06) 100%);transition:--lash-x .45s cubic-bezier(.2,.7,.2,1)}
+body.fx-branded .fx-bar::after{left:2px;right:2px;bottom:-1px;height:2px;opacity:1;background:linear-gradient(90deg,transparent calc(var(--lash-x) - 170px),rgba(var(--accent-rgb,224,145,63),1) var(--lash-x),transparent calc(var(--lash-x) + 170px)) no-repeat 0 0/100% 2px,linear-gradient(90deg,rgba(var(--accent-rgb,224,145,63),.16) 0,rgba(var(--accent-rgb,224,145,63),.32) var(--lash-x),rgba(var(--accent-rgb,224,145,63),.10) 100%) no-repeat 0 100%/100% 1px;transition:--lash-x .45s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){body.fx-branded .fx-bar::after{transition:none}}
 </style>
 </head>
