@@ -2719,6 +2719,26 @@ html.fx-flag-index .legend-disclosure > summary { display: none; }
 body.fx-branded .fx-bar::after{left:2px;right:2px;bottom:-1px;height:2px;opacity:1;background:linear-gradient(90deg,transparent calc(var(--lash-x) - 170px),rgba(var(--accent-rgb,224,145,63),1) var(--lash-x),transparent calc(var(--lash-x) + 170px)) no-repeat 0 0/100% 2px,linear-gradient(90deg,rgba(var(--accent-rgb,224,145,63),.16) 0,rgba(var(--accent-rgb,224,145,63),.32) var(--lash-x),rgba(var(--accent-rgb,224,145,63),.10) 100%) no-repeat 0 100%/100% 1px;transition:--lash-x .45s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){body.fx-branded .fx-bar::after{transition:none}}
 </style>
+<style id="fx-kiosk-mode-css">
+.kiosk-demo-card{position:relative}
+.kiosk-mode-btn{position:absolute;top:16px;right:16px;z-index:2;padding:9px 13px;border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--text-muted);font:700 .85rem/1 inherit;font-family:inherit;cursor:pointer}
+.kiosk-mode-btn:hover{border-color:var(--accent);color:var(--text)}
+@media (max-width:760px){.kiosk-mode-btn{display:none}}
+.kiosk-bar{position:fixed;bottom:18px;right:18px;z-index:9600;display:flex;gap:10px;align-items:center}
+.kiosk-bar[hidden]{display:none}
+.kiosk-start-over{min-height:56px;padding:0 26px;border:1px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--bg,#111);font:800 1.15rem/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.kiosk-exit{min-height:40px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg-elev);color:var(--text-muted);font:600 .8rem/1 inherit;font-family:inherit;cursor:pointer;opacity:.75}
+body.kiosk-mode .fx-bar .view-tabs-shell,body.kiosk-mode .fx-bar .view-tabs,body.kiosk-mode .fx-bar .lang-toggle,body.kiosk-mode .fx-bar .theme-toggle,body.kiosk-mode .fx-bar [data-lang-switch],
+body.kiosk-mode .fx-store-hero,body.kiosk-mode .site-footer,body.kiosk-mode .fx-contact,body.kiosk-mode #fxListFab,body.kiosk-mode .kiosk-mode-btn{display:none !important}
+body.kiosk-mode #kioskActions{flex-wrap:wrap;overflow:visible}
+body.kiosk-mode #kioskView .kiosk-btn{min-height:60px;padding:14px 24px;font-size:1.2rem}
+body.kiosk-mode #kioskSearch{min-height:68px;font-size:1.4rem}
+body.kiosk-mode #kioskView .kiosk-card h3{font-size:1.3rem}
+body.kiosk-mode #kioskView .kiosk-demo-card p,body.kiosk-mode #kioskView .demo-step span{font-size:1.08rem}
+body.kiosk-mode #kioskView .flag-nav-chip{min-height:48px;font-size:1rem}
+body.kiosk-mode #kioskView .flag-index-item{font-size:1.08rem;padding:4px 0}
+body.kiosk-mode main,body.kiosk-mode #kioskView{padding-bottom:96px}
+</style>
 </head>
 <body>
   <div class="container">
@@ -5135,6 +5155,7 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
         state.kioskCatalogItems = buildKioskCatalogItems(state.plants);
         if (FX_FLAG_INDEX) { fxFlagIndexCache = null; renderFlagLegend(); }
         setTimeout(fxAfterPlantsLoaded, 60);
+        if (window.fxKioskModeInit && !window.fxKioskModeReady) { window.fxKioskModeReady = true; window.fxKioskModeInit({ show: () => showView("kiosk"), reset: () => { els.kioskSearch.value = ""; state.kioskTrait = ""; state.selectedKioskId = ""; renderKioskActions(); applyKioskFilters(); try { renderKioskDetail(null); renderKioskMap(null); } catch (e) {} } }); }
         populateFilters(state.plants);
         renderTraitChips();
         applyFilters();
@@ -5705,6 +5726,30 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
   window.addEventListener("resize",place);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place);
   place(); setTimeout(place,300);
+})();
+</script>
+<script id="fx-kiosk-mode">
+(function(){
+  if(!(window.FX_STORE && FX_STORE.KIOSK_MODE)) return;
+  var ES=function(){try{return localStorage.getItem("wayfinder-lang")==="es";}catch(e){return false;}};
+  var bar=document.createElement("div"); bar.id="kioskBar"; bar.className="kiosk-bar"; bar.hidden=true;
+  bar.innerHTML='<button type="button" id="kioskStartOver" class="kiosk-start-over">Start over</button><button type="button" id="kioskExit" class="kiosk-exit" aria-label="Exit kiosk mode">Exit</button>';
+  document.body.appendChild(bar);
+  var card=document.querySelector("#kioskView .kiosk-demo-card");
+  if(card && !document.getElementById("kioskModeBtn")){ var b=document.createElement("button"); b.type="button"; b.className="kiosk-mode-btn"; b.id="kioskModeBtn"; b.textContent="Full-screen kiosk mode"; card.appendChild(b); }
+  window.fxKioskModeInit=function(api){
+    var IDLE_MS=(FX_STORE.KIOSK_IDLE_SECONDS||60)*1000, idleTimer=null;
+    function reset(){ api.reset(); var ov=document.getElementById("fxListOverlay"); if(ov) ov.classList.remove("open"); window.scrollTo({top:0,behavior:"smooth"}); }
+    function arm(){ clearTimeout(idleTimer); if(!document.body.classList.contains("kiosk-mode")) return; idleTimer=setTimeout(function(){ reset(); if(typeof window.fxTrack==="function") window.fxTrack("kiosk_idle_reset",{}); }, IDLE_MS); }
+    function enter(full){ api.show(); document.body.classList.add("kiosk-mode"); bar.hidden=false; if(full && document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); } reset(); arm(); if(typeof window.fxTrack==="function") window.fxTrack("kiosk_session",{mode:"kiosk"}); }
+    function exit(){ document.body.classList.remove("kiosk-mode"); bar.hidden=true; clearTimeout(idleTimer); if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){}); }
+    ["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){ window.addEventListener(ev,arm,{passive:true}); });
+    var mb=document.getElementById("kioskModeBtn"); if(mb) mb.addEventListener("click",function(){ enter(true); });
+    document.getElementById("kioskStartOver").addEventListener("click",function(){ reset(); arm(); });
+    document.getElementById("kioskExit").addEventListener("click",exit);
+    window.fxEnterKiosk=enter; window.fxResetKiosk=reset;
+    try{ var k=(new URLSearchParams(location.search).get("kiosk")||"").toLowerCase(); if(["1","front","back","true"].indexOf(k)>=0 || location.hash==="#kiosk") enter(false); }catch(e){}
+  };
 })();
 </script>
 </body>
