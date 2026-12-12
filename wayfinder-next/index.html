@@ -5753,10 +5753,10 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
   };
 })();
 </script>
-<style id="fx-helper-css">.fxh-entry{display:inline-flex;align-items:center;gap:8px;margin:12px 0 2px;padding:9px 14px 9px 11px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 60%,transparent);background:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 9%,transparent);color:var(--text,#eef4ff);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
-.fxh-entry:hover{background:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 18%,transparent);border-style:solid}
+<style id="fx-helper-css">.fxh-entry{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:4px 2px;border:0;background:none;color:var(--text-muted,#b7c4da);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
+.fxh-entry:hover{color:var(--text,#fff);text-decoration-color:currentColor}
 .fxh-entry:active{transform:scale(.98)}
-.fxh-entry svg{width:19px;height:19px;color:var(--fxh-accent,var(--accent,#7bd05f));flex:none}
+.fxh-entry svg{width:17px;height:17px;color:var(--fxh-accent,var(--accent,#7bd05f));flex:none}
 .fxh-dymbox{margin-top:10px;font-weight:600}
 .fxh-dym{font:inherit;font-weight:700;color:var(--fxh-accent,var(--accent,#7bd05f));background:none;border:0;border-bottom:2px solid currentColor;padding:0 1px;margin:0 3px;cursor:pointer}
 html.fxh-lock,html.fxh-lock body{overflow:hidden}
@@ -5820,13 +5820,36 @@ html.fxh-lock,html.fxh-lock body{overflow:hidden}
 body.kiosk-mode .fxh-opt{min-height:84px}
 body.kiosk-mode .fxh-opt b{font-size:1.15rem}
 @media (prefers-reduced-motion:reduce){.fxh-scrim,.fxh-sheet{animation:none}}
-.fxh-body .fxh-actions{position:sticky;bottom:-24px;margin:18px -22px -24px;padding:14px 22px 18px;background:linear-gradient(to top,var(--card-bg,#1d211a) 70%,transparent)}
-@media (max-width:640px){.fxh-body .fxh-actions{margin:14px -14px -22px;padding:12px 14px 16px;bottom:-22px}.fxh-go{width:100%}}
 .fxh-pet{align-self:flex-start;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:2px}
 .fxh-pet.ok{background:rgba(63,163,91,.18);color:#3d9a57}
 .fxh-pet.bad{background:rgba(214,120,40,.18);color:#d0702a}
 .fxh-foot a{color:inherit;text-decoration:underline}
 #fxHelper .fxh-q:focus,#fxHelper .fxh-q:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+
+.fxh-ttl{font-size:1.15rem}
+.fxh-lead{margin:0 0 14px;color:var(--text-muted,#b7c4da)}
+.fxh-row{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;margin-bottom:12px}
+.fxh-lab{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted,#b7c4da);padding-top:9px}
+.fxh-chips{display:flex;flex-wrap:wrap;gap:7px}
+.fxh-chip{font:inherit;font-size:.92rem;font-weight:600;padding:7px 13px;border-radius:999px;border:1.5px solid var(--border,#3a3f33);background:transparent;color:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.fxh-chip:hover{border-color:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 70%,transparent)}
+.fxh-chip.on{border-color:var(--fxh-accent,var(--accent,#7bd05f));background:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 18%,transparent)}
+.fxh-door .fxh-note{grid-column:2;margin:4px 0 0;padding:8px 12px;font-size:.9rem}
+.fxh-out{margin-top:6px;padding-top:14px;border-top:1px solid var(--border,#3a3f33)}
+.fxh-empty{margin:6px 0 4px;color:var(--text-muted,#b7c4da);text-align:center;padding:18px 0}
+.fxh-res{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.fxh-res .fxh-q{font-size:1.15rem;margin-bottom:6px}
+.fxh-res .fxh-restart{padding:5px 12px;font-size:.85rem}
+.fxh-tip{margin:0 0 12px;font-size:.92rem}
+.fxh-morebar{display:flex;justify-content:center;margin-top:14px}
+.fxh-fine{margin:16px 0 0;font-size:.78rem;color:var(--text-muted,#b7c4da)}
+.fxh-fine a{color:inherit;text-decoration:underline}
+.fxh-nudge{margin-top:10px;font-weight:600}
+.fxh-card{padding:8px}
+.fxh-ph{width:72px;height:72px}
+.fxh-sheet{max-height:min(86vh,860px)}
+@media (max-width:640px){.fxh-row{grid-template-columns:1fr;gap:6px}.fxh-lab{padding-top:0}.fxh-door .fxh-note{grid-column:1}}
+.fxh-top .fxh-x{margin-left:auto}
 </style>
 <script id="fx-helper">window.FX_HELPER=(window.FX_STORE&&FX_STORE.PLANT_HELPER_CONFIG)||{};window.FX_HELPER_GROUPS=[["bee balm","monarda","bergamot"],["butterfly weed","asclepias tuberosa","butterfly milkweed"],["swamp milkweed","asclepias incarnata"],["milkweed","asclepias"],["coneflower","echinacea"],["black-eyed susan","black eyed susan","rudbeckia"],["catmint","nepeta"],["salvia","meadow sage"],["russian sage","perovskia"],["coral bells","heuchera"],["foamy bells","heucherella"],["foamflower","tiarella"],["hosta","plantain lily","funkia"],["daylily","day lily","hemerocallis"],["astilbe","false spirea"],["bleeding heart","dicentra","lamprocapnos"],["coreopsis","tickseed"],["blanket flower","gaillardia"],["yarrow","achillea"],["sedum","stonecrop","hylotelephium"],["hens and chicks","hens and chickens","sempervivum"],["garden phlox","tall phlox","phlox paniculata"],["creeping phlox","moss phlox","phlox subulata"],["lavender","lavandula"],["peony","peonies","paeonia"],["siberian iris","iris sibirica"],["bearded iris","iris germanica"],["hellebore","helleborus","lenten rose"],["lungwort","pulmonaria"],["brunnera","siberian bugloss"],["japanese painted fern","athyrium"],["ostrich fern","matteuccia"],["columbine","aquilegia"],["delphinium","larkspur"],["foxglove","digitalis"],["hollyhock","alcea"],["lily","lilium"],["shasta daisy","leucanthemum"],["aster","symphyotrichum"],["goldenrod","solidago"],["joe pye weed","joe-pye weed","eutrochium","eupatorium"],["blazing star","liatris","gayfeather"],["false indigo","wild indigo","baptisia"],["beardtongue","penstemon"],["speedwell","veronica"],["anise hyssop","hummingbird mint","agastache"],["mountain mint","pycnanthemum"],["lambs ear","lamb's ear","stachys"],["bugleweed","ajuga"],["creeping jenny","lysimachia"],["sweet woodruff","galium"],["pachysandra","japanese spurge"],["periwinkle","vinca","myrtle"],["lily of the valley","convallaria"],["solomons seal","solomon's seal","polygonatum"],["leopard plant","ligularia"],["ornamental onion","allium"],["false sunflower","heliopsis"],["sneezeweed","helenium"],["pincushion flower","scabiosa"],["globe thistle","echinops"],["sea holly","eryngium"],["red hot poker","torch lily","kniphofia"],["hardy geranium","cranesbill","geranium"],["pinks","dianthus"],["candytuft","iberis"],["basket of gold","aurinia"],["toad lily","tricyrtis"],["japanese anemone","windflower","anemone"],["turtlehead","chelone"],["cardinal flower","lobelia"],["obedient plant","physostegia"],["spiderwort","tradescantia"],["ironweed","vernonia"],["prairie smoke","geum"],["poppy","papaver"],["balloon flower","platycodon"],["bellflower","campanula"],["jacobs ladder","jacob's ladder","polemonium"],["barrenwort","epimedium"],["wild ginger","asarum"],["virginia bluebells","mertensia"],["meadow rue","thalictrum"],["goatsbeard","aruncus"],["hardy hibiscus","rose mallow","hibiscus moscheutos"],["clematis","leather flower"],["pasque flower","pulsatilla"],["primrose","primula"],["sundrops","evening primrose","oenothera"],["blue star","amsonia"],["golden alexanders","zizia"],["wild petunia","ruellia"],["deadnettle","lamium"],["thrift","sea pink","armeria"],["rock cress","arabis","aubrieta"],["ice plant","delosperma"],["gaura","wand flower","oenothera lindheimeri"],["foxtail lily","eremurus"],["japanese forest grass","hakone grass","hakonechloa"],["switchgrass","switch grass","panicum"],["little bluestem","schizachyrium"],["big bluestem","andropogon"],["feather reed grass","calamagrostis","karl foerster"],["fountain grass","pennisetum"],["maiden grass","zebra grass","miscanthus"],["blue fescue","festuca"],["prairie dropseed","sporobolus"],["sedge","carex"],["blue oat grass","helictotrichon"],["northern sea oats","chasmanthium"],["smooth hydrangea","hydrangea arborescens","annabelle","incrediball"],["panicle hydrangea","hydrangea paniculata","limelight"],["bigleaf hydrangea","hydrangea macrophylla","endless summer","mophead"],["oakleaf hydrangea","hydrangea quercifolia"],["boxwood","buxus"],["yew","taxus"],["arborvitae","thuja"],["juniper","juniperus"],["holly","ilex"],["ninebark","physocarpus"],["spirea","spiraea"],["lilac","syringa"],["viburnum","arrowwood","snowball bush"],["butterfly bush","buddleia","buddleja"],["rose of sharon","althea","hibiscus syriacus"],["burning bush","euonymus"],["barberry","berberis"],["potentilla","cinquefoil"],["smokebush","smoke bush","smoke tree","cotinus"],["summersweet","clethra"],["sumac","rhus"],["elderberry","sambucus"],["chokeberry","aronia"],["coralberry","symphoricarpos"],["beautyberry","callicarpa"],["witch hazel","witchhazel","hamamelis"],["rhododendron","azalea"],["knock out rose","knockout","knock out"],["drift rose","drift roses"],["dwarf korean lilac","miss kim"],["forsythia","golden bells"],["weigela"],["sweetspire","itea"],["bush honeysuckle","diervilla"],["fothergilla","witch alder"],["mockorange","mock orange","philadelphus"],["deutzia"],["privet","ligustrum"],["cotoneaster"],["yucca","adams needle"],["spruce","picea"],["pine","pinus"],["fir","abies"],["hemlock","tsuga"],["dogwood","cornus"],["redbud","cercis"],["serviceberry","juneberry","amelanchier"],["japanese maple","acer palmatum"],["maple","acer"],["oak","quercus"],["river birch","betula nigra"],["birch","betula"],["crabapple","crab apple","malus"],["magnolia"],["ginkgo","maidenhair tree"],["linden","basswood","tilia"],["honeylocust","honey locust","gleditsia"],["sweetgum","sweet gum","liquidambar"],["tulip tree","tulip poplar","liriodendron"],["bald cypress","taxodium"],["black gum","tupelo","nyssa"],["hackberry","celtis"],["kentucky coffeetree","coffee tree","gymnocladus"],["elm","ulmus"],["hornbeam","carpinus"],["japanese tree lilac","tree lilac","syringa reticulata"],["flowering cherry","cherry","prunus"],["ornamental pear","pear","pyrus"],["hawthorn","crataegus"],["buckeye","horse chestnut","aesculus"],["sycamore","plane tree","platanus"],["willow","salix"],["aspen","poplar","populus"],["larch","tamarack","larix"],["cedar","juniperus virginiana","cedrus"],["false cypress","chamaecyparis"],["dawn redwood","metasequoia"],["persimmon","diospyros"],["pawpaw","asimina"]];window.FX_HELPER_ASPCA={"ilex":{"d":{"T":["opaca","aquifolium"],"N":[]},"c":{"T":["opaca","aquifolium"],"N":[]}},"taxus":{"d":{"T":["canadensus","baccata","*","brevifolia"],"N":[]},"c":{"T":["canadensus","baccata","*","brevifolia"],"N":[]}},"aralia":{"d":{"T":["spinosa"],"N":[]},"c":{"T":["spinosa"],"N":[]}},"malus":{"d":{"T":["sylvestrus"],"N":[]},"c":{"T":["sylvestrus"],"N":[]}},"prunus":{"d":{"T":["armeniaca","serotina","*","virginiana","persica","domestica","avium"],"N":[]},"c":{"T":["armeniaca","serotina","*","virginiana","persica","domestica","avium"],"N":[]}},"rhododendron":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"begonia":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"buxus":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"hedera":{"d":{"T":["helix"],"N":[]},"c":{"T":["helix"],"N":[]}},"aesculus":{"d":{"T":["*","glabra"],"N":[]},"c":{"T":["*","glabra"],"N":[]}},"euonymus":{"d":{"T":["atropurpurea","occidentalis"],"N":[]},"c":{"T":["atropurpurea","occidentalis"],"N":[]}},"iris":{"d":{"T":["spuria","*"],"N":[]},"c":{"T":["spuria","*"],"N":[]}},"lobelia":{"d":{"T":["cardinalis"],"N":[]},"c":{"T":["cardinalis"],"N":[]}},"dianthus":{"d":{"T":["caryophyllus","*"],"N":[]},"c":{"T":["caryophyllus","*"],"N":[]}},"allium":{"d":{"T":["schoenoprasum","sativum","ampeloprasum","cepa"],"N":[]},"c":{"T":["schoenoprasum","sativum","ampeloprasum","cepa"],"N":[]}},"helleborus":{"d":{"T":["niger"],"N":[]},"c":{"T":["niger"],"N":[]}},"clematis":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"ligustrum":{"d":{"T":["vulgare","japonicum"],"N":[]},"c":{"T":["vulgare","japonicum"],"N":[]}},"achillea":{"d":{"T":["millefolium"],"N":[]},"c":{"T":["millefolium"],"N":[]}},"digitalis":{"d":{"T":["purpurea"],"N":[]},"c":{"T":["purpurea"],"N":[]}},"hydrangea":{"d":{"T":["arborescens"],"N":[]},"c":{"T":["arborescens"],"N":[]}},"hosta":{"d":{"T":["plantaginea"],"N":[]},"c":{"T":["plantaginea"],"N":[]}},"tradescantia":{"d":{"T":["fluminensis","multiflora"],"N":[]},"c":{"T":["fluminensis","multiflora"],"N":[]}},"hypericum":{"d":{"T":["perforatum"],"N":[]},"c":{"T":["perforatum"],"N":[]}},"delphinium":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"convallaria":{"d":{"T":["majalis"],"N":[]},"c":{"T":["majalis"],"N":[]}},"asclepias":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"vinca":{"d":{"T":["rosea"],"N":[]},"c":{"T":["rosea"],"N":[]}},"primula":{"d":{"T":["vulgaris"],"N":[]},"c":{"T":["vulgaris"],"N":[]}},"artemisia":{"d":{"T":["dracunculus"],"N":[]},"c":{"T":["dracunculus"],"N":[]}},"yucca":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"pieris":{"d":{"T":[],"N":[]},"c":{"T":["japonica"],"N":[]}},"kalmia":{"d":{"T":[],"N":[]},"c":{"T":["poliifolia","augustifolia","latifolia"],"N":[]}},"nandina":{"d":{"T":[],"N":[]},"c":{"T":["domestica"],"N":[]}},"wisteria":{"d":{"T":[],"N":[]},"c":{"T":["*"],"N":[]}},"robinia":{"d":{"T":[],"N":[]},"c":{"T":["*"],"N":[]}},"nepeta":{"d":{"T":[],"N":[]},"c":{"T":["cataria"],"N":[]}},"lilium":{"d":{"T":[],"N":["longiflorum","speciosum","*","umbellatum","orientalis","tigrinum"]},"c":{"T":["asiatica","longiflorum","speciosum","*","umbellatum","orientalis","tigrinum"],"N":[]}},"hemerocallis":{"d":{"T":[],"N":["*","graminea"]},"c":{"T":["*","graminea"],"N":[]}},"heuchera":{"d":{"T":[],"N":["sanguinea"]},"c":{"T":[],"N":["sanguinea"]}},"acer":{"d":{"T":[],"N":["ginnala","rubrum"]},"c":{"T":[],"N":["ginnala"]}},"gypsophila":{"d":{"T":[],"N":["elegans"]},"c":{"T":[],"N":["elegans"]}},"viburnum":{"d":{"T":[],"N":["lentago"]},"c":{"T":[],"N":["lentago"]}},"crataegus":{"d":{"T":[],"N":["douglasii","laevigata","*"]},"c":{"T":[],"N":["douglasii","laevigata","*"]}},"pinus":{"d":{"T":[],"N":["ponderosa"]},"c":{"T":[],"N":["ponderosa"]}},"sedum":{"d":{"T":[],"N":["morganianum","weinbergii","album"]},"c":{"T":[],"N":["morganianum","weinbergii","album"]}},"tsuga":{"d":{"T":[],"N":["canadensis","caroliniana","*"]},"c":{"T":[],"N":["canadensis","caroliniana","*"]}},"ceratostigma":{"d":{"T":[],"N":["willmottianum","larpentiae"]},"c":{"T":[],"N":["willmottianum"]}},"polystichum":{"d":{"T":[],"N":["acrostichoides"]},"c":{"T":[],"N":["acrostichoides"]}},"potentilla":{"d":{"T":[],"N":["*"]},"c":{"T":[],"N":["*"]}},"coreopsis":{"d":{"T":[],"N":["*","californica"]},"c":{"T":[],"N":["*"]}},"rubus":{"d":{"T":[],"N":["pedatus"]},"c":{"T":[],"N":["pedatus"]}},"echinops":{"d":{"T":[],"N":["*"]},"c":{"T":[],"N":["*"]}},"hibiscus":{"d":{"T":[],"N":["syriacus"]},"c":{"T":[],"N":["syriacus"]}},"alcea":{"d":{"T":[],"N":["rosea"]},"c":{"T":[],"N":["rosea"]}},"gleditsia":{"d":{"T":[],"N":["triacanthos"]},"c":{"T":[],"N":["triacanthos"]}},"tilia":{"d":{"T":[],"N":["americana"]},"c":{"T":[],"N":[]}},"magnolia":{"d":{"T":[],"N":["stellata"]},"c":{"T":[],"N":[]}},"phlox":{"d":{"T":[],"N":["subulata"]},"c":{"T":[],"N":[]}},"salix":{"d":{"T":[],"N":["purpurea"]},"c":{"T":[],"N":[]}},"rosa":{"d":{"T":[],"N":["*"]},"c":{"T":[],"N":[]}},"salvia":{"d":{"T":[],"N":["officinalis","coccinea"]},"c":{"T":[],"N":[]}},"deutzia":{"d":{"T":[],"N":["gracilis"]},"c":{"T":[],"N":[]}},"helianthus":{"d":{"T":[],"N":["angustifolius"]},"c":{"T":[],"N":[]}},"kniphofia":{"d":{"T":[],"N":["*"]},"c":{"T":[],"N":[]}},"liriodendron":{"d":{"T":[],"N":["tulipifera"]},"c":{"T":[],"N":[]}}};
 /* Foxfield Plant Helper: smarter search + guided picker. Reads only the store's own catalog fields. */
@@ -5847,9 +5870,12 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
   /* ---------- words ---------- */
   var TXT = {
     en: {
-      entry: "Not sure what you need? Ask the Plant Helper",
-      heroBtn: "Help me pick",
-      title: "Plant Helper",
+      entry: "Plant Advisor",
+      title: "Plant Advisor",
+      lead: "Tap whatever matters. Skip the rest.",
+      rWhat: "Looking for", rSun: "Sun", rMust: "Must-haves", notSure: "Not sure?",
+      doorQ: "Your front door faces", idle: "Pick anything above and plants show up here.",
+      clear: "Clear", nudge: "Not finding it by name?",
       close: "Close", back: "Back", startOver: "Start over", showMe: "Show me plants", more: "Show more",
       q1: "What are we planting?", s1: "Pick one. You can always come back for the rest.",
       t_perennials: ["Perennials & flowers", "They come back every year"],
@@ -5868,18 +5894,18 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
       p_open: ["Out in the open", "A bed out in the yard"],
       q3: "How much sun does it really get?", s3: "Count the hours, not the vibes. Everybody thinks their yard is full sun.",
       l_sun: ["Full sun", "6 or more hours"],
-      l_part: ["Part sun, part shade", "3 to 6 hours; morning sun counts"],
-      l_shade: ["Mostly shade", "Under 3 hours"],
+      l_part: ["Part sun", "3 to 6 hours; morning sun counts"],
+      l_shade: ["Shade", "Under 3 hours"],
       l_door: ["Not sure", "Tell me which way your front door faces"],
       q3b: "Which way does your front door face?", s3b: "Stand at the front door and look out. Your phone's compass works, or remember the sun comes up in the east.",
       d_N: "North", d_E: "East", d_S: "South", d_W: "West",
       q4: "Anything it has to put up with or pull off?", s4: "Pick as many as you like, or none.",
       x_pollinator: ["Bees & butterflies", "Pollinator friendly"],
-      x_deer: ["Deer leave it alone", "Deer resistant"],
-      x_drought: ["Gets by on little water", "Drought tolerant"],
-      x_wet: ["Doesn't mind wet feet", "Wet tolerant"],
-      x_birds: ["Brings in the birds", "Attracts birds"],
-      x_pets: ["Safe around pets", "On the ASPCA non-toxic list"],
+      x_deer: ["Deer resistant", "Deer resistant"],
+      x_drought: ["Low water", "Drought tolerant"],
+      x_wet: ["Wet spots", "Wet tolerant"],
+      x_birds: ["Birds", "Attracts birds"],
+      x_pets: ["Pet-friendly", "On the ASPCA non-toxic list"],
       x_none: ["Nothing special", "Just make it look good"],
       door: {
         "front-N": "North-facing front: that bed lives in the house's shadow. Shade plants it is.",
@@ -5916,9 +5942,12 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
       orTry: "Try"
     },
     es: {
-      entry: "¿No sabe qué necesita? Pregúntele al Asistente de Plantas",
-      heroBtn: "Ayúdeme a elegir",
-      title: "Asistente de Plantas",
+      entry: "Asesor de Plantas",
+      title: "Asesor de Plantas",
+      lead: "Toque lo que le importe. Omita lo demás.",
+      rWhat: "Busco", rSun: "Sol", rMust: "Indispensable", notSure: "¿No sabe?",
+      doorQ: "Su puerta principal mira al", idle: "Elija cualquier opción y aquí aparecen plantas.",
+      clear: "Borrar", nudge: "¿No lo encuentra por nombre?",
       close: "Cerrar", back: "Atrás", startOver: "Empezar de nuevo", showMe: "Ver plantas", more: "Ver más",
       q1: "¿Qué vamos a plantar?", s1: "Elija una. Siempre puede volver por lo demás.",
       t_perennials: ["Perennes y flores", "Regresan cada año"],
@@ -5937,18 +5966,18 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
       p_open: ["Al descubierto", "Una cama en medio del jardín"],
       q3: "¿Cuánto sol le da de verdad?", s3: "Cuente las horas. Todos creen que su jardín es de pleno sol.",
       l_sun: ["Pleno sol", "6 horas o más"],
-      l_part: ["Sol parcial, sombra parcial", "De 3 a 6 horas; el sol de la mañana cuenta"],
-      l_shade: ["Mayormente sombra", "Menos de 3 horas"],
+      l_part: ["Sol parcial", "De 3 a 6 horas; el sol de la mañana cuenta"],
+      l_shade: ["Sombra", "Menos de 3 horas"],
       l_door: ["No estoy seguro", "Dígame hacia dónde mira su puerta principal"],
       q3b: "¿Hacia dónde mira su puerta principal?", s3b: "Párese en la puerta y mire hacia afuera. La brújula del teléfono sirve, o recuerde que el sol sale por el este.",
       d_N: "Norte", d_E: "Este", d_S: "Sur", d_W: "Oeste",
       q4: "¿Algo que tenga que aguantar o lograr?", s4: "Elija las que quiera, o ninguna.",
       x_pollinator: ["Abejas y mariposas", "Amigable con polinizadores"],
-      x_deer: ["Que los venados no la coman", "Resistente a venados"],
-      x_drought: ["Que necesite poca agua", "Tolerante a sequía"],
-      x_wet: ["Que aguante suelo húmedo", "Tolerante a humedad"],
-      x_birds: ["Que atraiga pájaros", "Atrae aves"],
-      x_pets: ["Segura para mascotas", "En la lista no tóxica de la ASPCA"],
+      x_deer: ["Resistente a venados", "Resistente a venados"],
+      x_drought: ["Poca agua", "Tolerante a sequía"],
+      x_wet: ["Suelo húmedo", "Tolerante a humedad"],
+      x_birds: ["Aves", "Atrae aves"],
+      x_pets: ["Apta para mascotas", "En la lista no tóxica de la ASPCA"],
       x_none: ["Nada en especial", "Solo que se vea bien"],
       door: {
         "front-N": "Frente al norte: esa cama vive a la sombra de la casa. Plantas de sombra.",
@@ -6128,7 +6157,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
       var orig = g(d[0]); if (typeof orig !== "function" || orig.__fx) return;
       var w = function () {
         var r = orig.apply(this, arguments);
-        try { var inp = document.getElementById(d[2]), st = g("state"), q = inp ? inp.value.trim() : ""; if (q.length >= 3 && !d[3](st)) suggest(q, d[1]); } catch (e) {}
+        try { var inp = document.getElementById(d[2]), st = g("state"), q = inp ? inp.value.trim() : ""; if (q.length >= 3 && !d[3](st)) { suggest(q, d[1]); emptyNudge(d[1]); } } catch (e) {}
         return r;
       };
       w.__fx = 1; window[d[0]] = w;
@@ -6254,110 +6283,80 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
     return { list: out, full: state === "full", state: state, must: must, looseLight: looseLight };
   }
 
-  /* ---------- UI ---------- */
-  var root, ans = {}, step = 0, shown = 12, lastResult = null;
-  var STEPS = ["type", "spot", "light", "door", "musts", "results"];
-  function opt(key, val, label, sub, sel, multi) {
-    return '<button type="button" class="fxh-opt' + (sel ? " on" : "") + '" data-k="' + key + '" data-v="' + val + '"' + (multi ? ' aria-pressed="' + (sel ? "true" : "false") + '"' : "") + '><b>' + esc(label) + "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "") + "</button>";
+  /* ---------- UI: one screen, everything optional ---------- */
+  var root, ans = { musts: [] }, shown = 12, lastFocus = null, tmr = null, plantByName = null;
+  function imgFor(it) {
+    if (it.img || it.image) return it.img || it.image;
+    if (!plantByName) { plantByName = {}; try { (g("state").plants || []).forEach(function (p) { plantByName[norm(splitBase(p.name))] = p; if (p.sku) plantByName["#" + p.sku] = p; }); } catch (e) {} }
+    var p = (it.sku && plantByName["#" + it.sku]) || plantByName[norm(splitBase(it.name))];
+    if (!p) return "";
+    var f = g("imageFor"); try { return (typeof f === "function" ? f(p) : "") || p.image || p.img || ""; } catch (e) { return p.image || ""; }
   }
-  function pair(k) { return T(k) || ["", ""]; }
+  function chip(k, v, label, on) { return '<button type="button" class="fxh-chip' + (on ? " on" : "") + '" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>"; }
   function build() {
     root = document.createElement("div");
     root.id = "fxHelper"; root.className = "fxh"; root.hidden = true; root.setAttribute("data-no-i18n", "");
-    root.innerHTML = '<div class="fxh-scrim" data-close></div><div class="fxh-sheet" role="dialog" aria-modal="true" aria-labelledby="fxhTitle"><div class="fxh-top"><button type="button" class="fxh-back" aria-label="Back">&#8592;</button><div class="fxh-ttl" id="fxhTitle"></div><div class="fxh-dots"></div><button type="button" class="fxh-x" data-close aria-label="Close">&#215;</button></div><div class="fxh-body"></div></div>';
+    root.innerHTML = '<div class="fxh-scrim" data-close></div><div class="fxh-sheet" role="dialog" aria-modal="true" aria-labelledby="fxhTitle"><div class="fxh-top"><div class="fxh-ttl" id="fxhTitle"></div><button type="button" class="fxh-x" data-close aria-label="Close">&#215;</button></div><div class="fxh-body"><div class="fxh-pick"></div><div class="fxh-out" aria-live="polite"></div></div></div>';
     document.body.appendChild(root);
     root.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-close]"); if (t) { close(); return; }
-      if (e.target.closest(".fxh-back")) { goBack(); return; }
-      var o = e.target.closest(".fxh-opt"); if (o) { choose(o.getAttribute("data-k"), o.getAttribute("data-v"), o); return; }
-      if (e.target.closest(".fxh-go")) { step = STEPS.indexOf("results"); render(); return; }
-      if (e.target.closest(".fxh-more")) { shown += 12; render(); return; }
-      if (e.target.closest(".fxh-restart")) { ans = {}; step = 0; render(); return; }
-      var c = e.target.closest(".fxh-card"); if (c) { goTo(c.getAttribute("data-id")); }
+      if (e.target.closest("[data-close]")) { close(); return; }
+      var c = e.target.closest(".fxh-chip"); if (c) { toggle(c.getAttribute("data-k"), c.getAttribute("data-v")); return; }
+      if (e.target.closest(".fxh-more")) { shown += 12; results(); return; }
+      if (e.target.closest(".fxh-restart")) { ans = { musts: [] }; shown = 12; picks(); results(); return; }
+      var cd = e.target.closest(".fxh-card"); if (cd) goTo(cd.getAttribute("data-id"));
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root && !root.hidden) close(); });
   }
-  function choose(k, v, el) {
-    if (k === "musts") {
-      var m = ans.musts || (ans.musts = []);
-      if (v === "none") { ans.musts = []; step = STEPS.indexOf("results"); render(); return; }
-      var i = m.indexOf(v); if (i >= 0) m.splice(i, 1); else m.push(v);
-      el.classList.toggle("on"); el.setAttribute("aria-pressed", el.classList.contains("on") ? "true" : "false"); return;
-    }
-    ans[k] = v;
-    if (k === "type") step = 1;
-    else if (k === "spot") { if (v === "tree") { ans.light = "shade"; step = STEPS.indexOf("musts"); } else if (v === "wet" || v === "dry") { step = 2; } else step = 2; }
-    else if (k === "light") { if (v === "door") { step = 3; } else step = 4; }
-    else if (k === "door") { var key = (ans.spot === "back" ? "back" : "front") + "-" + v; ans.doorKey = key; ans.light = { "front-N": "shade", "front-E": "part", "front-S": "sun", "front-W": "sun", "back-N": "sun", "back-E": "sun", "back-S": "shade", "back-W": "part" }[key]; step = 4; }
-    shown = 12; render();
+  function toggle(k, v) {
+    if (k === "musts") { var i = ans.musts.indexOf(v); if (i >= 0) ans.musts.splice(i, 1); else ans.musts.push(v); }
+    else if (k === "door") { if (ans.door === v) { delete ans.door; ans.light = ""; } else { ans.door = v; ans.light = { N: "shade", E: "part", S: "sun", W: "sun" }[v]; } }
+    else if (k === "light" && v === "door") { ans.showDoor = !ans.showDoor; if (!ans.showDoor) { delete ans.door; if (ans.light && !ans.lightPicked) ans.light = ""; } }
+    else { ans[k] = ans[k] === v ? "" : v; if (k === "light") { ans.lightPicked = !!ans.light; delete ans.door; ans.showDoor = false; } }
+    shown = 12; picks(); clearTimeout(tmr); tmr = setTimeout(results, 60);
   }
-  function goBack() {
-    if (step === 0) { close(); return; }
-    if (STEPS[step] === "results") step = 4;
-    else if (STEPS[step] === "musts") step = ans.spot === "tree" ? 1 : (ans.doorKey ? 3 : 2);
-    else if (STEPS[step] === "door") step = 2;
-    else step = Math.max(0, step - 1);
-    if (STEPS[step] === "light") { delete ans.doorKey; }
-    render();
+  function picks() {
+    var h = '<p class="fxh-lead">' + esc(T("lead")) + "</p>";
+    h += '<div class="fxh-row"><span class="fxh-lab">' + esc(T("rWhat")) + '</span><div class="fxh-chips">' + ["perennials", "shrubs", "trees", "grasses", "evergreens"].map(function (v) { return chip("type", v, pair("t_" + v)[0], ans.type === v); }).join("") + "</div></div>";
+    h += '<div class="fxh-row"><span class="fxh-lab">' + esc(T("rSun")) + '</span><div class="fxh-chips">' + ["sun", "part", "shade"].map(function (v) { return chip("light", v, pair("l_" + v)[0], ans.light === v && !ans.door); }).join("") + chip("light", "door", T("notSure"), !!ans.showDoor) + "</div></div>";
+    if (ans.showDoor) h += '<div class="fxh-row fxh-door"><span class="fxh-lab">' + esc(T("doorQ")) + '</span><div class="fxh-chips">' + ["N", "E", "S", "W"].map(function (v) { return chip("door", v, T("d_" + v), ans.door === v); }).join("") + "</div>" + (ans.door ? '<p class="fxh-note">' + esc(T("door")["front-" + ans.door]) + "</p>" : "") + "</div>";
+    h += '<div class="fxh-row"><span class="fxh-lab">' + esc(T("rMust")) + '</span><div class="fxh-chips">' + ["pollinator", "deer", "drought", "wet", "birds", "pets"].map(function (v) { return chip("musts", v, pair("x_" + v)[0], ans.musts.indexOf(v) >= 0); }).join("") + "</div></div>";
+    root.querySelector(".fxh-pick").innerHTML = h;
   }
-  function render() {
-    var s = STEPS[step], h = "";
-    root.querySelector(".fxh-ttl").textContent = T("title");
-    root.querySelector(".fxh-back").style.visibility = step === 0 ? "hidden" : "visible";
-    root.querySelector(".fxh-back").setAttribute("aria-label", T("back"));
-    root.querySelector(".fxh-x").setAttribute("aria-label", T("close"));
-    var pos = { type: 0, spot: 1, light: 2, door: 2, musts: 3, results: 4 }[s];
-    root.querySelector(".fxh-dots").innerHTML = [0, 1, 2, 3, 4].map(function (i) { return '<i class="' + (i <= pos ? "on" : "") + '"></i>'; }).join("");
-    if (s === "type") {
-      h = q("q1", "s1") + '<div class="fxh-grid">' + ["perennials", "shrubs", "trees", "grasses", "evergreens", "any"].map(function (v) { var p = pair("t_" + v); return opt("type", v, p[0], p[1], ans.type === v); }).join("") + "</div>";
-    } else if (s === "spot") {
-      h = q("q2", "s2") + '<div class="fxh-grid">' + ["front", "back", "side", "tree", "wet", "dry", "open"].map(function (v) { var p = pair("p_" + v); return opt("spot", v, p[0], p[1], ans.spot === v); }).join("") + "</div>";
-    } else if (s === "light") {
-      var ls = ["sun", "part", "shade"]; if (ans.spot === "front" || ans.spot === "back") ls.push("door");
-      h = q("q3", "s3") + '<div class="fxh-grid">' + ls.map(function (v) { var p = pair("l_" + v); return opt("light", v, p[0], p[1], ans.light === v && !ans.doorKey); }).join("") + "</div>";
-    } else if (s === "door") {
-      h = q("q3b", "s3b") + '<div class="fxh-grid fxh-compass">' + ["N", "E", "S", "W"].map(function (v) { return opt("door", v, T("d_" + v), "", ans.doorKey && ans.doorKey.slice(-1) === v); }).join("") + "</div>";
-    } else if (s === "musts") {
-      var note = ans.doorKey ? '<p class="fxh-note">' + esc(T("door")[ans.doorKey]) + "</p>" : "";
-      h = note + q("q4", "s4") + '<div class="fxh-grid">' + ["pollinator", "deer", "drought", "wet", "birds", "pets", "none"].map(function (v) { var p = pair("x_" + v); return opt("musts", v, p[0], p[1], v !== "none" && (ans.musts || []).indexOf(v) >= 0, v !== "none"); }).join("") + '</div><div class="fxh-actions"><button type="button" class="fxh-go">' + esc(T("showMe")) + " &#8594;</button></div>";
-    } else {
-      var r = pick(ans); lastResult = r;
-      if (shown === 12) track("helper_results", { results: r.list.length, type: ans.type || "", spot: ans.spot || "", light: ans.light || "", musts: (r.must || []).join(",") });
-      var head = !r.list.length ? T("none")() : (r.state === "full" ? T("head")(r.list.length) : r.state === "some" ? T("headSome")(r.list.length) : T("headNone")(r.list.length));
-      if (r.list.length && r.looseLight) head += " " + T("loose");
-      var tip = tipFor(r);
-      h = '<h3 class="fxh-q" tabindex="-1">' + esc(head) + "</h3>" + (tip ? '<p class="fxh-tip">' + esc(tip) + "</p>" : "");
-      h += '<div class="fxh-cards">' + r.list.slice(0, shown).map(card).join("") + "</div>";
-      if (r.list.length > shown) h += '<div class="fxh-actions"><button type="button" class="fxh-more">' + esc(T("more")) + "</button></div>";
-      h += '<div class="fxh-foot"><button type="button" class="fxh-restart">' + esc(T("startOver")) + '</button><p>' + esc(T("fine")) + ' <a href="https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants" target="_blank" rel="noopener">' + esc(T("petSrc")) + "</a></p></div>";
-    }
-    var body = root.querySelector(".fxh-body"); body.innerHTML = h; if (shown === 12) body.scrollTop = 0;
-    var f = body.querySelector(".fxh-q"); if (f && shown === 12) try { f.focus({ preventScroll: true }); } catch (e) {}
+  function results() {
+    var out = root.querySelector(".fxh-out");
+    if (!ans.type && !ans.light && !ans.musts.length) { out.innerHTML = '<p class="fxh-empty">' + esc(T("idle")) + "</p>"; return; }
+    var r = pick(ans);
+    if (shown === 12) track("helper_results", { results: r.list.length, type: ans.type || "", light: ans.light || "", musts: (r.must || []).join(",") });
+    var head = !r.list.length ? T("none")() : (r.state === "full" ? T("head")(r.list.length) : r.state === "some" ? T("headSome")(r.list.length) : T("headNone")(r.list.length));
+    if (r.list.length && r.looseLight) head += " " + T("loose");
+    var tip = tipFor(r);
+    var h = '<div class="fxh-res"><h3 class="fxh-q">' + esc(head) + '</h3><button type="button" class="fxh-restart">' + esc(T("clear")) + "</button></div>" + (tip ? '<p class="fxh-tip">' + esc(tip) + "</p>" : "");
+    h += '<div class="fxh-cards">' + r.list.slice(0, shown).map(card).join("") + "</div>";
+    if (r.list.length > shown) h += '<div class="fxh-morebar"><button type="button" class="fxh-more">' + esc(T("more")) + "</button></div>";
+    h += '<p class="fxh-fine">' + esc(T("fine")) + ' <a href="https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants" target="_blank" rel="noopener">' + esc(T("petSrc")) + "</a></p>";
+    out.innerHTML = h;
   }
-  function q(a, b) { return '<h3 class="fxh-q" tabindex="-1">' + esc(T(a)) + "</h3><p class=\"fxh-sub\">" + esc(T(b)) + "</p>"; }
+  function pair(k) { return T(k) || ["", ""]; }
   function tipFor(r) {
     var tips = T("tips"), m = r.must || [];
     if (!r.list.length) return "";
     if (r.state === "noneFlag") return tips.any;
     if (m.indexOf("pets") >= 0) return tips.pets;
-    if (ans.spot === "tree") return tips.tree;
     if (m.indexOf("deer") >= 0) return tips.deer;
-    if (ans.spot === "wet" || m.indexOf("wet") >= 0) return tips.wet;
-    if (ans.spot === "dry") return tips.dry;
+    if (m.indexOf("wet") >= 0) return tips.wet;
     if (m.indexOf("drought") >= 0) return tips.drought;
     if (m.indexOf("pollinator") >= 0) return tips.pollinator;
     if (ans.type === "trees") return tips.trees;
-    if (ans.spot === "front") return tips.front;
     if (ans.light === "shade") return tips.shade;
-    return tips.any;
+    return "";
   }
   var FLAGHEX = { red: "#d64545", orange: "#e8892e", yellow: "#e9c53a", green: "#3fa35b", blue: "#3a78d6", purple: "#8a52c9", pink: "#e472b4", magenta: "#d0399c", brown: "#8b5a2b", black: "#222", white: "#f4f4f4", teal: "#2aa198" };
   function card(it) {
     var fc = it.flagColor ? (((g("FLAG_COLORS") || {})[it.flagColor]) || FLAGHEX[it.flagColor] || it.flagColor) : "";
-    var name = splitBase(it.name), size = it.size || "", price = it.price || "";
-    var meta = [size, price].filter(Boolean).join(" · ");
-    var traits = (it.traits || []).filter(function (t) { return t !== "sun" && t !== "shade"; }).slice(0, 3).map(function (t) { var k = { "deer-resistant": "x_deer", "pollinator-friendly": "x_pollinator", "drought-tolerant": "x_drought", "wet-tolerant": "x_wet", "attracts-birds": "x_birds" }[t]; return k ? '<em>' + esc(pair(k)[1]) + "</em>" : ""; }).join("");
-    return '<button type="button" class="fxh-card" data-id="' + esc(it.id) + '"><span class="fxh-ph">' + (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "") + '</span><span class="fxh-ci"><b>' + esc(name) + "</b>" + (meta ? "<small>" + esc(meta) + "</small>" : "") + '<span class="fxh-loc">' + (fc ? '<i style="background:' + esc(fc) + '"></i>' : "") + esc(it.locationLabel || "") + "</span>" + (traits ? '<span class="fxh-tr">' + traits + "</span>" : "") + petBadge(it) + '<span class="fxh-see">' + esc(T("see")) + " &#8594;</span></span></button>";
+    var name = splitBase(it.name), meta = [it.size || "", it.price || ""].filter(Boolean).join(" · ") || it.notes || "";
+    var img = imgFor(it);
+    var traits = (it.traits || []).filter(function (t) { return t !== "sun" && t !== "shade"; }).slice(0, 3).map(function (t) { var k = { "deer-resistant": "x_deer", "pollinator-friendly": "x_pollinator", "drought-tolerant": "x_drought", "wet-tolerant": "x_wet", "attracts-birds": "x_birds" }[t]; return k ? "<em>" + esc(pair(k)[1]) + "</em>" : ""; }).join("");
+    return '<button type="button" class="fxh-card" data-id="' + esc(it.id) + '"><span class="fxh-ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "") + '</span><span class="fxh-ci"><b>' + esc(name) + "</b>" + (meta ? "<small>" + esc(meta) + "</small>" : "") + '<span class="fxh-loc">' + (fc ? '<i style="background:' + esc(fc) + '"></i>' : "") + esc(it.locationLabel || "") + "</span>" + (traits ? '<span class="fxh-tr">' + traits + "</span>" : "") + petBadge(it) + "</span></button>";
   }
   function goTo(id) {
     var it = allItems().filter(function (x) { return String(x.id) === String(id); })[0]; if (!it) return;
@@ -6378,17 +6377,20 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
       if (tgt) setTimeout(function () { tgt.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
     } catch (e) {}
   }
-  var lastFocus = null;
-  function open() { if (!root) build(); lastFocus = document.activeElement; root.hidden = false; document.documentElement.classList.add("fxh-lock"); if (step === STEPS.indexOf("results")) shown = 12; render(); track("helper_open", {}); }
+  function open() {
+    if (!root) build(); lastFocus = document.activeElement; root.hidden = false; document.documentElement.classList.add("fxh-lock");
+    root.querySelector(".fxh-ttl").textContent = T("title"); root.querySelector(".fxh-x").setAttribute("aria-label", T("close"));
+    shown = 12; picks(); results(); track("helper_open", {});
+    try { root.querySelector(".fxh-chip").focus({ preventScroll: true }); } catch (e) {}
+  }
   function close() { if (!root) return; root.hidden = true; document.documentElement.classList.remove("fxh-lock"); if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  function render() { if (root && !root.hidden) { root.querySelector(".fxh-ttl").textContent = T("title"); picks(); results(); } }
   window.fxHelperOpen = open; window.__fxPetInfo = function (it) { return petInfo(it, false); };
 
   function entries() {
     ["searchInput", "finderSearch", "kioskSearch"].forEach(function (id) {
       var input = document.getElementById(id); if (!input) return;
-      var host = input.closest(".field, .finder-field, .kiosk-search, .search-field, label, div");
-      var anchor = host && host.parentElement ? host : input;
-      var panel = input.closest("section, .panel, .controls, form") || anchor.parentElement;
+      var panel = input.closest("section, .panel, .controls, form") || input.parentElement;
       if (!panel || panel.querySelector(".fxh-entry")) return;
       var b = document.createElement("button"); b.type = "button"; b.className = "fxh-entry"; b.setAttribute("data-no-i18n", "");
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-6 2-10 8-12-1 6-4 9-8 9M12 21c0-5-2-8-7-9 1 4 3 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
@@ -6398,17 +6400,17 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
       if (chips && chips.parentElement) chips.parentElement.insertBefore(b, chips.nextSibling); else panel.appendChild(b);
     });
   }
-  function heroEntry() {
-    if (document.querySelector(".fxh-hero")) return;
-    var btns = Array.prototype.slice.call(document.querySelectorAll("button, a")).filter(function (b) { return /^\s*open (the )?nursery map\s*$/i.test(b.textContent || "") && b.offsetParent; });
-    var ref = btns[0]; if (!ref) return;
-    var b = ref.cloneNode(false); b.removeAttribute("id"); b.removeAttribute("href"); b.removeAttribute("data-view"); b.removeAttribute("onclick");
-    if (b.tagName === "A") { var nb = document.createElement("button"); nb.className = b.className; b = nb; }
-    b.type = "button"; b.classList.add("fxh-hero"); b.setAttribute("data-no-i18n", "");
-    b.textContent = T("heroBtn"); b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); open(); });
-    ref.parentNode.appendChild(b);
+  function emptyNudge(context) {
+    var view = context === "browse" ? "browserView" : context === "kiosk" ? "kioskView" : "finderView";
+    var root2 = document.getElementById(view) || document;
+    var empty = root2.querySelector(".empty, .empty-state, .no-results");
+    if (!empty || empty.querySelector(".fxh-nudge")) return;
+    var d = document.createElement("div"); d.className = "fxh-nudge"; d.setAttribute("data-no-i18n", "");
+    d.innerHTML = esc(T("nudge")) + ' <button type="button" class="fxh-dym">' + esc(T("title")) + "</button>";
+    d.querySelector("button").addEventListener("click", open);
+    empty.appendChild(d);
   }
-  function relabel() { document.querySelectorAll(".fxh-entry span").forEach(function (s) { s.textContent = T("entry"); }); document.querySelectorAll(".fxh-hero").forEach(function (s) { s.textContent = T("heroBtn"); }); if (root && !root.hidden) render(); }
+  function relabel() { document.querySelectorAll(".fxh-entry span").forEach(function (s) { s.textContent = T("entry"); }); render(); }
 
   /* ---------- boot ---------- */
   var tries = 0;
@@ -6416,7 +6418,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
     var st = g("state");
     if (!st || !(st.kioskCatalogItems || []).length) { if (++tries < 200) return setTimeout(boot, 300); }
     try { (st.plants || []).forEach(function (p) { if (p.sku && p.genus) genusBySku[p.sku] = (p.genus + " " + (p.species || "")).trim(); if (p.genus && p.species) GENUS_OK[norm(p.genus).split(" ")[0]] = 1; }); } catch (e) {}
-    hook(); entries(); heroEntry(); setTimeout(heroEntry, 1500);
+    hook(); entries();
     setTimeout(function () { try { allItems().forEach(function (it) { prep(it, false); }); (st.plants || []).forEach(function (p) { prep(p, true); }); } catch (e) {} }, 400);
     new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     if (/[?&#]helper(=1)?\b/.test(location.search + location.hash)) open();
