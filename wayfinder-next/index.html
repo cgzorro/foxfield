@@ -3057,7 +3057,7 @@ body.kiosk-mode main,body.kiosk-mode #kioskView{padding-bottom:96px}
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="/wayfinder-next/store.js?v=64a70a349b"></script>
+  <script src="/wayfinder-next/store.js?v=106e7d2cd9"></script>
   <script>
     (function(){var S=window.FX_STORE||{},slots=S.SLOTS||{},ph=S.PLACEHOLDERS||{};
       document.querySelectorAll("[data-store-slot]").forEach(function(el){var k=el.getAttribute("data-store-slot");if(k in slots)el.innerHTML=slots[k];});
@@ -6821,11 +6821,13 @@ body.kiosk-mode .fxl{display:none}
 
   /* Frost note above results when frost-tender plants show up before the last frost */
   var TENDER = /\b(annuals?|tropical|tropicals|tomato(es)?|peppers?|basil|vegetables?|herbs?|mandevilla|fig|figs|citrus|banana|canna|elephant ear|dahlias?|begonias?|coleus|impatiens|petunias?|lantana|sweet potato vine)\b/i;
-  var NOT_TENDER = /\bwild petunia\b/i;
+  var NOT_TENDER = /\b(wild petunia|annual (blue ?grass|rye ?grass))\b/i;
   var TENDER_CATS = (C.tender || []).map(function (x) { return String(x).toLowerCase(); });
   function tenderIn(list) {
     for (var i = 0; i < Math.min((list || []).length, 60); i++) {
       var it = list[i] || {};
+      if (it.tender === true) return true;   // catalog flag wins when a store provides it
+      if (it.tender === false) continue;
       var cats = [it.category, it.plant_group, it.section, it.item_type, it.group, it.dept].map(function (x) { return String(x || "").toLowerCase(); });
       if (TENDER_CATS.length && cats.some(function (c) { return c && TENDER_CATS.indexOf(c) >= 0; })) return true;
       var txt = [it.name, it.category, it.plant_group, it.item_type].join(" ");
@@ -6863,12 +6865,21 @@ body.kiosk-mode .fxl{display:none}
     if (data && data.state) return data.state;
     try { return ((window.FX_HELPER_KNOW.zip[ZIP.slice(0, 3)] || "").split(",")[1] || "").trim(); } catch (e) { return ""; }
   }
+  var _wl = null, _wlFrom = null;
+  function weedList() {
+    var w = data && data.weeds;
+    if (w && w.list && w.list.length) {
+      if (_wlFrom !== w) { _wlFrom = w; _wl = w.list.map(function (x) { try { return [new RegExp(x[0], "i"), x[1], x[2]]; } catch (e) { return null; } }).filter(Boolean); }
+      return _wl;
+    }
+    return WEEDS[storeState()] || [];
+  }
   function weedNote(context) {
     var box = { browse: "results", finder: "finderResults", kiosk: "kioskResults" }[context];
     var inp = document.getElementById({ browse: "searchInput", finder: "finderSearch", kiosk: "kioskSearch" }[context]);
     var host = document.getElementById(box); if (!host) return;
     var id = "fxlWeed-" + context, el = document.getElementById(id);
-    var q = String((inp && inp.value) || "").trim(), list = WEEDS[storeState()] || [], hit = null;
+    var q = String((inp && inp.value) || "").trim(), list = weedList(), hit = null;
     if (q.length >= 4) for (var i = 0; i < list.length; i++) if (list[i][0].test(q)) { hit = list[i]; break; }
     if (!hit) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement("div"); el.id = id; el.className = "fxl-weed"; el.setAttribute("data-no-i18n", ""); el.setAttribute("role", "note"); host.parentNode.insertBefore(el, host); }
