@@ -3057,7 +3057,7 @@ body.kiosk-mode main,body.kiosk-mode #kioskView{padding-bottom:96px}
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="/wayfinder-next/store.js"></script>
+  <script src="/wayfinder-next/store.js?v=57fef5f8bf"></script>
   <script>
     (function(){var S=window.FX_STORE||{},slots=S.SLOTS||{},ph=S.PLACEHOLDERS||{};
       document.querySelectorAll("[data-store-slot]").forEach(function(el){var k=el.getAttribute("data-store-slot");if(k in slots)el.innerHTML=slots[k];});
@@ -6307,7 +6307,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
       input.dispatchEvent(new Event("input", { bubbles: true }));
       var fn = g(context === "browse" ? "applyFilters" : context === "kiosk" ? "applyKioskFilters" : "applyFinderFilters");
       if (typeof fn === "function") fn();
-      track("search_suggestion_used", { search_term: q, context: context || "" });
+      track("search_suggestion_used", { search_term: q, search_context: context || "" });
     });
   }
   function prettyAlias(q) {
@@ -6458,7 +6458,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
     var out = root.querySelector(".fxh-out");
     if (!ans.type && !ans.light && !ans.musts.length && !ans.bloom) { out.innerHTML = '<p class="fxh-empty">' + esc(T("idle")) + "</p>"; return; }
     var r = pick(ans);
-    if (shown === 12) track("helper_results", { results: r.list.length, type: ans.type || "", light: ans.light || "", musts: (r.must || []).join(",") });
+    if (shown === 12) track("helper_results", { results_count: r.list.length, advisor_type: ans.type || "", advisor_light: ans.light || "", advisor_musts: (r.must || []).join(","), advisor_bloom: ans.bloom || "" });
     var head = !r.list.length ? T("none")() : (r.state === "full" ? T("head")(r.list.length) : r.state === "some" ? T("headSome")(r.list.length) : T("headNone")(r.list.length));
     if (r.list.length && r.looseLight) head += " " + T("loose");
     if (r.list.length && r.looseBloom) head += " " + T("looseBloom");
@@ -6497,7 +6497,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
   }
   function goTo(id) {
     var it = allItems().filter(function (x) { return String(x.id) === String(id); })[0]; if (!it) return;
-    track("helper_pick", { plant_name: it.name });
+    track("helper_pick", { item_name: it.name });
     close();
     var sv = g("showView"), st = g("state");
     var kiosk = document.body.classList.contains("kiosk-mode") || (st && st.view === "kiosk");
