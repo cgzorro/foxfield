@@ -5891,6 +5891,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
       blooms: function (m) { return "Blooms " + m + " (typical)"; },
       looseBloom: "Bloom times aren't on file for these, so I left that out.",
       zoneHead: function (z) { return "About Zone " + z + " here."; },
+      frostLocal: function (l, f, p) { return "Average last frost around " + l + (f ? ", first frost around " + f : "") + (p ? " (" + p + " weather records)" : "") + ". That's an average, so frost can still show up after " + l + "; hold tender plants until the forecast is clear."; },
       zoneFrost: function (l, f, safe) { return "Average frost-free window: about " + l + " to " + f + ". That's an average, so frost can still sneak in after " + l + (safe ? "; plan on " + safe + " for tender plants" : "; watch the forecast for tender plants") + "."; },
       zoneBody: function (min, season) { if (!season) return "Winters down to " + min + "."; return "Winters down to " + min + "; " + (/^[A-Z][a-z]{2}\W/.test(season) ? season : season.charAt(0).toLowerCase() + season.slice(1)) + "."; },
       zoneHelp: function (ext) { return "Local help: " + ext + "."; },
@@ -5975,6 +5976,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
       blooms: function (m) { return "Florece " + m + " (típico)"; },
       looseBloom: "No hay fechas de floración para estas, así que omití ese filtro.",
       zoneHead: function (z) { return "Aquí es aprox. Zona " + z + "."; },
+      frostLocal: function (l, f, p) { var M = { Jan: "ene", Feb: "feb", Mar: "mar", Apr: "abr", May: "may", Jun: "jun", Jul: "jul", Aug: "ago", Sep: "sep", Oct: "oct", Nov: "nov", Dec: "dic" }, t = function (x) { var q = x.split(" "); return q[1] + " " + (M[q[0]] || q[0]); }; return "Última helada promedio alrededor del " + t(l) + (f ? ", primera helada alrededor del " + t(f) : "") + (p ? " (registros del clima de " + p + ")" : "") + ". Es un promedio, así que puede helar después del " + t(l) + "; espere a que el pronóstico esté despejado para las plantas delicadas."; },
       zoneFrost: function (l, f, safe) { var M = { Jan: "ene", Feb: "feb", Mar: "mar", Apr: "abr", May: "may", Jun: "jun", Jul: "jul", Aug: "ago", Sep: "sep", Oct: "oct", Nov: "nov", Dec: "dic" }, t = function (x) { var p = x.split(" "); return p[1] + " " + (M[p[0]] || p[0]); }, s = (safe || "").replace(/[A-Z][a-z]{2}/g, function (m) { return M[m] || m; }); return "Periodo promedio sin heladas: aprox. " + t(l) + " a " + t(f) + ". Es un promedio, así que puede helar después del " + t(l) + (s ? "; para plantas delicadas, cuente con " + s : "; revise el pronóstico para plantas delicadas") + "."; },
       zoneBody: function (min, season) { return "Inviernos hasta " + String(min).replace(" to ", " a ") + "."; },
       zoneHelp: function (ext) { return "Ayuda local: " + ext + "."; },
@@ -6382,6 +6384,8 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
     var z = KN.zip[STORE_ZIP]; if (!z) return null;
     var parts = z.split(","), code = parts[0], st = parts[1], meta = (KN.zones || {})[code] || [];
     var fr = (KN.frost || {})[code] || [];
+    var LF = (CFG.frost) || (window.FX_STORE && typeof window.FX_STORE === "object" && window.FX_STORE.FROST) || null;
+    if (LF && LF.last) return { code: code, state: st, min: meta[0] || "", season: "", ext: (KN.ext || {})[st] || "", last: LF.last, first: LF.first || "", place: LF.place || "", local: true };
     return { code: code, state: st, min: meta[0] || "", season: meta[1] || "", ext: (KN.ext || {})[st] || "", last: fr[0] || "", first: fr[1] || "" };
   }
   var BLOOM_KEYS = null;
@@ -6436,7 +6440,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
   function picks() {
     var h = '<p class="fxh-lead">' + esc(T("lead")) + "</p>";
     var zi = zoneInfo();
-    if (zi) h += '<p class="fxh-zone"><b>' + esc(T("zoneHead")(zi.code)) + "</b> " + esc(T("zoneBody")(zi.min, zi.last ? "" : zi.season)) + (zi.last ? " " + esc(T("zoneFrost")(zi.last, zi.first, (zi.season || "").split(" ")[0])) : "") + (zi.ext ? ' <span>' + esc(T("zoneHelp")(zi.ext)) + "</span>" : "") + "</p>";
+    if (zi) h += '<p class="fxh-zone"><b>' + esc(T("zoneHead")(zi.code)) + "</b> " + esc(T("zoneBody")(zi.min, zi.last ? "" : zi.season)) + (zi.last ? " " + esc(zi.local ? T("frostLocal")(zi.last, zi.first, zi.place) : T("zoneFrost")(zi.last, zi.first, (zi.season || "").split(" ")[0])) : "") + (zi.ext ? ' <span>' + esc(T("zoneHelp")(zi.ext)) + "</span>" : "") + "</p>";
     h += '<div class="fxh-row"><span class="fxh-lab">' + esc(T("rWhat")) + '</span><div class="fxh-chips">' + ["perennials", "shrubs", "trees", "grasses", "evergreens"].map(function (v) { return chip("type", v, pair("t_" + v)[0], ans.type === v); }).join("") + "</div></div>";
     h += '<div class="fxh-row"><span class="fxh-lab">' + esc(T("rSun")) + '</span><div class="fxh-chips">' + ["sun", "part", "shade"].map(function (v) { return chip("light", v, pair("l_" + v)[0], ans.light === v && !ans.door); }).join("") + chip("light", "door", T("notSure"), !!ans.showDoor) + "</div></div>";
     if (ans.showDoor) {
