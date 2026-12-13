@@ -3057,7 +3057,7 @@ body.kiosk-mode main,body.kiosk-mode #kioskView{padding-bottom:96px}
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="/wayfinder-next/store.js?v=106e7d2cd9"></script>
+  <script src="/wayfinder-next/store.js?v=c8f0d15cd8"></script>
   <script>
     (function(){var S=window.FX_STORE||{},slots=S.SLOTS||{},ph=S.PLACEHOLDERS||{};
       document.querySelectorAll("[data-store-slot]").forEach(function(el){var k=el.getAttribute("data-store-slot");if(k in slots)el.innerHTML=slots[k];});
@@ -6629,6 +6629,15 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
 .fxl-tile{border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--bg-soft,transparent)}
 .fxl-tile span{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
 .fxl-tile b{display:block;margin-top:2px;font-size:1.05rem}
+.fxl-tile--rain{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:end}
+.fxl-tile--rain>span{grid-column:1}.fxl-tile--rain>b{grid-column:1;grid-row:2}
+.fxl-spark{grid-column:2;grid-row:1 / span 2;min-width:0}
+.fxl-spark-bars{display:flex;align-items:flex-end;gap:2px;height:26px}
+.fxl-spark-bars i{flex:1;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--accent) 28%,transparent)}
+.fxl-spark-bars i.cur{background:var(--accent)}
+.fxl-spark-cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:3px;font-size:.62rem;color:var(--text-muted);letter-spacing:.04em}
+.fxl-spark-cap em{font-style:normal;color:var(--accent);font-weight:700}
+@media (max-width:520px){.fxl-tile--rain{grid-column:1 / -1}}
 .fxl-tip{margin:10px 0 0;font-size:.92rem}
 .fxl-src{margin:8px 0 0;font-size:.76rem;color:var(--text-muted)}
 .fxl-frost{margin:0 0 10px;padding:10px 14px;border-radius:10px;border:1px solid rgba(91,143,214,.45);background:rgba(91,143,214,.12);font-size:.9rem;line-height:1.4}
@@ -6670,10 +6679,11 @@ body.kiosk-mode .fxl{display:none}
       tipDry: "Little or no rain in the last day. New plantings will want water.",
       tipDormantDry: "Dormant season. On a mild, dry day, new trees and evergreens still appreciate a drink.",
       tipDormantWet: "Rain did the work. Nothing to water today.",
-      src: function (f, r) { return "Frost dates and yearly rain: NOAA 1991–2020 normals" + (f ? ", " + f : "") + ". Rain: National Weather Service" + (r ? ", " + r : "") + "."; },
+      src: function (f, r) { return "Frost dates and rain averages: NOAA 1991–2020 normals" + (f ? ", " + f : "") + ". Rain: National Weather Service" + (r ? ", " + r : "") + "."; },
       help: "Local help: ", frostNote: function (d) { return "Frost-tender plants in these results: the last frost here is usually around " + d + ". Wait until then to plant them outside, or cover them on cold nights."; },
       label: "Local growing conditions", typical: "typical",
-      until: "until", drought: "Drought, this county",
+      until: "until", drought: "Drought, this county", monthly: "Average rain by month", inMonth: "in",
+      mi: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
       dr: { D0: "Abnormally dry", D1: "Moderate drought", D2: "Severe drought", D3: "Extreme drought", D4: "Exceptional drought" },
       tipCold: "Cover tender plants tonight and bring hanging baskets and pots inside. Water dry beds before the cold arrives; moist soil holds heat.",
       tipHeat: "Water early in the morning, give containers an extra drink, and hold off on new planting until it cools.",
@@ -6690,10 +6700,11 @@ body.kiosk-mode .fxl{display:none}
       tipDry: "Poca o ninguna lluvia en el último día. Las plantas nuevas necesitarán agua.",
       tipDormantDry: "Temporada de reposo. En un día templado y seco, los árboles nuevos y los siempreverdes agradecen un riego.",
       tipDormantWet: "La lluvia hizo el trabajo. No hay que regar hoy.",
-      src: function (f, r) { return "Fechas de helada y lluvia anual: normales NOAA 1991–2020" + (f ? ", " + f : "") + ". Lluvia: Servicio Meteorológico Nacional" + (r ? ", " + r : "") + "."; },
+      src: function (f, r) { return "Fechas de helada y promedios de lluvia: normales NOAA 1991–2020" + (f ? ", " + f : "") + ". Lluvia: Servicio Meteorológico Nacional" + (r ? ", " + r : "") + "."; },
       help: "Ayuda local: ", frostNote: function (d) { return "Plantas sensibles a la helada en estos resultados: aquí la última helada suele ser alrededor del " + d + ". Espere hasta entonces para plantarlas afuera, o cúbralas en noches frías."; },
       label: "Condiciones locales de cultivo", typical: "típico",
-      until: "hasta", drought: "Sequía, este condado",
+      until: "hasta", drought: "Sequía, este condado", monthly: "Lluvia promedio por mes", inMonth: "en",
+      mi: ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
       dr: { D0: "Anormalmente seco", D1: "Sequía moderada", D2: "Sequía severa", D3: "Sequía extrema", D4: "Sequía excepcional" },
       tipCold: "Cubra las plantas sensibles esta noche y entre las canastas colgantes y macetas. Riegue los canteros secos antes del frío; la tierra húmeda guarda el calor.",
       tipHeat: "Riegue temprano en la mañana, dé agua extra a las macetas y espere a que refresque para plantar.",
@@ -6749,6 +6760,17 @@ body.kiosk-mode .fxl{display:none}
     return x && /^D[0-4]$/.test(x.level || "") ? x : null;
   }
 
+  /* Upgrade: monthly rain sparkline inside the yearly-rain tile (FX_STORE.LOCAL_CONDITIONS.monthlyRain) */
+  function sparkline(d) {
+    var m = d && d.rainMonthly;
+    if (!m || m.length !== 12) return "";
+    var cur = today().getMonth(), max = Math.max.apply(null, m) || 1, names = isES() ? MES : MON, mi = t("mi");
+    var label = t("monthly") + ": " + m.map(function (v, i) { return names[i] + " " + v.toFixed(1) + "″"; }).join(", ");
+    return '<div class="fxl-spark" role="img" aria-label="' + esc(label) + '"><div class="fxl-spark-bars">' +
+      m.map(function (v, i) { return '<i' + (i === cur ? ' class="cur"' : "") + ' style="height:' + Math.max(10, Math.round(v / max * 100)) + '%" title="' + esc(names[i] + " " + v.toFixed(1) + "″") + '"></i>'; }).join("") +
+      '</div><div class="fxl-spark-cap"><span>' + mi[0] + '</span><em>' + esc(names[cur] + " " + m[cur].toFixed(1) + "″") + '</em><span>' + mi[11] + '</span></div></div>';
+  }
+
   var bar = null;
   function render() {
     if (!bar || !data) return;
@@ -6774,7 +6796,7 @@ body.kiosk-mode .fxl{display:none}
         if (s) tiles.push([t("season"), s.days + " " + t("days")]);
       }
       tiles.push([t("rain24"), r && r.reliable ? inch(r.inches) : t("noRain")]);
-      if (d.rainNormal) tiles.push([t("yearRain"), d.rainNormal.inches + "″"]);
+      if (d.rainNormal) { var spark = C.monthlyRain ? sparkline(d) : ""; tiles.push([t("yearRain"), d.rainNormal.inches + "″", spark, spark ? "fxl-tile--rain" : ""]); }
       if (dr) tiles.push([t("drought"), t("dr")[dr.level]]);
       var tp = tip(d, s);
       if (dr && dr.level !== "D0" && (!s || s.phase === "grow")) tp = t("tipDrought");
@@ -6782,7 +6804,8 @@ body.kiosk-mode .fxl{display:none}
       var ext = extName(d.state || (window.FX_HELPER_KNOW && window.FX_HELPER_KNOW.zip && (window.FX_HELPER_KNOW.zip[ZIP.slice(0, 3)] || "").split(",")[1]));
       var fsrc = d.frost && d.frost.station ? titleCase(d.frost.station) + (d.frost.miles != null ? " (" + d.frost.miles + " mi)" : "") : "";
       var rsrc = r && r.station ? r.station + (r.miles != null ? " (" + r.miles + " mi)" : "") : "";
-      h += '<div class="fxl-body" id="fxlBody"><div class="fxl-tiles">' + tiles.map(function (x) { return '<div class="fxl-tile"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; }).join("") + '</div>' +
+      h += '<div class="fxl-body" id="fxlBody"><div class="fxl-tiles">' + tiles.map(function (x) { return '<div class="fxl-tile' + (x[3] ? " " + x[3] : "") + '"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b>' + (x[2] || "") + '</div>'; }).join("") + '</div>' +
+
         (tp ? '<p class="fxl-tip">' + esc(tp) + '</p>' : "") +
         '<p class="fxl-src">' + esc(t("src")(fsrc, rsrc)) + (al ? " " + esc(t("srcAlerts")) : "") + (dr ? " " + esc(t("srcDrought")) : "") + " " + esc(t("srcGeo")) +
         (ext ? " " + esc(t("help")) + esc(ext) + "." : "") + '</p></div>';
