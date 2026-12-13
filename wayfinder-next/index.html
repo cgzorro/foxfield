@@ -3057,7 +3057,7 @@ body.kiosk-mode main,body.kiosk-mode #kioskView{padding-bottom:96px}
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="/wayfinder-next/store.js?v=57fef5f8bf"></script>
+  <script src="/wayfinder-next/store.js?v=64a70a349b"></script>
   <script>
     (function(){var S=window.FX_STORE||{},slots=S.SLOTS||{},ph=S.PLACEHOLDERS||{};
       document.querySelectorAll("[data-store-slot]").forEach(function(el){var k=el.getAttribute("data-store-slot");if(k in slots)el.innerHTML=slots[k];});
@@ -6385,7 +6385,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
     var z = KN.zip[STORE_ZIP]; if (!z) return null;
     var parts = z.split(","), code = parts[0], st = parts[1], meta = (KN.zones || {})[code] || [];
     var fr = (KN.frost || {})[code] || [];
-    var LF = (CFG.frost) || (window.FX_STORE && typeof window.FX_STORE === "object" && window.FX_STORE.FROST) || null;
+    var LX = window.FX_LOCAL && window.FX_LOCAL.frost, LF = (LX && LX.last) ? { last: LX.last, first: LX.first, place: String(LX.station || "").replace(/, [A-Z]{2} US$/, "").split(" ").map(function (w) { return /\d/.test(w) ? w.toUpperCase() : w.charAt(0) + w.slice(1).toLowerCase(); }).join(" ") } : ((CFG.frost) || (window.FX_STORE && typeof window.FX_STORE === "object" && window.FX_STORE.FROST) || null);
     if (LF && LF.last) return { code: code, state: st, min: meta[0] || "", season: "", ext: (KN.ext || {})[st] || "", last: LF.last, first: LF.first || "", place: LF.place || "", local: true };
     return { code: code, state: st, min: meta[0] || "", season: meta[1] || "", ext: (KN.ext || {})[st] || "", last: fr[0] || "", first: fr[1] || "" };
   }
@@ -6614,5 +6614,209 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
 })();
 </script>
 
+<style id="fx-local-css">.fxl{margin:14px 0 4px;border:1px solid var(--border);border-radius:14px;background:var(--panel);color:var(--text);overflow:hidden}
+.fxl-sum{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;min-height:44px;padding:10px 16px;cursor:pointer;font-size:.92rem;line-height:1.35}
+.fxl-sum:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:14px}
+.fxl-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.fxl-sum b{font-weight:700}
+.fxl-sep{opacity:.5}
+.fxl-bits{color:var(--text-muted)}
+.fxl-more{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--accent);font-size:.85rem}
+.fxl-more svg{width:12px;height:12px;transition:transform .15s}
+.fxl-sum[aria-expanded="true"] .fxl-more svg{transform:rotate(180deg)}
+.fxl-body{padding:4px 16px 14px;border-top:1px solid var(--border)}
+.fxl-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.fxl-tile{border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--bg-soft,transparent)}
+.fxl-tile span{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.fxl-tile b{display:block;margin-top:2px;font-size:1.05rem}
+.fxl-tip{margin:10px 0 0;font-size:.92rem}
+.fxl-src{margin:8px 0 0;font-size:.76rem;color:var(--text-muted)}
+.fxl-frost{margin:0 0 10px;padding:10px 14px;border-radius:10px;border:1px solid rgba(91,143,214,.45);background:rgba(91,143,214,.12);font-size:.9rem;line-height:1.4}
+body.kiosk-mode .fxl{display:none}
+@media (max-width:520px){.fxl-sep{display:none}.fxl-bits{flex-basis:100%}}
+</style>
+<script id="fx-local">/* Foxfield local conditions: slim expandable bar under the hero + frost note on tender-plant results.
+   Opt-in per store: FX_STORE.LOCAL_CONDITIONS = { zip: "66062", worker: "https://…workers.dev" } */
+(function () {
+  var S = window.FX_STORE;
+  if (!S || typeof S !== "object" || !S.LOCAL_CONDITIONS) return;
+  var C = S.LOCAL_CONDITIONS, ZIP = String(C.zip || "").slice(0, 5), W = String(C.worker || "").replace(/\/$/, "");
+  if (!/^\d{5}$/.test(ZIP) || !W) return;
+  var KEY = "fx-local:" + ZIP, TTL = 30 * 60 * 1000;
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  function isES() { return (document.documentElement.lang || "").slice(0, 2) === "es"; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function track(n, p) { try { if (typeof window.fxTrack === "function") window.fxTrack(n, p || {}); } catch (e) {} }
+  function today() {
+    var q = new URLSearchParams(location.search).get("fxdate");
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return new Date(q + "T12:00:00");
+    return new Date();
+  }
+  function dayOf(md, year) { var p = String(md || "").split(" "), m = MON.indexOf(p[0]); return m < 0 ? null : new Date(year, m, +p[1], 12); }
+  function fmt(md) { if (!isES() || !md) return md; var p = md.split(" "), m = MON.indexOf(p[0]); return m < 0 ? md : p[1] + " " + MES[m]; }
+  function inch(n) { return (Math.round(n * 100) / 100).toFixed(2) + "″"; }
+
+  var T = {
+    en: {
+      zone: "Zone", last: "Last frost", first: "First frost", season: "Growing season", days: "days", rain24: "Rain, last 24h",
+      yearRain: "Average yearly rain", details: "Details", hide: "Hide", lastShort: "Last frost ~", noRain: "not enough reports today",
+      frostSeason: "Frost season", growing: "Growing season", dormant: "Dormant season",
+      tipSoak: "A good soaking in the last day. Most beds can skip watering today.",
+      tipLight: "A light rain. Check the soil an inch down before you water.",
+      tipDry: "Little or no rain in the last day. New plantings will want water.",
+      tipDormantDry: "Dormant season. On a mild, dry day, new trees and evergreens still appreciate a drink.",
+      tipDormantWet: "Rain did the work. Nothing to water today.",
+      src: function (f, r) { return "Frost dates and yearly rain: NOAA 1991–2020 normals" + (f ? ", " + f : "") + ". Rain: National Weather Service" + (r ? ", " + r : "") + "."; },
+      help: "Local help: ", frostNote: function (d) { return "Frost-tender plants in these results: the last frost here is usually around " + d + ". Wait until then to plant them outside, or cover them on cold nights."; },
+      label: "Local growing conditions", typical: "typical"
+    },
+    es: {
+      zone: "Zona", last: "Última helada", first: "Primera helada", season: "Temporada de cultivo", days: "días", rain24: "Lluvia, últimas 24 h",
+      yearRain: "Lluvia anual promedio", details: "Detalles", hide: "Ocultar", lastShort: "Última helada ~", noRain: "no hay suficientes reportes hoy",
+      frostSeason: "Temporada de heladas", growing: "Temporada de cultivo", dormant: "Temporada de reposo",
+      tipSoak: "Buena lluvia en el último día. La mayoría de los canteros no necesitan riego hoy.",
+      tipLight: "Lluvia ligera. Revise la tierra a una pulgada de profundidad antes de regar.",
+      tipDry: "Poca o ninguna lluvia en el último día. Las plantas nuevas necesitarán agua.",
+      tipDormantDry: "Temporada de reposo. En un día templado y seco, los árboles nuevos y los siempreverdes agradecen un riego.",
+      tipDormantWet: "La lluvia hizo el trabajo. No hay que regar hoy.",
+      src: function (f, r) { return "Fechas de helada y lluvia anual: normales NOAA 1991–2020" + (f ? ", " + f : "") + ". Lluvia: Servicio Meteorológico Nacional" + (r ? ", " + r : "") + "."; },
+      help: "Ayuda local: ", frostNote: function (d) { return "Plantas sensibles a la helada en estos resultados: aquí la última helada suele ser alrededor del " + d + ". Espere hasta entonces para plantarlas afuera, o cúbralas en noches frías."; },
+      label: "Condiciones locales de cultivo", typical: "típico"
+    }
+  };
+  function t(k) { var L = T[isES() ? "es" : "en"]; return L[k]; }
+
+  var data = null, open = false;
+  try { var c = JSON.parse(localStorage.getItem(KEY) || "null"); if (c && Date.now() - c.at < TTL) data = c.d; } catch (e) {}
+  if (!data && S.FROST) data = { frost: { last: S.FROST.last, first: S.FROST.first, station: S.FROST.place }, fallback: true };
+
+  function zoneCode() {
+    try { var K = window.FX_HELPER_KNOW, z = K && K.zip && K.zip[ZIP.slice(0, 3)]; return z ? z.split(",")[0] : ""; } catch (e) { return ""; }
+  }
+  function extName(st) { try { var K = window.FX_HELPER_KNOW; return (K && K.ext && K.ext[st]) || ""; } catch (e) { return ""; } }
+
+  function season(d) {
+    var now = today(), y = now.getFullYear(), lf = d && d.frost && dayOf(d.frost.last, y), ff = d && d.frost && dayOf(d.frost.first, y);
+    if (!lf || !ff) return null;
+    var days = Math.round((ff - lf) / 86400000);
+    var phase = now < lf ? "frost" : (now <= ff ? "grow" : "dormant");
+    return { days: days, phase: phase, lf: lf, ff: ff };
+  }
+  function tip(d, s) {
+    var r = d && d.rain24;
+    if (!r || !r.reliable) return "";
+    if (!s || s.phase !== "grow") return r.inches >= 0.1 ? t("tipDormantWet") : t("tipDormantDry");
+    return r.inches >= 0.5 ? t("tipSoak") : (r.inches >= 0.1 ? t("tipLight") : t("tipDry"));
+  }
+
+  var bar = null;
+  function render() {
+    if (!bar || !data) return;
+    var d = data, s = season(d), z = zoneCode(), r = d.rain24;
+    var bits = [];
+    if (z) bits.push(t("zone") + " " + z);
+    if (d.frost && d.frost.last) bits.push(t("lastShort") + fmt(d.frost.last));
+    if (r && r.reliable) bits.push(t("rain24") + " " + inch(r.inches));
+    var phase = s ? ({ frost: t("frostSeason"), grow: t("growing"), dormant: t("dormant") })[s.phase] : "";
+    var h = '<button type="button" class="fxl-sum" aria-expanded="' + open + '" aria-controls="fxlBody">' +
+      '<span class="fxl-dot" aria-hidden="true"></span>' +
+      (phase ? '<b>' + esc(phase) + '</b><span class="fxl-sep" aria-hidden="true">·</span>' : "") +
+      '<span class="fxl-bits">' + esc(bits.join(" · ")) + '</span>' +
+      '<span class="fxl-more">' + esc(open ? t("hide") : t("details")) + '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button>';
+    if (open) {
+      var tiles = [];
+      if (d.frost) {
+        tiles.push([t("last"), fmt(d.frost.last)]);
+        tiles.push([t("first"), fmt(d.frost.first)]);
+        if (s) tiles.push([t("season"), s.days + " " + t("days")]);
+      }
+      tiles.push([t("rain24"), r && r.reliable ? inch(r.inches) : t("noRain")]);
+      if (d.rainNormal) tiles.push([t("yearRain"), d.rainNormal.inches + "″"]);
+      var tp = tip(d, s), ext = extName(d.state || (window.FX_HELPER_KNOW && window.FX_HELPER_KNOW.zip && (window.FX_HELPER_KNOW.zip[ZIP.slice(0, 3)] || "").split(",")[1]));
+      var fsrc = d.frost && d.frost.station ? titleCase(d.frost.station) + (d.frost.miles != null ? " (" + d.frost.miles + " mi)" : "") : "";
+      var rsrc = r && r.station ? r.station + (r.miles != null ? " (" + r.miles + " mi)" : "") : "";
+      h += '<div class="fxl-body" id="fxlBody"><div class="fxl-tiles">' + tiles.map(function (x) { return '<div class="fxl-tile"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; }).join("") + '</div>' +
+        (tp ? '<p class="fxl-tip">' + esc(tp) + '</p>' : "") +
+        '<p class="fxl-src">' + esc(t("src")(fsrc, rsrc)) + (ext ? " " + esc(t("help")) + esc(ext) + "." : "") + '</p></div>';
+    }
+    bar.innerHTML = h;
+  }
+  function titleCase(s) { return String(s).replace(/, [A-Z]{2} US$/, "").split(" ").map(function (w) { return /\d/.test(w) ? w.toUpperCase() : w.charAt(0) + w.slice(1).toLowerCase(); }).join(" "); }
+
+  function mount() {
+    if (bar && document.body.contains(bar)) return true;
+    var hero = document.querySelector(".fx-store-hero");
+    if (!hero) return false;
+    bar = document.createElement("section");
+    bar.className = "fxl"; bar.id = "fxLocal"; bar.setAttribute("aria-label", t("label")); bar.setAttribute("data-no-i18n", "");
+    hero.parentNode.insertBefore(bar, hero.nextSibling);
+    bar.addEventListener("click", function (e) {
+      if (!e.target.closest(".fxl-sum")) return;
+      open = !open; render();
+      if (open) track("local_conditions_open", { zip: ZIP });
+    });
+    render();
+    return true;
+  }
+
+  function fetchData() {
+    fetch(W + "/local?zip=" + ZIP).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || d.error) return;
+      data = d;
+      try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), d: d })); } catch (e) {}
+      window.FX_LOCAL = d;
+      render();
+      try { window.dispatchEvent(new CustomEvent("fx-local", { detail: d })); } catch (e) {}
+    }).catch(function () {});
+  }
+  if (data && !data.fallback) window.FX_LOCAL = data;
+
+  /* Frost note above results when frost-tender plants show up before the last frost */
+  var TENDER = /\b(annuals?|tropical|tropicals|tomato(es)?|peppers?|basil|vegetables?|herbs?|mandevilla|fig|figs|citrus|banana|canna|elephant ear|dahlias?|begonias?|coleus|impatiens|petunias?|lantana|sweet potato vine)\b/i;
+  var NOT_TENDER = /\bwild petunia\b/i;
+  var TENDER_CATS = (C.tender || []).map(function (x) { return String(x).toLowerCase(); });
+  function tenderIn(list) {
+    for (var i = 0; i < Math.min((list || []).length, 60); i++) {
+      var it = list[i] || {};
+      var cats = [it.category, it.plant_group, it.section, it.item_type, it.group, it.dept].map(function (x) { return String(x || "").toLowerCase(); });
+      if (TENDER_CATS.length && cats.some(function (c) { return c && TENDER_CATS.indexOf(c) >= 0; })) return true;
+      var txt = [it.name, it.category, it.plant_group, it.item_type].join(" ");
+      if (TENDER.test(txt) && !NOT_TENDER.test(txt)) return true;
+    }
+    return false;
+  }
+  function frostNote(context, list) {
+    var box = { browse: "results", finder: "finderResults", kiosk: "kioskResults" }[context];
+    var host = document.getElementById(box); if (!host) return;
+    var id = "fxlFrost-" + context, el = document.getElementById(id);
+    var s = season(data), m = today().getMonth();
+    var show = s && s.phase === "frost" && m >= 1 && data.frost && tenderIn(list);
+    if (!show) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = id; el.className = "fxl-frost"; el.setAttribute("data-no-i18n", ""); host.parentNode.insertBefore(el, host); }
+    el.textContent = t("frostNote")(fmt(data.frost.last));
+  }
+  function g(n) { try { return (0, eval)(n); } catch (e) { return undefined; } }
+  var hooks = [["renderResults", "browse", function (st) { return st.filtered; }], ["renderFinderResults", "finder", function (st) { return st.finderResults; }], ["renderKioskResults", "kiosk", function (st) { return st.kioskResults; }]];
+  var tries = 0;
+  (function wrap() {
+    var done = 0;
+    hooks.forEach(function (h) {
+      var f = g(h[0]); if (typeof f !== "function") return;
+      if (f.__fxLocal) { done++; return; }
+      var w = function () { var r = f.apply(this, arguments); try { var st = g("state"); if (st) frostNote(h[1], h[2](st)); } catch (e) {} return r; };
+      for (var k in f) { try { w[k] = f[k]; } catch (e) {} }
+      w.__fxLocal = 1; window[h[0]] = w; done++;
+    });
+    if (done < hooks.length && tries++ < 40) setTimeout(wrap, 250);
+  })();
+
+  var mt = 0;
+  (function tryMount() { if (!mount() && mt++ < 40) setTimeout(tryMount, 250); })();
+  fetchData();
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-lang],.lang-btn,.fx-lang button")) setTimeout(render, 50); });
+  try { new MutationObserver(function () { render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
+})();
+</script>
 </body>
 </html>
