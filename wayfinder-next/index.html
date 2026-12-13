@@ -11,6 +11,7 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    (function(){try{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('ffNotrack','1');if(q==='0')localStorage.removeItem('ffNotrack');if(localStorage.getItem('ffNotrack')==='1')window['ga-disable-G-NFMZDY1SL0']=true;}catch(e){}})();
     gtag('js', new Date());
     var FX_SRC = (new URLSearchParams(location.search).get('source') || '').toLowerCase();
     var FX_INSTORE = (FX_SRC === 'instore' || FX_SRC === 'kiosk' || location.search.indexOf('mode=kiosk') !== -1);
@@ -6576,6 +6577,40 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
     if (/[?&#]helper(=1)?\b/.test(location.search + location.hash)) open();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+
+<script id="fx-track-search">
+(function(){
+  if(!(window.FX_STORE&&typeof FX_STORE==="object"&&FX_STORE.TRACK_SEARCH)) return;
+  var last="", t=null;
+  function g(n){ try{ return (0,eval)(n); }catch(e){ return undefined; } }
+  function send(term,results,context){
+    term=String(term||"").trim().toLowerCase();
+    if(term.length<3||term===last) return;
+    clearTimeout(t);
+    t=setTimeout(function(){
+      last=term;
+      if(typeof fxTrack!=="function") return;
+      fxTrack("search",{search_term:term.slice(0,100),results:results,context:context});
+      if(!results) fxTrack("search_no_results",{search_term:term.slice(0,100),context:context});
+    },900);
+  }
+  var hooks=[["renderResults","searchInput","browse",function(st){return (st.filtered||[]).length;}],
+             ["renderFinderResults","finderSearch","finder",function(st){return (st.finderResults||[]).length;}],
+             ["renderKioskResults","kioskSearch","kiosk",function(st){return (st.kioskResults||[]).length;}]];
+  var tries=0;
+  (function wrap(){
+    var done=0;
+    hooks.forEach(function(h){
+      var f=g(h[0]); if(typeof f!=="function"){ return; }
+      if(f.__fxTs){ done++; return; }
+      var w=function(){ var r=f.apply(this,arguments); try{ var el=document.getElementById(h[1]), st=g("state"); if(el&&st) send(el.value,h[3](st),h[2]); }catch(e){} return r; };
+      for(var k in f){ try{ w[k]=f[k]; }catch(e){} }
+      w.__fxTs=1; window[h[0]]=w; done++;
+    });
+    if(done<hooks.length&&tries++<40) setTimeout(wrap,250);
+  })();
 })();
 </script>
 
