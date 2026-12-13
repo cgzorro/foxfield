@@ -6592,8 +6592,8 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
     t=setTimeout(function(){
       last=term;
       if(typeof fxTrack!=="function") return;
-      fxTrack("search",{search_term:term.slice(0,100),results:results,context:context});
-      if(!results) fxTrack("search_no_results",{search_term:term.slice(0,100),context:context});
+      fxTrack("search",{search_term:term.slice(0,100),results_count:results,search_context:context});
+      if(!results) fxTrack("search_no_results",{search_term:term.slice(0,100),search_context:context});
     },900);
   }
   var hooks=[["renderResults","searchInput","browse",function(st){return (st.filtered||[]).length;}],
