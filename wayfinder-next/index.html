@@ -6632,6 +6632,9 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
 .fxl-tip{margin:10px 0 0;font-size:.92rem}
 .fxl-src{margin:8px 0 0;font-size:.76rem;color:var(--text-muted)}
 .fxl-frost{margin:0 0 10px;padding:10px 14px;border-radius:10px;border:1px solid rgba(91,143,214,.45);background:rgba(91,143,214,.12);font-size:.9rem;line-height:1.4}
+.fxl--cold{border-color:rgba(91,143,214,.6)}.fxl--cold .fxl-dot{background:#5b8fd6;box-shadow:0 0 0 3px rgba(91,143,214,.25)}
+.fxl--heat{border-color:rgba(214,120,60,.6)}.fxl--heat .fxl-dot{background:#d6783c;box-shadow:0 0 0 3px rgba(214,120,60,.25)}
+.fxl-weed{margin:0 0 10px;padding:10px 14px;border-radius:10px;border:1px solid rgba(201,150,40,.5);background:rgba(201,150,40,.12);font-size:.9rem;line-height:1.4}
 body.kiosk-mode .fxl{display:none}
 @media (max-width:520px){.fxl-sep{display:none}.fxl-bits{flex-basis:100%}}
 </style>
@@ -6669,7 +6672,14 @@ body.kiosk-mode .fxl{display:none}
       tipDormantWet: "Rain did the work. Nothing to water today.",
       src: function (f, r) { return "Frost dates and yearly rain: NOAA 1991–2020 normals" + (f ? ", " + f : "") + ". Rain: National Weather Service" + (r ? ", " + r : "") + "."; },
       help: "Local help: ", frostNote: function (d) { return "Frost-tender plants in these results: the last frost here is usually around " + d + ". Wait until then to plant them outside, or cover them on cold nights."; },
-      label: "Local growing conditions", typical: "typical"
+      label: "Local growing conditions", typical: "typical",
+      until: "until", drought: "Drought, this county",
+      dr: { D0: "Abnormally dry", D1: "Moderate drought", D2: "Severe drought", D3: "Extreme drought", D4: "Exceptional drought" },
+      tipCold: "Cover tender plants tonight and bring hanging baskets and pots inside. Water dry beds before the cold arrives; moist soil holds heat.",
+      tipHeat: "Water early in the morning, give containers an extra drink, and hold off on new planting until it cools.",
+      tipDrought: "This county is in drought. New plantings need a deep, slow soak once or twice a week, and mulch helps hold it in.",
+      srcAlerts: "Alerts: National Weather Service.", srcDrought: "Drought data courtesy of NDMC, via droughtmonitor.unl.edu.", srcGeo: "Location: GeoNames.",
+      weed: function (n, alt) { return n + " is on the Kansas noxious weed list (Kansas Department of Agriculture)." + (alt ? " Good native alternatives: " + alt + "." : ""); }
     },
     es: {
       zone: "Zona", last: "Última helada", first: "Primera helada", season: "Temporada de cultivo", days: "días", rain24: "Lluvia, últimas 24 h",
@@ -6682,7 +6692,14 @@ body.kiosk-mode .fxl{display:none}
       tipDormantWet: "La lluvia hizo el trabajo. No hay que regar hoy.",
       src: function (f, r) { return "Fechas de helada y lluvia anual: normales NOAA 1991–2020" + (f ? ", " + f : "") + ". Lluvia: Servicio Meteorológico Nacional" + (r ? ", " + r : "") + "."; },
       help: "Ayuda local: ", frostNote: function (d) { return "Plantas sensibles a la helada en estos resultados: aquí la última helada suele ser alrededor del " + d + ". Espere hasta entonces para plantarlas afuera, o cúbralas en noches frías."; },
-      label: "Condiciones locales de cultivo", typical: "típico"
+      label: "Condiciones locales de cultivo", typical: "típico",
+      until: "hasta", drought: "Sequía, este condado",
+      dr: { D0: "Anormalmente seco", D1: "Sequía moderada", D2: "Sequía severa", D3: "Sequía extrema", D4: "Sequía excepcional" },
+      tipCold: "Cubra las plantas sensibles esta noche y entre las canastas colgantes y macetas. Riegue los canteros secos antes del frío; la tierra húmeda guarda el calor.",
+      tipHeat: "Riegue temprano en la mañana, dé agua extra a las macetas y espere a que refresque para plantar.",
+      tipDrought: "Este condado está en sequía. Las plantas nuevas necesitan un riego lento y profundo una o dos veces por semana, y el mantillo ayuda a conservarlo.",
+      srcAlerts: "Alertas: Servicio Meteorológico Nacional.", srcDrought: "Datos de sequía cortesía de NDMC, vía droughtmonitor.unl.edu.", srcGeo: "Ubicación: GeoNames.",
+      weed: function (n, alt) { return n + " está en la lista de malezas nocivas de Kansas (Departamento de Agricultura de Kansas)." + (alt ? " Buenas alternativas nativas: " + alt + "." : ""); }
     }
   };
   function t(k) { var L = T[isES() ? "es" : "en"]; return L[k]; }
@@ -6710,6 +6727,28 @@ body.kiosk-mode .fxl{display:none}
     return r.inches >= 0.5 ? t("tipSoak") : (r.inches >= 0.1 ? t("tipLight") : t("tipDry"));
   }
 
+  var QS = new URLSearchParams(location.search);
+  var ALERT_ES = { "Frost Advisory": "Aviso de helada", "Freeze Watch": "Vigilancia de congelación", "Freeze Warning": "Advertencia de congelación",
+    "Hard Freeze Watch": "Vigilancia de congelación severa", "Hard Freeze Warning": "Advertencia de congelación severa", "Heat Advisory": "Aviso de calor",
+    "Excessive Heat Watch": "Vigilancia de calor extremo", "Excessive Heat Warning": "Advertencia de calor extremo", "Extreme Heat Watch": "Vigilancia de calor extremo", "Extreme Heat Warning": "Advertencia de calor extremo" };
+  function activeAlert(d) {
+    var q = QS.get("fxalert");
+    if (q) return { event: q, kind: /heat/i.test(q) ? "heat" : "cold", ends: new Date(Date.now() + 15 * 3600000).toISOString() };
+    var now = Date.now();
+    return ((d && d.alerts) || []).filter(function (a) { return !a.ends || Date.parse(a.ends) > now; })[0] || null;
+  }
+  function alertText(a) {
+    var name = isES() ? (ALERT_ES[a.event] || a.event) : a.event, when = "";
+    try { if (a.ends) when = new Date(a.ends).toLocaleString(isES() ? "es-US" : "en-US", { weekday: "short", hour: "numeric" }); } catch (e) {}
+    return name + (when ? " " + t("until") + " " + when : "");
+  }
+  function droughtOf(d) {
+    var q = QS.get("fxdrought");
+    if (q && /^D[0-4]$/.test(q)) return { level: q };
+    var x = d && d.drought;
+    return x && /^D[0-4]$/.test(x.level || "") ? x : null;
+  }
+
   var bar = null;
   function render() {
     if (!bar || !data) return;
@@ -6719,6 +6758,9 @@ body.kiosk-mode .fxl{display:none}
     if (d.frost && d.frost.last) bits.push(t("lastShort") + fmt(d.frost.last));
     if (r && r.reliable) bits.push(t("rain24") + " " + inch(r.inches));
     var phase = s ? ({ frost: t("frostSeason"), grow: t("growing"), dormant: t("dormant") })[s.phase] : "";
+    var al = activeAlert(d), dr = droughtOf(d);
+    if (al) phase = alertText(al);
+    bar.className = "fxl" + (al ? " fxl--" + al.kind : "");
     var h = '<button type="button" class="fxl-sum" aria-expanded="' + open + '" aria-controls="fxlBody">' +
       '<span class="fxl-dot" aria-hidden="true"></span>' +
       (phase ? '<b>' + esc(phase) + '</b><span class="fxl-sep" aria-hidden="true">·</span>' : "") +
@@ -6733,12 +6775,17 @@ body.kiosk-mode .fxl{display:none}
       }
       tiles.push([t("rain24"), r && r.reliable ? inch(r.inches) : t("noRain")]);
       if (d.rainNormal) tiles.push([t("yearRain"), d.rainNormal.inches + "″"]);
-      var tp = tip(d, s), ext = extName(d.state || (window.FX_HELPER_KNOW && window.FX_HELPER_KNOW.zip && (window.FX_HELPER_KNOW.zip[ZIP.slice(0, 3)] || "").split(",")[1]));
+      if (dr) tiles.push([t("drought"), t("dr")[dr.level]]);
+      var tp = tip(d, s);
+      if (dr && dr.level !== "D0" && (!s || s.phase === "grow")) tp = t("tipDrought");
+      if (al) tp = t(al.kind === "heat" ? "tipHeat" : "tipCold");
+      var ext = extName(d.state || (window.FX_HELPER_KNOW && window.FX_HELPER_KNOW.zip && (window.FX_HELPER_KNOW.zip[ZIP.slice(0, 3)] || "").split(",")[1]));
       var fsrc = d.frost && d.frost.station ? titleCase(d.frost.station) + (d.frost.miles != null ? " (" + d.frost.miles + " mi)" : "") : "";
       var rsrc = r && r.station ? r.station + (r.miles != null ? " (" + r.miles + " mi)" : "") : "";
       h += '<div class="fxl-body" id="fxlBody"><div class="fxl-tiles">' + tiles.map(function (x) { return '<div class="fxl-tile"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; }).join("") + '</div>' +
         (tp ? '<p class="fxl-tip">' + esc(tp) + '</p>' : "") +
-        '<p class="fxl-src">' + esc(t("src")(fsrc, rsrc)) + (ext ? " " + esc(t("help")) + esc(ext) + "." : "") + '</p></div>';
+        '<p class="fxl-src">' + esc(t("src")(fsrc, rsrc)) + (al ? " " + esc(t("srcAlerts")) : "") + (dr ? " " + esc(t("srcDrought")) : "") + " " + esc(t("srcGeo")) +
+        (ext ? " " + esc(t("help")) + esc(ext) + "." : "") + '</p></div>';
     }
     bar.innerHTML = h;
   }
@@ -6796,6 +6843,38 @@ body.kiosk-mode .fxl{display:none}
     if (!el) { el = document.createElement("div"); el.id = id; el.className = "fxl-frost"; el.setAttribute("data-no-i18n", ""); host.parentNode.insertBefore(el, host); }
     el.textContent = t("frostNote")(fmt(data.frost.last));
   }
+  /* Kansas noxious weed list (K.A.R. 4-8-44, updated May 2026). Note appears only when a search names one. */
+  var WEEDS = { KS: [
+    [/\bamur honeysuckle|lonicera maackii/i, "Amur honeysuckle", "northern bush honeysuckle, coral honeysuckle, gray dogwood"],
+    [/\bkudzu|pueraria/i, "Kudzu", "Virginia creeper, trumpet creeper"],
+    [/\bteasel|dipsacus/i, "Teasel", "rattlesnake master, purple coneflower"],
+    [/\b(spotted|diffuse|russian) knapweed|\bknapweed|centaurea (stoebe|diffusa)|rhaponticum repens/i, "Knapweed", "blazing star, purple prairie clover"],
+    [/\bsericea|lespedeza cuneata/i, "Sericea lespedeza", "roundhead bush clover, purple prairie clover"],
+    [/\bjohnson ?grass|sorghum halepense/i, "Johnsongrass", "switchgrass, Indiangrass"],
+    [/\bquack ?grass|elymus repens|agropyron repens/i, "Quackgrass", "little bluestem, prairie dropseed"],
+    [/\bfield bindweed|convolvulus arvensis/i, "Field bindweed", ""],
+    [/\bmusk thistle|carduus nutans/i, "Musk thistle", ""],
+    [/\bcanada thistle|cirsium arvense/i, "Canada thistle", ""],
+    [/\bleafy spurge|euphorbia (esula|virgata)/i, "Leafy spurge", ""],
+    [/\bhoary cress|cardaria draba|lepidium draba/i, "Hoary cress", ""],
+    [/\bbur ragweed|ambrosia grayi/i, "Bur ragweed", ""]
+  ] };
+  function storeState() {
+    if (data && data.state) return data.state;
+    try { return ((window.FX_HELPER_KNOW.zip[ZIP.slice(0, 3)] || "").split(",")[1] || "").trim(); } catch (e) { return ""; }
+  }
+  function weedNote(context) {
+    var box = { browse: "results", finder: "finderResults", kiosk: "kioskResults" }[context];
+    var inp = document.getElementById({ browse: "searchInput", finder: "finderSearch", kiosk: "kioskSearch" }[context]);
+    var host = document.getElementById(box); if (!host) return;
+    var id = "fxlWeed-" + context, el = document.getElementById(id);
+    var q = String((inp && inp.value) || "").trim(), list = WEEDS[storeState()] || [], hit = null;
+    if (q.length >= 4) for (var i = 0; i < list.length; i++) if (list[i][0].test(q)) { hit = list[i]; break; }
+    if (!hit) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = id; el.className = "fxl-weed"; el.setAttribute("data-no-i18n", ""); el.setAttribute("role", "note"); host.parentNode.insertBefore(el, host); }
+    var txt = t("weed")(hit[1], hit[2]);
+    if (el.textContent !== txt) { el.textContent = txt; track("noxious_weed_note", { search_term: q.toLowerCase().slice(0, 100), item_name: hit[1], search_context: context }); }
+  }
   function g(n) { try { return (0, eval)(n); } catch (e) { return undefined; } }
   var hooks = [["renderResults", "browse", function (st) { return st.filtered; }], ["renderFinderResults", "finder", function (st) { return st.finderResults; }], ["renderKioskResults", "kiosk", function (st) { return st.kioskResults; }]];
   var tries = 0;
@@ -6804,7 +6883,7 @@ body.kiosk-mode .fxl{display:none}
     hooks.forEach(function (h) {
       var f = g(h[0]); if (typeof f !== "function") return;
       if (f.__fxLocal) { done++; return; }
-      var w = function () { var r = f.apply(this, arguments); try { var st = g("state"); if (st) frostNote(h[1], h[2](st)); } catch (e) {} return r; };
+      var w = function () { var r = f.apply(this, arguments); try { var st = g("state"); if (st) frostNote(h[1], h[2](st)); } catch (e) {} try { weedNote(h[1]); } catch (e) {} return r; };
       for (var k in f) { try { w[k] = f[k]; } catch (e) {} }
       w.__fxLocal = 1; window[h[0]] = w; done++;
     });
