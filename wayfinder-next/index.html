@@ -6715,13 +6715,13 @@ body.kiosk-mode .fxl{display:none}
   };
   function t(k) { var L = T[isES() ? "es" : "en"]; return L[k]; }
 
-  var data = null, open = false;
+  var data = null, open = false, openedByDefault = false;
   /* Optional: show the details panel on arrival (FX_STORE.LOCAL_CONDITIONS.openByDefault). Phones stay collapsed;
      a visitor's own open/close choice is remembered for the session. */
   try {
     var pref = sessionStorage.getItem("fx-local-open");
     if (pref === "1" || pref === "0") open = pref === "1";
-    else if (C.openByDefault && window.matchMedia && window.matchMedia("(min-width: 700px)").matches) open = true;
+    else if (C.openByDefault && window.matchMedia && window.matchMedia("(min-width: 700px)").matches) open = openedByDefault = true;
   } catch (e) { open = !!C.openByDefault; }
   try { var c = JSON.parse(localStorage.getItem(KEY) || "null"); if (c && Date.now() - c.at < TTL) data = c.d; } catch (e) {}
   if (!data && S.FROST) data = { frost: { last: S.FROST.last, first: S.FROST.first, station: S.FROST.place }, fallback: true };
@@ -6833,6 +6833,7 @@ body.kiosk-mode .fxl{display:none}
       open = !open; render();
       try { sessionStorage.setItem("fx-local-open", open ? "1" : "0"); } catch (e) {}
       if (open) track("local_conditions_open", { zip: ZIP });
+      else track("local_conditions_close", { zip: ZIP, mode: openedByDefault ? "default_open" : "user_open" });
     });
     render();
     return true;
