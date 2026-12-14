@@ -1,0 +1,43 @@
+name: Foxfield daily health check
+# Runs every morning. If anything is broken, this run fails and GitHub emails the repo owner.
+on:
+  schedule:
+    - cron: "17 13 * * *"   # 7:17 AM Central (standard time)
+  workflow_dispatch: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check data service and sites
+        shell: bash
+        run: |
+          set -u
+          fail=0
+          get() { curl -sS --retry 3 --retry-delay 20 --max-time 60 "$1"; }
+          code() { curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 --max-time 60 "$1"; }
+
+          echo "== api.foxfield.studio /local (Olathe 66062) =="
+          L=$(get "https://api.foxfield.studio/local?zip=66062&debug=1") || L='{}'
+          echo "$L" | jq -c '{frost:.frost.last, months:(.rainMonthly|length), rain24:(.rain24!=null), drought:.drought.level, weeds:(.weeds.list|length), soil:.soil.texture, notes:.notes}' || true
+          [ "$(echo "$L" | jq -r '.frost.last // empty')" != "" ] || { echo "::error::Frost dates missing (NOAA normals)"; fail=1; }
+          [ "$(echo "$L" | jq -r '.rainMonthly | length')" = "12" ] || { echo "::error::Monthly rain averages missing (NOAA monthly normals)"; fail=1; }
+          [ "$(echo "$L" | jq -r '.weeds.list | length')" -gt 0 ] 2>/dev/null || { echo "::error::Kansas weed list missing"; fail=1; }
+          # These come from live services that can hiccup; warn instead of failing
+          [ "$(echo "$L" | jq -r '.rain24 // empty')" != "" ] || echo "::warning::24-hour rain missing today (National Weather Service)"
+          [ "$(echo "$L" | jq -r '.drought.level // empty')" != "" ] || echo "::warning::Drought level missing today (US Drought Monitor)"
+          [ "$(echo "$L" | jq -r '.soil.texture // empty')" != "" ] || echo "::warning::Soil type missing today (USDA Soil Data Access)"
+          [ "$(echo "$L" | jq -r 'has("alerts")')" = "true" ] || echo "::warning::Weather alert lookup failed today (National Weather Service)"
+
+          echo "== api.foxfield.studio /native =="
+          N=$(get "https://api.foxfield.studio/native?sci=Echinacea%20purpurea") || N='{}'
+          echo "$N" | jq -c . || true
+          [ "$(echo "$N" | jq -r '.native')" = "true" ] || { echo "::error::USDA native-plant check failing"; fail=1; }
+
+          echo "== Sites =="
+          for u in https://foxfield.studio/wayfinder/ https://foxfield.studio/wayfinder-next/ https://app.foxfield.studio/ https://foxfield.studio/lenexa-pilot/; do
+            c=$(code "$u"); echo "$c $u"
+            [ "$c" = "200" ] || { echo "::error::$u returned $c"; fail=1; }
+          done
+
+          exit $fail
