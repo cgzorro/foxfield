@@ -3056,7 +3056,7 @@ body.kiosk-mode main,body.kiosk-mode #kioskView{padding-bottom:96px}
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="/wayfinder/store.js?v=724e5bff23"></script>
+  <script src="/wayfinder/store.js?v=88f78eae70"></script>
   <script>
     (function(){var S=window.FX_STORE||{},slots=S.SLOTS||{},ph=S.PLACEHOLDERS||{};
       document.querySelectorAll("[data-store-slot]").forEach(function(el){var k=el.getAttribute("data-store-slot");if(k in slots)el.innerHTML=slots[k];});
@@ -6618,6 +6618,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
 .fxl-sum:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:14px}
 .fxl-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
 .fxl-sum b{font-weight:700}
+.fxl-sum .fxl-bits{font-size:.85rem}
 .fxl-sep{opacity:.5}
 .fxl-bits{color:var(--text-muted)}
 .fxl-more{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--accent);font-size:.85rem}
@@ -6644,7 +6645,7 @@ body.kiosk-mode .fxh-opt b{font-size:1.15rem}
 .fxl--heat{border-color:rgba(214,120,60,.6)}.fxl--heat .fxl-dot{background:#d6783c;box-shadow:0 0 0 3px rgba(214,120,60,.25)}
 .fxl-weed{margin:0 0 10px;padding:10px 14px;border-radius:10px;border:1px solid rgba(201,150,40,.5);background:rgba(201,150,40,.12);font-size:.9rem;line-height:1.4}
 body.kiosk-mode .fxl{display:none}
-@media (max-width:520px){.fxl-sep{display:none}.fxl-bits{flex-basis:100%}}
+@media (max-width:520px){.fxl-sep{display:none}.fxl-bits{flex-basis:100%}.fxl-sum b{flex:1 1 0;min-width:0}.fxl-dot{align-self:flex-start;margin-top:.45em}}
 </style>
 <script id="fx-local">/* Foxfield local conditions: slim expandable bar under the hero + frost note on tender-plant results.
    Opt-in per store: FX_STORE.LOCAL_CONDITIONS = { zip: "66062", worker: "https://…workers.dev" } */
@@ -6681,6 +6682,21 @@ body.kiosk-mode .fxl{display:none}
       src: function (f, r) { return "Frost dates and rain averages: NOAA 1991–2020 normals" + (f ? ", " + f : "") + ". Rain: National Weather Service" + (r ? ", " + r : "") + "."; },
       help: "Local help: ", frostNote: function (d) { return "Frost-tender plants in these results: the last frost here is usually around " + d + ". Wait until then to plant them outside, or cover them on cold nights."; },
       label: "Local growing conditions", typical: "typical",
+      hl: {
+        cold: function (a) { return a + ": cover tender plants tonight"; },
+        heat: function (a) { return a + ": water early, hold off planting"; },
+        drought: "Drought in this county: water new plantings deeply",
+        waitFrost: function (d) { return "Last frost usually ~" + d + ": hold tomatoes and annuals until then"; },
+        planWinter: "Winter: a good time to plan spring beds",
+        safe: "Last frost has passed: safe to plant tomatoes and annuals",
+        soaked: "Good soaking rain: skip watering today",
+        dry: "Dry spell: water new plantings",
+        prime: "Prime planting season",
+        fall: "Fall is great for planting trees and shrubs",
+        firstSoon: function (d) { return "First frost usually ~" + d + ": bring tender plants in soon"; },
+        dormantWet: "Dormant season: rain took care of watering",
+        dormant: "Dormant season: water new evergreens on mild, dry days"
+      },
       until: "until", drought: "Drought, this county", monthly: "Average rain by month", inMonth: "in",
       mi: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
       dr: { D0: "Abnormally dry", D1: "Moderate drought", D2: "Severe drought", D3: "Extreme drought", D4: "Exceptional drought" },
@@ -6702,6 +6718,21 @@ body.kiosk-mode .fxl{display:none}
       src: function (f, r) { return "Fechas de helada y promedios de lluvia: normales NOAA 1991–2020" + (f ? ", " + f : "") + ". Lluvia: Servicio Meteorológico Nacional" + (r ? ", " + r : "") + "."; },
       help: "Ayuda local: ", frostNote: function (d) { return "Plantas sensibles a la helada en estos resultados: aquí la última helada suele ser alrededor del " + d + ". Espere hasta entonces para plantarlas afuera, o cúbralas en noches frías."; },
       label: "Condiciones locales de cultivo", typical: "típico",
+      hl: {
+        cold: function (a) { return a + ": cubra las plantas sensibles esta noche"; },
+        heat: function (a) { return a + ": riegue temprano y espere para plantar"; },
+        drought: "Sequía en este condado: riegue a fondo las plantas nuevas",
+        waitFrost: function (d) { return "Última helada ~" + d + ": espere para plantar tomates y anuales"; },
+        planWinter: "Invierno: buen momento para planear los canteros de primavera",
+        safe: "Ya pasó la última helada: puede plantar tomates y anuales",
+        soaked: "Buena lluvia: no hace falta regar hoy",
+        dry: "Días secos: riegue las plantas nuevas",
+        prime: "Plena temporada de siembra",
+        fall: "El otoño es ideal para plantar árboles y arbustos",
+        firstSoon: function (d) { return "Primera helada ~" + d + ": entre pronto las plantas sensibles"; },
+        dormantWet: "Temporada de reposo: la lluvia ya regó",
+        dormant: "Temporada de reposo: riegue los siempreverdes nuevos en días templados y secos"
+      },
       until: "hasta", drought: "Sequía, este condado", monthly: "Lluvia promedio por mes", inMonth: "en",
       mi: ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
       dr: { D0: "Anormalmente seco", D1: "Sequía moderada", D2: "Sequía severa", D3: "Sequía extrema", D4: "Sequía excepcional" },
@@ -6714,14 +6745,14 @@ body.kiosk-mode .fxl{display:none}
   };
   function t(k) { var L = T[isES() ? "es" : "en"]; return L[k]; }
 
-  var data = null, open = false, openedByDefault = false;
+  var data = null, open = false, openedByDefault = false, userChose = false;
   /* Optional: show the details panel on arrival (FX_STORE.LOCAL_CONDITIONS.openByDefault). Phones stay collapsed;
      a visitor's own open/close choice is remembered for the session. */
   try {
     var pref = sessionStorage.getItem("fx-local-open");
-    if (pref === "1" || pref === "0") open = pref === "1";
-    else if (C.openByDefault && window.matchMedia && window.matchMedia("(min-width: 700px)").matches) open = openedByDefault = true;
-  } catch (e) { open = !!C.openByDefault; }
+    if (pref === "1" || pref === "0") { open = pref === "1"; userChose = true; }
+    else if (C.openByDefault === true && window.matchMedia && window.matchMedia("(min-width: 700px)").matches) open = openedByDefault = true;
+  } catch (e) { open = C.openByDefault === true; }
   try { var c = JSON.parse(localStorage.getItem(KEY) || "null"); if (c && Date.now() - c.at < TTL) data = c.d; } catch (e) {}
   if (!data && S.FROST) data = { frost: { last: S.FROST.last, first: S.FROST.first, station: S.FROST.place }, fallback: true };
 
@@ -6777,6 +6808,29 @@ body.kiosk-mode .fxl{display:none}
       '</div><div class="fxl-spark-cap"><span>' + mi[0] + '</span><em>' + esc(names[cur] + " " + m[cur].toFixed(1) + "″") + '</em><span>' + mi[11] + '</span></div></div>';
   }
 
+  /* One plain-language line for the collapsed bar: the most useful thing to know today */
+  function headline(d, s, al, dr) {
+    var H = t("hl"), now = today(), r = d && d.rain24, DAY = 86400000;
+    if (al) return H[al.kind === "heat" ? "heat" : "cold"](alertText(al));
+    if (dr && dr.level !== "D0" && s && s.phase === "grow") return H.drought;
+    if (!s) return "";
+    if (s.phase === "frost") return now.getMonth() <= 0 && (s.lf - now) > 60 * DAY ? H.planWinter : H.waitFrost(fmt(d.frost.last));
+    if (s.phase === "grow") {
+      if (now - s.lf < 21 * DAY) return H.safe;
+      if (s.ff - now < 21 * DAY) return H.firstSoon(fmt(d.frost.first));
+      if (r && r.reliable && r.inches >= 0.5) return H.soaked;
+      if (r && r.reliable && r.inches < 0.1 && now.getMonth() >= 5 && now.getMonth() <= 7) return H.dry;
+      return now.getMonth() >= 8 ? H.fall : H.prime;
+    }
+    return r && r.reliable && r.inches >= 0.1 ? H.dormantWet : H.dormant;
+  }
+  /* "alerts" mode: open the details on their own only when something urgent is happening */
+  function urgent(d) { var s = season(d), dr = droughtOf(d); return !!(activeAlert(d) || (dr && dr.level !== "D0" && s && s.phase === "grow")); }
+  function maybeAutoOpen() {
+    if (C.openByDefault !== "alerts" || userChose || !data) return;
+    if (urgent(data) && !open) { open = openedByDefault = true; render(); }
+  }
+
   var bar = null;
   function render() {
     if (!bar || !data) return;
@@ -6785,9 +6839,10 @@ body.kiosk-mode .fxl{display:none}
     if (z) bits.push(t("zone") + " " + z);
     if (d.frost && d.frost.last) bits.push(t("lastShort") + fmt(d.frost.last));
     if (r && r.reliable) bits.push(t("rain24") + " " + inch(r.inches));
-    var phase = s ? ({ frost: t("frostSeason"), grow: t("growing"), dormant: t("dormant") })[s.phase] : "";
     var al = activeAlert(d), dr = droughtOf(d);
-    if (al) phase = alertText(al);
+    var phase = headline(d, s, al, dr);
+    bits = bits.filter(function (b) { return b.indexOf(t("rain24")) !== 0; }); /* rain lives in the details */
+    if (d.frost && phase.indexOf(fmt(d.frost.last)) >= 0) bits = bits.filter(function (b) { return b.indexOf(t("lastShort")) !== 0; });
     bar.className = "fxl" + (al ? " fxl--" + al.kind : "");
     var h = '<button type="button" class="fxl-sum" aria-expanded="' + open + '" aria-controls="fxlBody">' +
       '<span class="fxl-dot" aria-hidden="true"></span>' +
@@ -6829,12 +6884,12 @@ body.kiosk-mode .fxl{display:none}
     hero.parentNode.insertBefore(bar, hero.nextSibling);
     bar.addEventListener("click", function (e) {
       if (!e.target.closest(".fxl-sum")) return;
-      open = !open; render();
+      open = !open; userChose = true; render();
       try { sessionStorage.setItem("fx-local-open", open ? "1" : "0"); } catch (e) {}
       if (open) track("local_conditions_open", { zip: ZIP });
       else track("local_conditions_close", { zip: ZIP, mode: openedByDefault ? "default_open" : "user_open" });
     });
-    render();
+    render(); maybeAutoOpen();
     return true;
   }
 
@@ -6844,7 +6899,7 @@ body.kiosk-mode .fxl{display:none}
       data = d;
       try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), d: d })); } catch (e) {}
       window.FX_LOCAL = d;
-      render();
+      render(); maybeAutoOpen();
       try { window.dispatchEvent(new CustomEvent("fx-local", { detail: d })); } catch (e) {}
     }).catch(function () {});
   }
