@@ -151,6 +151,7 @@ html[data-theme="light"] .tg::before{content:"\1F319"}
 .form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:start}
 .form-field{display:grid;gap:5px;min-width:0}
 .form-field.full{grid-column:1/-1}
+.form-field[hidden]{display:none}
 .form-field label{font-family:"Spline Sans Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
 .form-field input,.form-field select,.form-field textarea{
   width:100%;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.026);color:var(--ink);
@@ -396,6 +397,7 @@ html[data-theme="light"] .form-field input,html[data-theme="light"] .form-field 
           <label for="interestType" data-i18n="formType">Interest</label>
           <select id="interestType" name="interest" required>
             <option value="" data-i18n="formTypePlaceholder">Choose one</option>
+            <option value="Wayfinder demo" data-i18n="formTypeWayfinder">Wayfinder demo</option>
             <option value="Garden center / nursery" data-i18n="formTypeGarden">Garden center / nursery</option>
             <option value="Platform / POS partner" data-i18n="formTypePlatform">Platform / POS partner</option>
             <option value="Landscape consultant" data-i18n="formTypeConsultant">Landscape consultant</option>
@@ -403,8 +405,25 @@ html[data-theme="light"] .form-field input,html[data-theme="light"] .form-field 
             <option value="Other" data-i18n="formTypeOther">Other</option>
           </select>
         </div>
+        <div class="form-field" data-wayfinder-field hidden>
+          <label for="nurseryName" data-i18n="formNursery">Nursery or garden center name</label>
+          <input id="nurseryName" name="nursery_name" type="text" autocomplete="organization" maxlength="160" required disabled>
+        </div>
+        <div class="form-field" data-wayfinder-field hidden>
+          <label for="nurseryLocation" data-i18n="formLocation">City and state</label>
+          <input id="nurseryLocation" name="nursery_location" type="text" maxlength="160" required disabled>
+        </div>
+        <div class="form-field" data-wayfinder-field hidden>
+          <label for="nurseryCount" data-i18n="formLocationCount">Number of locations (optional)</label>
+          <select id="nurseryCount" name="nursery_count" disabled>
+            <option value="" data-i18n="formTypePlaceholder">Choose one</option>
+            <option value="1">1</option>
+            <option value="2–3">2–3</option>
+            <option value="4+">4+</option>
+          </select>
+        </div>
         <div class="form-field full">
-          <label for="interestMessage" data-i18n="formMessage">Note</label>
+          <label id="interestMessageLabel" for="interestMessage" data-i18n="formMessage">Note</label>
           <textarea id="interestMessage" name="message" placeholder="What caught your eye, or what workflow are you trying to solve?" required></textarea>
         </div>
       </div>
@@ -487,6 +506,11 @@ html[data-theme="light"] .form-field input,html[data-theme="light"] .form-field 
     'formEmail':['Email','Email'],
     'formType':['Interest','Interés'],
     'formTypePlaceholder':['Choose one','Elige una opción'],
+    'formTypeWayfinder':['Wayfinder demo','Demo de Wayfinder'],
+    'formNursery':['Nursery or garden center name','Nombre del vivero o centro de jardinería'],
+    'formLocation':['City and state','Ciudad y estado'],
+    'formLocationCount':['Number of locations (optional)','Número de sucursales (opcional)'],
+    'formDemoNote':['What would you like to see in a demo? (optional)','¿Qué te gustaría ver en una demo? (opcional)'],
     'formTypeGarden':['Garden center / nursery','Centro de jardinería / vivero'],
     'formTypePlatform':['Platform / POS partner','Plataforma / socio POS'],
     'formTypeConsultant':['Landscape consultant','Consultor de paisaje'],
@@ -559,6 +583,35 @@ html[data-theme="light"] .form-field input,html[data-theme="light"] .form-field 
   /* soft interest form: preview-safe capture until a backend endpoint is wired */
   var interestForm=document.getElementById('interestForm');
   var formStatus=document.getElementById('formStatus');
+  var interestType=document.getElementById('interestType');
+  var messageField=document.getElementById('interestMessage');
+  var messageLabel=document.getElementById('interestMessageLabel');
+  var generalPlaceholder=messageField.placeholder;
+  var nurseryFields=interestForm.querySelectorAll('[data-wayfinder-field]');
+  function syncInquiryFields(){
+    var isWayfinder=interestType.value==='Wayfinder demo';
+    nurseryFields.forEach(function(field){
+      field.hidden=!isWayfinder;
+      field.querySelector('input, select').disabled=!isWayfinder;
+    });
+    messageField.required=!isWayfinder;
+    messageField.placeholder=isWayfinder?'':generalPlaceholder;
+    var labelKey=isWayfinder?'formDemoNote':'formMessage';
+    messageLabel.dataset.i18n=labelKey;
+    messageLabel.textContent=D[labelKey][root.lang==='es'?1:0];
+  }
+  interestType.addEventListener('change',syncInquiryFields);
+  window.addEventListener('pageshow',syncInquiryFields);
+  window.addEventListener('hashchange',function(){
+    if(location.hash==='#contact' && new URLSearchParams(location.search).get('inquiry')==='wayfinder'){
+      interestType.value='Wayfinder demo';
+      syncInquiryFields();
+    }
+  });
+  if(new URLSearchParams(location.search).get('inquiry')==='wayfinder'){
+    interestType.value='Wayfinder demo';
+  }
+  syncInquiryFields();
   var FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbwt9m9cCh4AcbhxIRDjzz6Uq9c4xAUjXYTK0oYMXW6h6uTKV97i12J-99EXKFwQvlvx/exec';
   function setFormStatus(msg){ if(formStatus){ formStatus.textContent=msg||''; } }
   function buildInquiryText(fd){
@@ -592,6 +645,19 @@ html[data-theme="light"] .form-field input,html[data-theme="light"] .form-field 
       e.preventDefault();
       if(!interestForm.checkValidity()){ interestForm.reportValidity(); return; }
       var fd=new FormData(interestForm);
+      if(fd.get('interest')==='Wayfinder demo'){
+        // Keep the details in the message consumed by the existing inquiry endpoint.
+        var details=[
+          'Nursery or garden center: '+fd.get('nursery_name').trim(),
+          'City and state: '+fd.get('nursery_location').trim()
+        ];
+        if(fd.get('nursery_count')) details.push('Number of locations: '+fd.get('nursery_count'));
+        if(fd.get('message').trim()) details.push('',fd.get('message').trim());
+        fd.set('message',details.join('\n'));
+        fd.delete('nursery_name');
+        fd.delete('nursery_location');
+        fd.delete('nursery_count');
+      }
       var submit=interestForm.querySelector('.form-submit');
       if(submit){ if(submit.disabled) return; submit.disabled=true; submit.textContent=FM('preparing'); }
       if(FORM_ENDPOINT){
@@ -599,6 +665,7 @@ html[data-theme="light"] .form-field input,html[data-theme="light"] .form-field 
           if(!d||!d.ok) throw new Error('Submission failed');
           setFormStatus(FM('thanks')); try{if(window.gtag) gtag('event','quote_request',{page:'home',interest:fd.get('interest')});}catch(e){}
           interestForm.reset();
+          syncInquiryFields();
         }).catch(function(){
           try{if(window.gtag) gtag('event','quote_request_error',{page:'home'});}catch(e){}
           var inquiry=buildInquiryText(fd);
