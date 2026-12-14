@@ -10,6 +10,7 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    (function(){try{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('ffNotrack','1');if(q==='0')localStorage.removeItem('ffNotrack');if(localStorage.getItem('ffNotrack')==='1')window['ga-disable-G-NFMZDY1SL0']=true;}catch(e){}})();
     gtag('js', new Date());
     var FX_SRC = (new URLSearchParams(location.search).get('source') || '').toLowerCase();
     var FX_INSTORE = (FX_SRC === 'instore' || FX_SRC === 'kiosk' || location.search.indexOf('mode=kiosk') !== -1);
@@ -3055,7 +3056,7 @@ body.kiosk-mode main,body.kiosk-mode #kioskView{padding-bottom:96px}
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="/wayfinder/store.js"></script>
+  <script src="/wayfinder/store.js?v=c8f0d15cd8"></script>
   <script>
     (function(){var S=window.FX_STORE||{},slots=S.SLOTS||{},ph=S.PLACEHOLDERS||{};
       document.querySelectorAll("[data-store-slot]").forEach(function(el){var k=el.getAttribute("data-store-slot");if(k in slots)el.innerHTML=slots[k];});
@@ -5506,7 +5507,7 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
       if(!t.classList) return;
       if(t.classList.contains("fx-close-btn")) closePanel();
       else if(t.classList.contains("fx-rm")) remove(t.getAttribute("data-key"));
-      else if(t.classList.contains("fx-step")){ var sk=t.getAttribute("data-key"), sd=t.classList.contains("fx-inc")?1:-1, si, sit=null; for(si=0;si<list.length;si++){ if(keyOf(list[si])===sk){ sit=list[si]; break; } } if(sit){ sit.qty=Math.max(1,(sit.qty||1)+sd); save(); syncFab(); track("list_qty_change",{item_sku:sk,qty:sit.qty}); var qn=t.parentNode&&t.parentNode.querySelector(".fx-qn"); if(qn) qn.textContent=sit.qty; var qw=document.getElementById("fxQrWrap"); if(qw&&qw.classList.contains("show")){ var qim=qw.querySelector("img"); if(qim) qim.src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data="+encodeURIComponent(listUrl()); } } }
+      else if(t.classList.contains("fx-step")){ var sk=t.getAttribute("data-key"), sd=t.classList.contains("fx-inc")?1:-1, si, sit=null; for(si=0;si<list.length;si++){ if(keyOf(list[si])===sk){ sit=list[si]; break; } } if(sit&&sd<0&&(sit.qty||1)<=1&&window.FX_STORE&&typeof FX_STORE==="object"&&FX_STORE.LIST_DEC_REMOVES){ remove(sk); return; } if(sit){ sit.qty=Math.max(1,(sit.qty||1)+sd); save(); syncFab(); track("list_qty_change",{item_sku:sk,qty:sit.qty}); var qn=t.parentNode&&t.parentNode.querySelector(".fx-qn"); if(qn) qn.textContent=sit.qty; var qw=document.getElementById("fxQrWrap"); if(qw&&qw.classList.contains("show")){ var qim=qw.querySelector("img"); if(qim) qim.src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data="+encodeURIComponent(listUrl()); } } }
       else if(t.classList.contains("fx-clear-btn")) clearAll();
       else if(t.classList.contains("fx-print-btn")) printList();
       else if(t.classList.contains("fx-save-btn")) saveCurrentAs();
@@ -5750,6 +5751,1183 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
     window.fxEnterKiosk=enter; window.fxResetKiosk=reset;
     try{ var k=(new URLSearchParams(location.search).get("kiosk")||"").toLowerCase(); if(["1","front","back","true"].indexOf(k)>=0 || location.hash==="#kiosk") enter(false); }catch(e){}
   };
+})();
+</script>
+<style id="fx-helper-css">.fxh-entry{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:4px 2px;border:0;background:none;color:var(--text-muted,#b7c4da);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
+.fxh-entry:hover{color:var(--text,#fff);text-decoration-color:currentColor}
+.fxh-entry:active{transform:scale(.98)}
+.fxh-entry svg{width:17px;height:17px;color:var(--fxh-accent,var(--accent,#7bd05f));flex:none}
+.fxh-dymbox{margin-top:10px;font-weight:600}
+.fxh-dym{font:inherit;font-weight:700;color:var(--fxh-accent,var(--accent,#7bd05f));background:none;border:0;border-bottom:2px solid currentColor;padding:0 1px;margin:0 3px;cursor:pointer}
+html.fxh-lock,html.fxh-lock body{overflow:hidden}
+.fxh{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px}
+.fxh[hidden]{display:none}
+.fxh-scrim{position:absolute;inset:0;background:rgba(8,10,8,.62);backdrop-filter:blur(3px);animation:fxhFade .2s ease}
+.fxh-sheet{position:relative;width:min(780px,100%);max-height:min(88vh,920px);display:flex;flex-direction:column;background:var(--card-bg,#1d211a);color:var(--text,#eef4ff);border:1px solid var(--border,#3a3f33);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;animation:fxhUp .28s cubic-bezier(.2,.7,.2,1)}
+.fxh-top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border,#3a3f33)}
+.fxh-ttl{font-weight:800;letter-spacing:.02em;font-size:1rem}
+.fxh-dots{display:flex;gap:6px;margin-left:auto}
+.fxh-dots i{width:22px;height:5px;border-radius:5px;background:var(--border,#3a3f33);transition:background .25s}
+.fxh-dots i.on{background:var(--fxh-accent,var(--accent,#7bd05f))}
+.fxh-back,.fxh-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--border,#3a3f33);background:transparent;color:inherit;font-size:1.25rem;line-height:1;cursor:pointer;flex:none}
+.fxh-x{margin-left:4px}
+.fxh-back:hover,.fxh-x:hover{background:color-mix(in srgb,var(--text,#fff) 8%,transparent)}
+.fxh-body{padding:20px 22px 24px;overflow:auto;-webkit-overflow-scrolling:touch}
+.fxh-q{margin:0 0 6px;font-size:1.45rem;line-height:1.25;outline:none}
+.fxh-sub{margin:0 0 18px;color:var(--text-muted,#b7c4da);font-size:.98rem}
+.fxh-note{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 12%,transparent);border-left:4px solid var(--fxh-accent,var(--accent,#7bd05f));font-weight:600}
+.fxh-tip{margin:0 0 16px;color:var(--text-muted,#b7c4da);font-style:italic}
+.fxh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fxh-compass{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fxh-opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:68px;padding:13px 15px;text-align:left;border-radius:16px;border:1.5px solid var(--border,#3a3f33);background:var(--input-bg,rgba(255,255,255,.03));color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
+.fxh-opt b{font-size:1.02rem}
+.fxh-opt span{font-size:.86rem;color:var(--text-muted,#b7c4da)}
+.fxh-opt:hover{border-color:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 70%,transparent)}
+.fxh-opt:active{transform:scale(.985)}
+.fxh-opt.on{border-color:var(--fxh-accent,var(--accent,#7bd05f));background:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 16%,transparent);box-shadow:inset 0 0 0 1px var(--fxh-accent,var(--accent,#7bd05f))}
+.fxh-compass .fxh-opt{align-items:center;justify-content:center}
+.fxh-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.fxh-go,.fxh-more{font:inherit;font-weight:800;font-size:1.02rem;padding:13px 22px;border-radius:999px;border:0;cursor:pointer;background:var(--fxh-accent,var(--accent,#7bd05f));color:var(--fxh-on-accent,#14210f)}
+.fxh-more{background:transparent;color:inherit;border:1.5px solid var(--border,#3a3f33);margin:0 auto}
+.fxh-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fxh-card{display:flex;gap:12px;align-items:stretch;padding:10px;text-align:left;border-radius:16px;border:1px solid var(--border,#3a3f33);background:var(--input-bg,rgba(255,255,255,.03));color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,transform .12s}
+.fxh-card:hover{border-color:var(--fxh-accent,var(--accent,#7bd05f))}
+.fxh-card:active{transform:scale(.99)}
+.fxh-ph{flex:none;width:84px;height:84px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--text,#fff) 6%,transparent)}
+.fxh-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.fxh-ci{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fxh-ci b{font-size:.98rem;line-height:1.25}
+.fxh-ci small{color:var(--text-muted,#b7c4da)}
+.fxh-loc{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600}
+.fxh-loc i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.fxh-tr{display:flex;flex-wrap:wrap;gap:4px}
+.fxh-tr em{font-style:normal;font-size:.72rem;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 14%,transparent)}
+.fxh-see{margin-top:auto;font-size:.82rem;font-weight:700;color:var(--fxh-accent,var(--accent,#7bd05f))}
+.fxh-foot{display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:14px;border-top:1px solid var(--border,#3a3f33)}
+.fxh-foot p{margin:0;font-size:.82rem;color:var(--text-muted,#b7c4da)}
+.fxh-restart{flex:none;font:inherit;font-weight:700;padding:9px 14px;border-radius:999px;border:1.5px solid var(--border,#3a3f33);background:transparent;color:inherit;cursor:pointer}
+@keyframes fxhFade{from{opacity:0}}
+@keyframes fxhUp{from{opacity:0;transform:translateY(16px) scale(.985)}}
+@media (max-width:640px){
+ .fxh{padding:0;align-items:flex-end}
+ .fxh-sheet{width:100%;max-height:92vh;border-radius:22px 22px 0 0}
+ .fxh-body{padding:16px 14px 22px}
+ .fxh-q{font-size:1.25rem}
+ .fxh-grid,.fxh-cards{grid-template-columns:1fr}
+ .fxh-compass{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fxh-foot{flex-direction:column;align-items:flex-start}
+}
+body.kiosk-mode .fxh-opt{min-height:84px}
+body.kiosk-mode .fxh-opt b{font-size:1.15rem}
+@media (prefers-reduced-motion:reduce){.fxh-scrim,.fxh-sheet{animation:none}}
+.fxh-pet{align-self:flex-start;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:2px}
+.fxh-pet.ok{background:rgba(63,163,91,.18);color:#3d9a57}
+.fxh-pet.bad{background:rgba(214,120,40,.18);color:#d0702a}
+.fxh-foot a{color:inherit;text-decoration:underline}
+#fxHelper .fxh-q:focus,#fxHelper .fxh-q:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+
+.fxh-ttl{font-size:1.15rem}
+.fxh-lead{margin:0 0 14px;color:var(--text-muted,#b7c4da)}
+.fxh-row{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;margin-bottom:12px}
+.fxh-lab{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted,#b7c4da);padding-top:9px}
+.fxh-chips{display:flex;flex-wrap:wrap;gap:7px}
+.fxh-chip{font:inherit;font-size:.92rem;font-weight:600;padding:7px 13px;border-radius:999px;border:1.5px solid var(--border,#3a3f33);background:transparent;color:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.fxh-chip:hover{border-color:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 70%,transparent)}
+.fxh-chip.on{border-color:var(--fxh-accent,var(--accent,#7bd05f));background:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 18%,transparent)}
+.fxh-door .fxh-note{grid-column:2;margin:4px 0 0;padding:8px 12px;font-size:.9rem}
+.fxh-out{margin-top:6px;padding-top:14px;border-top:1px solid var(--border,#3a3f33)}
+.fxh-empty{margin:6px 0 4px;color:var(--text-muted,#b7c4da);text-align:center;padding:18px 0}
+.fxh-res{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.fxh-res .fxh-q{font-size:1.15rem;margin-bottom:6px}
+.fxh-res .fxh-restart{padding:5px 12px;font-size:.85rem}
+.fxh-tip{margin:0 0 12px;font-size:.92rem}
+.fxh-morebar{display:flex;justify-content:center;margin-top:14px}
+.fxh-fine{margin:16px 0 0;font-size:.78rem;color:var(--text-muted,#b7c4da)}
+.fxh-fine a{color:inherit;text-decoration:underline}
+.fxh-nudge{margin-top:10px;font-weight:600}
+.fxh-card{padding:8px}
+.fxh-ph{width:72px;height:72px}
+.fxh-sheet{max-height:min(86vh,860px)}
+@media (max-width:640px){.fxh-row{grid-template-columns:1fr;gap:6px}.fxh-lab{padding-top:0}.fxh-door .fxh-note{grid-column:1}}
+.fxh-top .fxh-x{margin-left:auto}
+.fxh-petnote{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 45%,transparent);background:color-mix(in srgb,var(--fxh-accent,var(--accent,#7bd05f)) 9%,transparent);font-size:.92rem;line-height:1.45}
+.fxh-petnote a{color:inherit;text-decoration:underline;white-space:nowrap}
+.fxh-petnote .fxh-warn{color:#d0702a}
+.fxh-zone{margin:-6px 0 14px;font-size:.9rem;color:var(--text-muted,#b7c4da)}
+.fxh-zone b{color:var(--text,#eef4ff)}
+.fxh-typ{align-self:center;font-size:.78rem;color:var(--text-muted,#b7c4da);font-style:italic;margin-left:4px}
+.fxh-bloom{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--text-muted,#b7c4da)}
+.fxh-bloom i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.fxh-nat{align-self:flex-start;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:2px;background:rgba(70,120,190,.16);color:#4f86cf}
+</style>
+<script id="fx-helper">window.FX_HELPER=(window.FX_STORE&&FX_STORE.PLANT_HELPER_CONFIG)||{};window.FX_HELPER_GROUPS=[["bee balm","monarda","bergamot"],["butterfly weed","asclepias tuberosa","butterfly milkweed"],["swamp milkweed","asclepias incarnata"],["milkweed","asclepias"],["coneflower","echinacea"],["black-eyed susan","black eyed susan","rudbeckia"],["catmint","nepeta"],["salvia","meadow sage"],["russian sage","perovskia"],["coral bells","heuchera"],["foamy bells","heucherella"],["foamflower","tiarella"],["hosta","plantain lily","funkia"],["daylily","day lily","hemerocallis"],["astilbe","false spirea"],["bleeding heart","dicentra","lamprocapnos"],["coreopsis","tickseed"],["blanket flower","gaillardia"],["yarrow","achillea"],["sedum","stonecrop","hylotelephium"],["hens and chicks","hens and chickens","sempervivum"],["garden phlox","tall phlox","phlox paniculata"],["creeping phlox","moss phlox","phlox subulata"],["lavender","lavandula"],["peony","peonies","paeonia"],["siberian iris","iris sibirica"],["bearded iris","iris germanica"],["hellebore","helleborus","lenten rose"],["lungwort","pulmonaria"],["brunnera","siberian bugloss"],["japanese painted fern","athyrium"],["ostrich fern","matteuccia"],["columbine","aquilegia"],["delphinium","larkspur"],["foxglove","digitalis"],["hollyhock","alcea"],["lily","lilium"],["shasta daisy","leucanthemum"],["aster","symphyotrichum"],["goldenrod","solidago"],["joe pye weed","joe-pye weed","eutrochium","eupatorium"],["blazing star","liatris","gayfeather"],["false indigo","wild indigo","baptisia"],["beardtongue","penstemon"],["speedwell","veronica"],["anise hyssop","hummingbird mint","agastache"],["mountain mint","pycnanthemum"],["lambs ear","lamb's ear","stachys"],["bugleweed","ajuga"],["creeping jenny","lysimachia"],["sweet woodruff","galium"],["pachysandra","japanese spurge"],["periwinkle","vinca","myrtle"],["lily of the valley","convallaria"],["solomons seal","solomon's seal","polygonatum"],["leopard plant","ligularia"],["ornamental onion","allium"],["false sunflower","heliopsis"],["sneezeweed","helenium"],["pincushion flower","scabiosa"],["globe thistle","echinops"],["sea holly","eryngium"],["red hot poker","torch lily","kniphofia"],["hardy geranium","cranesbill","geranium"],["pinks","dianthus"],["candytuft","iberis"],["basket of gold","aurinia"],["toad lily","tricyrtis"],["japanese anemone","windflower","anemone"],["turtlehead","chelone"],["cardinal flower","lobelia"],["obedient plant","physostegia"],["spiderwort","tradescantia"],["ironweed","vernonia"],["prairie smoke","geum"],["poppy","papaver"],["balloon flower","platycodon"],["bellflower","campanula"],["jacobs ladder","jacob's ladder","polemonium"],["barrenwort","epimedium"],["wild ginger","asarum"],["virginia bluebells","mertensia"],["meadow rue","thalictrum"],["goatsbeard","aruncus"],["hardy hibiscus","rose mallow","hibiscus moscheutos"],["clematis","leather flower"],["pasque flower","pulsatilla"],["primrose","primula"],["sundrops","evening primrose","oenothera"],["blue star","amsonia"],["golden alexanders","zizia"],["wild petunia","ruellia"],["deadnettle","lamium"],["thrift","sea pink","armeria"],["rock cress","arabis","aubrieta"],["ice plant","delosperma"],["gaura","wand flower","oenothera lindheimeri"],["foxtail lily","eremurus"],["japanese forest grass","hakone grass","hakonechloa"],["switchgrass","switch grass","panicum"],["little bluestem","schizachyrium"],["big bluestem","andropogon"],["feather reed grass","calamagrostis","karl foerster"],["fountain grass","pennisetum"],["maiden grass","zebra grass","miscanthus"],["blue fescue","festuca"],["prairie dropseed","sporobolus"],["sedge","carex"],["blue oat grass","helictotrichon"],["northern sea oats","chasmanthium"],["smooth hydrangea","hydrangea arborescens","annabelle","incrediball"],["panicle hydrangea","hydrangea paniculata","limelight"],["bigleaf hydrangea","hydrangea macrophylla","endless summer","mophead"],["oakleaf hydrangea","hydrangea quercifolia"],["boxwood","buxus"],["yew","taxus"],["arborvitae","thuja"],["juniper","juniperus"],["holly","ilex"],["ninebark","physocarpus"],["spirea","spiraea"],["lilac","syringa"],["viburnum","arrowwood","snowball bush"],["butterfly bush","buddleia","buddleja"],["rose of sharon","althea","hibiscus syriacus"],["burning bush","euonymus"],["barberry","berberis"],["potentilla","cinquefoil"],["smokebush","smoke bush","smoke tree","cotinus"],["summersweet","clethra"],["sumac","rhus"],["elderberry","sambucus"],["chokeberry","aronia"],["coralberry","symphoricarpos"],["beautyberry","callicarpa"],["witch hazel","witchhazel","hamamelis"],["rhododendron","azalea"],["knock out rose","knockout","knock out"],["drift rose","drift roses"],["dwarf korean lilac","miss kim"],["forsythia","golden bells"],["weigela"],["sweetspire","itea"],["bush honeysuckle","diervilla"],["fothergilla","witch alder"],["mockorange","mock orange","philadelphus"],["deutzia"],["privet","ligustrum"],["cotoneaster"],["yucca","adams needle"],["spruce","picea"],["pine","pinus"],["fir","abies"],["hemlock","tsuga"],["dogwood","cornus"],["redbud","cercis"],["serviceberry","juneberry","amelanchier"],["japanese maple","acer palmatum"],["maple","acer"],["oak","quercus"],["river birch","betula nigra"],["birch","betula"],["crabapple","crab apple","malus"],["magnolia"],["ginkgo","maidenhair tree"],["linden","basswood","tilia"],["honeylocust","honey locust","gleditsia"],["sweetgum","sweet gum","liquidambar"],["tulip tree","tulip poplar","liriodendron"],["bald cypress","taxodium"],["black gum","tupelo","nyssa"],["hackberry","celtis"],["kentucky coffeetree","coffee tree","gymnocladus"],["elm","ulmus"],["hornbeam","carpinus"],["japanese tree lilac","tree lilac","syringa reticulata"],["flowering cherry","cherry","prunus"],["ornamental pear","pear","pyrus"],["hawthorn","crataegus"],["buckeye","horse chestnut","aesculus"],["sycamore","plane tree","platanus"],["willow","salix"],["aspen","poplar","populus"],["larch","tamarack","larix"],["cedar","juniperus virginiana","cedrus"],["false cypress","chamaecyparis"],["dawn redwood","metasequoia"],["persimmon","diospyros"],["pawpaw","asimina"]];window.FX_HELPER_ASPCA={"ilex":{"d":{"T":["opaca","aquifolium"],"N":[]},"c":{"T":["opaca","aquifolium"],"N":[]}},"taxus":{"d":{"T":["canadensus","baccata","*","brevifolia"],"N":[]},"c":{"T":["canadensus","baccata","*","brevifolia"],"N":[]}},"aralia":{"d":{"T":["spinosa"],"N":[]},"c":{"T":["spinosa"],"N":[]}},"malus":{"d":{"T":["sylvestrus"],"N":[]},"c":{"T":["sylvestrus"],"N":[]}},"prunus":{"d":{"T":["armeniaca","serotina","*","virginiana","persica","domestica","avium"],"N":[]},"c":{"T":["armeniaca","serotina","*","virginiana","persica","domestica","avium"],"N":[]}},"rhododendron":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"begonia":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"buxus":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"hedera":{"d":{"T":["helix"],"N":[]},"c":{"T":["helix"],"N":[]}},"aesculus":{"d":{"T":["*","glabra"],"N":[]},"c":{"T":["*","glabra"],"N":[]}},"euonymus":{"d":{"T":["atropurpurea","occidentalis"],"N":[]},"c":{"T":["atropurpurea","occidentalis"],"N":[]}},"iris":{"d":{"T":["spuria","*"],"N":[]},"c":{"T":["spuria","*"],"N":[]}},"lobelia":{"d":{"T":["cardinalis"],"N":[]},"c":{"T":["cardinalis"],"N":[]}},"dianthus":{"d":{"T":["caryophyllus","*"],"N":[]},"c":{"T":["caryophyllus","*"],"N":[]}},"allium":{"d":{"T":["schoenoprasum","sativum","ampeloprasum","cepa"],"N":[]},"c":{"T":["schoenoprasum","sativum","ampeloprasum","cepa"],"N":[]}},"helleborus":{"d":{"T":["niger"],"N":[]},"c":{"T":["niger"],"N":[]}},"clematis":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"ligustrum":{"d":{"T":["vulgare","japonicum"],"N":[]},"c":{"T":["vulgare","japonicum"],"N":[]}},"achillea":{"d":{"T":["millefolium"],"N":[]},"c":{"T":["millefolium"],"N":[]}},"digitalis":{"d":{"T":["purpurea"],"N":[]},"c":{"T":["purpurea"],"N":[]}},"hydrangea":{"d":{"T":["arborescens"],"N":[]},"c":{"T":["arborescens"],"N":[]}},"hosta":{"d":{"T":["plantaginea"],"N":[]},"c":{"T":["plantaginea"],"N":[]}},"tradescantia":{"d":{"T":["fluminensis","multiflora"],"N":[]},"c":{"T":["fluminensis","multiflora"],"N":[]}},"hypericum":{"d":{"T":["perforatum"],"N":[]},"c":{"T":["perforatum"],"N":[]}},"delphinium":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"convallaria":{"d":{"T":["majalis"],"N":[]},"c":{"T":["majalis"],"N":[]}},"asclepias":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"vinca":{"d":{"T":["rosea"],"N":[]},"c":{"T":["rosea"],"N":[]}},"primula":{"d":{"T":["vulgaris"],"N":[]},"c":{"T":["vulgaris"],"N":[]}},"artemisia":{"d":{"T":["dracunculus"],"N":[]},"c":{"T":["dracunculus"],"N":[]}},"yucca":{"d":{"T":["*"],"N":[]},"c":{"T":["*"],"N":[]}},"pieris":{"d":{"T":[],"N":[]},"c":{"T":["japonica"],"N":[]}},"kalmia":{"d":{"T":[],"N":[]},"c":{"T":["poliifolia","augustifolia","latifolia"],"N":[]}},"nandina":{"d":{"T":[],"N":[]},"c":{"T":["domestica"],"N":[]}},"wisteria":{"d":{"T":[],"N":[]},"c":{"T":["*"],"N":[]}},"robinia":{"d":{"T":[],"N":[]},"c":{"T":["*"],"N":[]}},"nepeta":{"d":{"T":[],"N":[]},"c":{"T":["cataria"],"N":[]}},"lilium":{"d":{"T":[],"N":["longiflorum","speciosum","*","umbellatum","orientalis","tigrinum"]},"c":{"T":["asiatica","longiflorum","speciosum","*","umbellatum","orientalis","tigrinum"],"N":[]}},"hemerocallis":{"d":{"T":[],"N":["*","graminea"]},"c":{"T":["*","graminea"],"N":[]}},"heuchera":{"d":{"T":[],"N":["sanguinea"]},"c":{"T":[],"N":["sanguinea"]}},"acer":{"d":{"T":[],"N":["ginnala","rubrum"]},"c":{"T":[],"N":["ginnala"]}},"gypsophila":{"d":{"T":[],"N":["elegans"]},"c":{"T":[],"N":["elegans"]}},"viburnum":{"d":{"T":[],"N":["lentago"]},"c":{"T":[],"N":["lentago"]}},"crataegus":{"d":{"T":[],"N":["douglasii","laevigata","*"]},"c":{"T":[],"N":["douglasii","laevigata","*"]}},"pinus":{"d":{"T":[],"N":["ponderosa"]},"c":{"T":[],"N":["ponderosa"]}},"sedum":{"d":{"T":[],"N":["morganianum","weinbergii","album"]},"c":{"T":[],"N":["morganianum","weinbergii","album"]}},"tsuga":{"d":{"T":[],"N":["canadensis","caroliniana","*"]},"c":{"T":[],"N":["canadensis","caroliniana","*"]}},"ceratostigma":{"d":{"T":[],"N":["willmottianum","larpentiae"]},"c":{"T":[],"N":["willmottianum"]}},"polystichum":{"d":{"T":[],"N":["acrostichoides"]},"c":{"T":[],"N":["acrostichoides"]}},"potentilla":{"d":{"T":[],"N":["*"]},"c":{"T":[],"N":["*"]}},"coreopsis":{"d":{"T":[],"N":["*","californica"]},"c":{"T":[],"N":["*"]}},"rubus":{"d":{"T":[],"N":["pedatus"]},"c":{"T":[],"N":["pedatus"]}},"echinops":{"d":{"T":[],"N":["*"]},"c":{"T":[],"N":["*"]}},"hibiscus":{"d":{"T":[],"N":["syriacus"]},"c":{"T":[],"N":["syriacus"]}},"alcea":{"d":{"T":[],"N":["rosea"]},"c":{"T":[],"N":["rosea"]}},"gleditsia":{"d":{"T":[],"N":["triacanthos"]},"c":{"T":[],"N":["triacanthos"]}},"tilia":{"d":{"T":[],"N":["americana"]},"c":{"T":[],"N":[]}},"magnolia":{"d":{"T":[],"N":["stellata"]},"c":{"T":[],"N":[]}},"phlox":{"d":{"T":[],"N":["subulata"]},"c":{"T":[],"N":[]}},"salix":{"d":{"T":[],"N":["purpurea"]},"c":{"T":[],"N":[]}},"rosa":{"d":{"T":[],"N":["*"]},"c":{"T":[],"N":[]}},"salvia":{"d":{"T":[],"N":["officinalis","coccinea"]},"c":{"T":[],"N":[]}},"deutzia":{"d":{"T":[],"N":["gracilis"]},"c":{"T":[],"N":[]}},"helianthus":{"d":{"T":[],"N":["angustifolius"]},"c":{"T":[],"N":[]}},"kniphofia":{"d":{"T":[],"N":["*"]},"c":{"T":[],"N":[]}},"liriodendron":{"d":{"T":[],"N":["tulipifera"]},"c":{"T":[],"N":[]}}};window.FX_HELPER_KNOW={"dirs":{"N":{"en":["North","Cooler front exposure. Often steadier light with less afternoon heat; verify tree shade and reflected heat onsite.","Typically favors part sun / cooler planting assumptions."],"es":["Norte","Exposici\u00f3n frontal m\u00e1s fresca. Suele tener luz m\u00e1s estable y menos calor de tarde; confirme sombra de \u00e1rboles y calor reflejado en sitio.","Suele favorecer supuestos de sol parcial / plantaci\u00f3n m\u00e1s fresca."]},"NE":{"en":["Northeast","Morning light with softer afternoon conditions; often good for adaptable perennials and lower heat stress.","Often a balanced morning-sun exposure."],"es":["Noreste","Luz de ma\u00f1ana con condiciones m\u00e1s suaves por la tarde; suele funcionar para perennes adaptables y menor estr\u00e9s por calor.","Suele ser exposici\u00f3n equilibrada de sol de ma\u00f1ana."]},"E":{"en":["East","Morning sun, afternoon relief. Useful for plants that like bright light without the hottest part of the day.","Strong candidate for morning-sun plant palettes."],"es":["Este","Sol de ma\u00f1ana y alivio por la tarde. \u00datil para plantas que prefieren luz brillante sin el calor m\u00e1s fuerte del d\u00eda.","Buen candidato para paletas de sol de ma\u00f1ana."]},"SE":{"en":["Southeast","Bright morning into midday exposure. Check irrigation and heat load before placing sensitive plants.","Often supports sun-to-part-sun recommendations."],"es":["Sureste","Exposici\u00f3n brillante de ma\u00f1ana a mediod\u00eda. Revise riego y carga de calor antes de ubicar plantas sensibles.","Suele apoyar recomendaciones de sol a sol parcial."]},"S":{"en":["South","Warmest and brightest exposure in most sites. Expect higher water needs and stronger heat tolerance requirements.","Prioritize full-sun, heat-tolerant selections."],"es":["Sur","La exposici\u00f3n m\u00e1s c\u00e1lida y brillante en la mayor\u00eda de sitios. Espere mayor necesidad de agua y tolerancia al calor.","Priorice selecciones de pleno sol y tolerantes al calor."]},"SW":{"en":["Southwest","Hot afternoon exposure. This is usually the toughest side for moisture and heat stress.","Use drought/heat-tolerant plants and consider mulch or drip irrigation."],"es":["Suroeste","Exposici\u00f3n caliente de tarde. Normalmente es el lado m\u00e1s exigente por sequedad y estr\u00e9s de calor.","Use plantas tolerantes a sequ\u00eda/calor y considere mantillo o riego por goteo."]},"W":{"en":["West","Afternoon sun exposure. Heat and reflected light can be intense, especially near pavement or brick.","Verify soil moisture and use resilient sun plants."],"es":["Oeste","Exposici\u00f3n al sol de tarde. El calor y la luz reflejada pueden ser intensos, especialmente cerca de pavimento o ladrillo.","Verifique humedad del suelo y use plantas resistentes de sol."]},"NW":{"en":["Northwest","Mixed exposure with later-day light. Conditions can vary widely depending on trees, fences, and structures.","Confirm actual light window onsite before final plant choices."],"es":["Noroeste","Exposici\u00f3n mixta con luz m\u00e1s tarde en el d\u00eda. Puede variar mucho seg\u00fan \u00e1rboles, cercas y estructuras.","Confirme la ventana real de luz en sitio antes de elegir plantas."]}},"bloom":{"crabapple":[[3,4],"#e6b8c4"],"dogwood":[[3,4],"#ece8dc"],"redbud":[[3,4],"#b86a9a"],"serviceberry":[[3,4],"#ece8dc"],"magnolia":[[2,3],"#e8d4dc"],"forsythia":[[2,3],"#d8a528"],"lilac":[[3,4],"#9a8fc8"],"azalea":[[3,4],"#c85878"],"rhododendron":[[3,4],"#c06888"],"weigela":[[4,5],"#c85878"],"abelia":[[5,6,7,8],"#ece8dc"],"butterfly bush":[[5,6,7,8,9],"#8e5aa8"],"catmint":[[4,5,6,7,8],"#9a8fc8"],"nepeta":[[4,5,6,7,8],"#9a8fc8"],"caryopteris":[[7,8,9],"#6f86c8"],"chokeberry":[[4,5],"#ece8dc"],"clethra":[[6,7,8],"#ece8dc"],"crape myrtle":[[6,7,8,9],"#c85878"],"crapemyrtle":[[6,7,8,9],"#c85878"],"hypericum":[[5,6,7],"#d8a528"],"mockorange":[[5,6],"#ece8dc"],"ninebark":[[4,5,6],"#eed8de"],"quince":[[2,3],"#d87a30"],"spirea":[[3,4,5],"#e8d8dc"],"viburnum":[[4,5],"#ece8dc"],"wisteria":[[4,5],"#8e7ac0"],"echinacea":[[5,6,7,8],"#c85878"],"coneflower":[[5,6,7,8],"#c85878"],"rudbeckia":[[6,7,8,9],"#d8a528"],"black-eyed susan":[[6,7,8,9],"#d8a528"],"liatris":[[6,7],"#8e5aa8"],"blazing star":[[6,7],"#8e5aa8"],"amsonia":[[3,4],"#8a86c8"],"blue star":[[3,4],"#8a86c8"],"sedum":[[8,9],"#c87890"],"stonecrop":[[8,9],"#c87890"],"autumn joy":[[8,9],"#c87890"],"calamintha":[[6,7,8,9],"#9aa6c8"],"calamint":[[6,7,8,9],"#9aa6c8"],"gaura":[[5,6,7,8,9],"#e6ddd0"],"hellebore":[[1,2,3],"#9aae7a"],"hardy geranium":[[4,5,6,7],"#9a72c0"],"rozanne":[[4,5,6,7,8,9],"#9a72c0"],"allium":[[4,5],"#8e5aa8"],"tulip":[[3,4],"#d8a528"],"spring bulb":[[2,3],"#d8a528"],"daffodil":[[2,3],"#e8c840"],"shasta daisy":[[4,5,6],"#ece8dc"],"hibiscus":[[6,7,8],"#b83048"],"althea":[[6,7,8,9],"#c06888"],"sand cherry":[[3,4],"#e6b8c4"],"deutzia":[[4,5],"#ece8dc"],"pieris":[[2,3,4],"#ece8dc"],"mahonia":[[1,2,3],"#d8a528"],"cherry":[[3,4],"#e8c8d0"],"ornamental cherry":[[3,4],"#e8c8d0"],"reed grass":[[5,6,7,8,9,10],"#b89a5e","structural"],"karl forester":[[5,6,7,8,9,10],"#b89a5e","structural"],"feather reed":[[5,6,7,8,9,10],"#b89a5e","structural"],"carex":[[2,3,4,5,6,7,8,9,10],"#6f8a4a","foliage"],"sedge":[[2,3,4,5,6,7,8,9,10],"#6f8a4a","foliage"]},"zones":{"1a":["< -60\u00b0F","Very short season","subarctic"],"1b":["-55 to -60\u00b0F","Very short season","subarctic"],"2a":["-50 to -55\u00b0F","Short season","subarctic"],"2b":["-45 to -50\u00b0F","Short season","subarctic"],"3a":["-40 to -45\u00b0F","Short season","continental"],"3b":["-35 to -40\u00b0F","Short season","continental"],"4a":["-30 to -35\u00b0F","May\u2013Sep growing season","northern"],"4b":["-25 to -30\u00b0F","May\u2013Sep growing season","northern"],"5a":["-20 to -25\u00b0F","Apr\u2013Oct growing season","northern temperate"],"5b":["-15 to -20\u00b0F","Apr\u2013Oct growing season","northern temperate"],"6a":["-10 to -15\u00b0F","Apr\u2013Oct growing season","temperate"],"6b":["-5 to -10\u00b0F","Mar\u2013Nov growing season","temperate"],"7a":["0 to -5\u00b0F","Mar\u2013Nov growing season","temperate/warm"],"7b":["5 to 0\u00b0F","Mar\u2013Dec growing season","temperate/warm"],"8a":["10 to 5\u00b0F","Feb\u2013Dec growing season","warm temperate"],"8b":["15 to 10\u00b0F","Feb\u2013Dec growing season","warm temperate"],"9a":["20 to 15\u00b0F","Year-round growing","subtropical"],"9b":["25 to 20\u00b0F","Year-round growing","subtropical"],"10a":["30 to 25\u00b0F","Year-round tropical","tropical"],"10b":["35 to 30\u00b0F","Year-round tropical","tropical"],"11a":["40 to 35\u00b0F","Year-round tropical","tropical"],"12a":["50 to 45\u00b0F","Year-round tropical","tropical"],"12b":["55 to 50\u00b0F","Year-round tropical","tropical"]},"zip":{"100":"7b,NY","101":"7b,NY","102":"7b,NY","103":"7b,NY","104":"7b,NY","105":"7b,NY","106":"6b,NY","107":"6b,NY","108":"6b,NY","109":"6b,NY","110":"6b,NY","111":"6b,NY","112":"7a,NY","113":"7a,NY","114":"7a,NY","115":"7a,NY","116":"7a,NY","117":"7a,NY","118":"7a,NY","119":"7a,NY","120":"5b,NY","121":"5b,NY","122":"5b,NY","123":"5b,NY","124":"5b,NY","125":"5b,NY","126":"5b,NY","127":"5b,NY","128":"5b,NY","129":"5b,NY","130":"5a,NY","131":"5a,NY","132":"5a,NY","133":"5a,NY","134":"5a,NY","135":"5a,NY","136":"5a,NY","137":"5a,NY","138":"5a,NY","139":"5a,NY","140":"6a,NY","141":"6a,NY","142":"6a,NY","143":"6a,NY","144":"6a,NY","145":"6a,NY","146":"6a,NY","147":"6a,NY","148":"6a,NY","149":"6a,NY","150":"6a,PA","151":"6a,PA","152":"6a,PA","153":"6a,PA","154":"6a,PA","155":"6a,PA","156":"6a,PA","157":"6a,PA","158":"6a,PA","159":"6a,PA","160":"6a,PA","161":"5b,PA","162":"5b,PA","163":"5b,PA","164":"5b,PA","165":"5b,PA","166":"5b,PA","167":"5b,PA","168":"5b,PA","169":"5b,PA","170":"6b,PA","171":"6b,PA","172":"6b,PA","173":"6b,PA","174":"6b,PA","175":"6b,PA","176":"6b,PA","177":"6b,PA","178":"6b,PA","179":"6b,PA","180":"6b,PA","181":"6b,PA","182":"6a,PA","183":"6a,PA","184":"6a,PA","185":"6a,PA","186":"6a,PA","187":"6a,PA","188":"6a,PA","189":"6a,PA","190":"7a,PA","191":"7a,PA","192":"7a,PA","193":"7a,PA","194":"7a,PA","195":"7a,PA","196":"7a,PA","197":"7a,DE","198":"7a,DE","199":"7a,DE","200":"7a,DC","201":"7a,DC","202":"7a,DC","203":"7a,DC","204":"7a,DC","205":"7a,DC","206":"7a,MD","207":"7a,MD","208":"7a,MD","209":"7a,MD","210":"7a,MD","211":"7a,MD","212":"7a,MD","213":"6b,MD","214":"6b,MD","215":"6b,MD","216":"6b,MD","217":"7a,MD","218":"7a,MD","219":"7a,MD","220":"7a,VA","221":"7a,VA","222":"7a,VA","223":"7a,VA","224":"7a,VA","225":"7a,VA","226":"7a,VA","227":"7a,VA","228":"7a,VA","229":"7a,VA","230":"7a,VA","231":"7a,VA","232":"7a,VA","233":"7b,VA","234":"7b,VA","235":"7b,VA","236":"7b,VA","237":"7b,VA","238":"6b,VA","239":"6b,VA","240":"6b,VA","241":"6b,VA","242":"6b,VA","243":"6a,VA","244":"6a,VA","245":"6a,VA","246":"6a,VA","247":"6a,WV","248":"6a,WV","249":"6a,WV","250":"6a,WV","251":"6a,WV","252":"6a,WV","253":"6a,WV","254":"6a,WV","255":"6a,WV","256":"6b,WV","257":"6b,WV","258":"6b,WV","259":"6b,WV","260":"6b,WV","261":"6b,WV","262":"6b,WV","263":"6b,WV","264":"6b,WV","265":"6a,WV","266":"6a,WV","267":"6a,WV","268":"6a,WV","270":"7b,NC","271":"7b,NC","272":"7b,NC","273":"7b,NC","274":"7b,NC","275":"7b,NC","276":"8a,NC","277":"8a,NC","278":"8a,NC","279":"8a,NC","280":"8a,NC","281":"8a,NC","282":"8a,NC","283":"7a,NC","284":"7a,NC","285":"7a,NC","286":"7a,NC","287":"7a,NC","288":"7a,NC","289":"7a,NC","290":"8a,SC","291":"8a,SC","292":"8a,SC","293":"8a,SC","294":"8a,SC","295":"8a,SC","296":"8b,SC","297":"8b,SC","298":"8b,SC","299":"8b,SC","300":"7b,GA","301":"7b,GA","302":"7b,GA","303":"7b,GA","304":"7b,GA","305":"7b,GA","306":"7b,GA","307":"7a,GA","308":"8a,GA","309":"8a,GA","310":"8a,GA","311":"8a,GA","312":"8a,GA","313":"8a,GA","314":"8a,GA","315":"8a,GA","316":"8a,GA","317":"8a,GA","318":"8a,GA","319":"8a,GA","320":"8b,FL","321":"8b,FL","322":"8b,FL","323":"8b,FL","324":"8b,FL","325":"8b,FL","326":"8b,FL","327":"9b,FL","328":"9b,FL","329":"9b,FL","330":"10b,FL","331":"10b,FL","332":"10b,FL","333":"10b,FL","334":"10b,FL","335":"10b,FL","336":"9b,FL","337":"9a,FL","338":"9a,FL","339":"11a,FL","340":"9a,FL","341":"9a,FL","342":"9a,FL","343":"9a,FL","344":"9a,FL","345":"9a,FL","346":"9a,FL","347":"9a,FL","348":"9a,FL","349":"9a,FL","350":"7a,AL","351":"7a,AL","352":"7b,AL","353":"7b,AL","354":"7b,AL","355":"7b,AL","356":"7b,AL","357":"7b,AL","358":"7b,AL","359":"7b,AL","360":"7b,AL","361":"8a,AL","362":"8a,AL","363":"8a,AL","364":"8a,AL","365":"8a,AL","366":"8a,AL","367":"8a,AL","368":"8a,AL","370":"6b,TN","371":"6b,TN","372":"6b,TN","373":"6b,TN","374":"6b,TN","375":"6b,TN","376":"7a,TN","377":"7a,TN","378":"7a,TN","379":"7a,TN","380":"7a,TN","381":"7a,TN","382":"7a,TN","383":"7a,TN","384":"7a,TN","385":"7a,TN","386":"7b,MS","387":"7b,MS","388":"7b,MS","389":"7b,MS","390":"7b,MS","391":"7b,MS","392":"8a,MS","393":"8a,MS","394":"8a,MS","395":"8a,MS","396":"8a,MS","397":"8a,MS","400":"6a,KY","401":"6a,KY","402":"6a,KY","403":"6a,KY","404":"6a,KY","405":"6a,KY","406":"6a,KY","407":"6a,KY","408":"6a,KY","409":"6a,KY","410":"6a,KY","411":"6a,KY","412":"6b,KY","413":"6b,KY","414":"6b,KY","415":"6b,KY","416":"6b,KY","417":"6b,KY","418":"6b,KY","419":"6b,KY","420":"6b,KY","421":"6b,KY","422":"6b,KY","423":"6b,KY","424":"6b,KY","425":"6b,KY","426":"6b,KY","427":"6b,KY","430":"6a,OH","431":"6a,OH","432":"6a,OH","433":"6a,OH","434":"6a,OH","435":"6a,OH","436":"6a,OH","437":"6a,OH","438":"6a,OH","439":"6a,OH","440":"6a,OH","441":"6a,OH","442":"5b,OH","443":"5b,OH","444":"5b,OH","445":"5b,OH","446":"5b,OH","447":"5b,OH","448":"5b,OH","449":"5b,OH","450":"5b,OH","451":"5b,OH","452":"5b,OH","453":"5b,OH","454":"5b,OH","455":"5b,OH","456":"5b,OH","457":"5b,OH","458":"5b,OH","460":"5b,IN","461":"5b,IN","462":"5b,IN","463":"5b,IN","464":"5b,IN","465":"5b,IN","466":"5b,IN","467":"5b,IN","468":"6a,IN","469":"6a,IN","470":"6a,IN","471":"6a,IN","472":"6a,IN","473":"6a,IN","474":"6a,IN","475":"6a,IN","476":"6a,IN","477":"6a,IN","478":"6a,IN","479":"6a,IN","480":"5b,MI","481":"5b,MI","482":"5b,MI","483":"5b,MI","484":"5b,MI","485":"5b,MI","486":"5b,MI","487":"5b,MI","488":"5b,MI","489":"5b,MI","490":"5a,MI","491":"5a,MI","492":"5a,MI","493":"5a,MI","494":"5a,MI","495":"5a,MI","496":"5a,MI","497":"4b,MI","498":"4b,MI","499":"4a,MI","500":"5a,IA","501":"5a,IA","502":"5a,IA","503":"5a,IA","504":"5a,IA","505":"5a,IA","506":"5a,IA","507":"5a,IA","508":"5a,IA","509":"5a,IA","510":"5a,IA","511":"5a,IA","512":"5a,IA","513":"5a,IA","514":"5a,IA","515":"5a,IA","516":"4b,IA","517":"4b,IA","518":"4b,IA","519":"4b,IA","520":"4b,IA","521":"4b,IA","522":"4b,IA","523":"4b,IA","524":"4b,IA","525":"4b,IA","526":"4b,IA","527":"4b,IA","528":"4b,IA","530":"5a,WI","531":"5a,WI","532":"5a,WI","533":"5a,WI","534":"5a,WI","535":"5a,WI","536":"5a,WI","537":"4b,WI","538":"4b,WI","539":"4b,WI","540":"4b,WI","541":"4b,WI","542":"4b,WI","543":"4a,WI","544":"4a,WI","545":"4a,WI","546":"4a,WI","547":"4a,WI","548":"4a,WI","549":"4a,WI","550":"4b,MN","551":"4b,MN","552":"4b,MN","553":"4b,MN","554":"4b,MN","555":"4b,MN","556":"4a,MN","557":"4a,MN","558":"4a,MN","559":"4a,MN","560":"4a,MN","561":"4a,MN","562":"3b,MN","563":"3b,MN","564":"3b,MN","565":"3b,MN","566":"3b,MN","567":"3b,MN","570":"4a,SD","571":"4a,SD","572":"4a,SD","573":"4a,SD","574":"3b,SD","575":"3b,SD","576":"3b,SD","577":"3b,SD","580":"4a,ND","581":"4a,ND","582":"4a,ND","583":"4a,ND","584":"4a,ND","585":"3b,ND","586":"3b,ND","587":"3b,ND","588":"3b,ND","590":"4a,MT","591":"4a,MT","592":"4a,MT","593":"4a,MT","594":"4a,MT","595":"4a,MT","596":"3b,MT","597":"3b,MT","598":"3b,MT","599":"3b,MT","600":"5b,IL","601":"5b,IL","602":"5b,IL","603":"5b,IL","604":"5b,IL","605":"5b,IL","606":"5b,IL","607":"5b,IL","608":"5b,IL","609":"5b,IL","610":"5b,IL","611":"5b,IL","612":"5b,IL","613":"5b,IL","614":"5b,IL","615":"5b,IL","616":"5b,IL","617":"5b,IL","618":"5b,IL","619":"5b,IL","620":"5b,IL","621":"5b,IL","622":"5b,IL","623":"6a,IL","624":"6a,IL","625":"6a,IL","626":"6a,IL","627":"6a,IL","628":"6a,IL","629":"6a,IL","630":"6a,MO","631":"6a,MO","632":"6a,MO","633":"6a,MO","634":"6a,MO","635":"6a,MO","636":"5b,MO","637":"5b,MO","638":"5b,MO","639":"5b,MO","640":"5b,MO","641":"6a,MO","642":"6a,MO","643":"6a,MO","644":"6a,MO","645":"6a,MO","646":"6b,MO","647":"6b,MO","648":"6b,MO","649":"6b,MO","650":"6b,MO","651":"6b,MO","652":"6b,MO","653":"6b,MO","654":"6b,MO","655":"6b,MO","656":"6b,MO","657":"6b,MO","660":"6a,KS","661":"6a,KS","662":"6a,KS","663":"6a,KS","664":"6a,KS","665":"6a,KS","666":"6a,KS","667":"6a,KS","668":"5b,KS","669":"5b,KS","670":"5b,KS","671":"5b,KS","672":"5b,KS","673":"5b,KS","674":"5b,KS","675":"5b,KS","676":"5b,KS","677":"5b,KS","678":"5b,KS","679":"5b,KS","680":"5b,NE","681":"5b,NE","682":"5b,NE","683":"5b,NE","684":"5b,NE","685":"5b,NE","686":"5a,NE","687":"5a,NE","688":"5a,NE","689":"5a,NE","690":"5a,NE","691":"5a,NE","692":"5a,NE","693":"5a,NE","700":"9a,LA","701":"9a,LA","702":"9a,LA","703":"9a,LA","704":"9a,LA","705":"9a,LA","706":"9a,LA","707":"9a,LA","708":"8b,LA","709":"8b,LA","710":"8b,LA","711":"8b,LA","712":"8b,LA","713":"8b,LA","714":"8b,LA","716":"6b,AR","717":"6b,AR","718":"6b,AR","719":"6b,AR","720":"7b,AR","721":"7b,AR","722":"7b,AR","723":"7b,AR","724":"7b,AR","725":"7b,AR","726":"7b,AR","727":"7b,AR","728":"7b,AR","729":"7b,AR","730":"7a,OK","731":"7a,OK","732":"7a,OK","733":"7a,OK","734":"7a,OK","735":"7a,OK","736":"7a,OK","737":"7b,OK","738":"7b,OK","739":"7b,OK","740":"7b,OK","741":"7b,OK","742":"7b,OK","743":"7b,OK","744":"6b,OK","745":"6b,OK","746":"6b,OK","747":"6b,OK","748":"6b,OK","749":"6b,OK","750":"7b,TX","751":"7b,TX","752":"7b,TX","753":"7b,TX","754":"7b,TX","755":"7b,TX","756":"7b,TX","757":"7b,TX","758":"7b,TX","759":"7a,TX","760":"7a,TX","761":"7a,TX","762":"7a,TX","763":"7a,TX","764":"7a,TX","765":"8a,TX","766":"8a,TX","767":"8a,TX","768":"8a,TX","769":"8a,TX","770":"9a,TX","771":"9a,TX","772":"9a,TX","773":"9a,TX","774":"9a,TX","775":"9a,TX","776":"9a,TX","777":"9a,TX","778":"9b,TX","779":"9b,TX","780":"9b,TX","781":"9b,TX","782":"9b,TX","783":"9b,TX","784":"9b,TX","785":"9b,TX","786":"9b,TX","787":"9b,TX","788":"9b,TX","789":"9b,TX","790":"7b,TX","791":"7b,TX","792":"7b,TX","793":"7b,TX","794":"7b,TX","795":"7b,TX","796":"7b,TX","797":"7b,TX","798":"7b,TX","799":"7b,TX","800":"5b,CO","801":"5b,CO","802":"5b,CO","803":"5b,CO","804":"5b,CO","805":"5b,CO","806":"5b,CO","807":"5b,CO","808":"5a,CO","809":"5a,CO","810":"5a,CO","811":"5a,CO","812":"5a,CO","813":"5b,CO","814":"5b,CO","815":"5b,CO","816":"5b,CO","820":"4b,WY","821":"4b,WY","822":"4b,WY","823":"4b,WY","824":"4b,WY","825":"4b,WY","826":"4a,WY","827":"4a,WY","828":"4a,WY","829":"4a,WY","830":"4a,WY","831":"4a,WY","832":"5b,ID","833":"5a,ID","834":"4b,ID","835":"5b,ID","836":"4b,ID","837":"5a,ID","838":"4a,ID","840":"7a,UT","841":"7a,UT","842":"6b,UT","843":"6a,UT","844":"5b,UT","845":"8a,UT","846":"6a,UT","847":"5a,UT","850":"9b,AZ","851":"9b,AZ","852":"9b,AZ","853":"9b,AZ","854":"9b,AZ","855":"9b,AZ","856":"9b,AZ","857":"9b,AZ","858":"8b,AZ","859":"7b,AZ","860":"9b,AZ","863":"6a,AZ","864":"7a,AZ","865":"8a,AZ","870":"7a,NM","871":"7b,NM","872":"6b,NM","873":"6a,NM","874":"7a,NM","875":"7b,NM","877":"8a,NM","878":"8a,NM","879":"8a,NM","880":"8a,NM","881":"8a,NM","882":"8a,NM","883":"8a,NM","884":"8a,NM","889":"9b,NV","890":"9b,NV","891":"9b,NV","892":"9b,NV","893":"6b,NV","894":"6b,NV","895":"6b,NV","896":"5b,NV","897":"5b,NV","898":"5b,NV","900":"10a,CA","901":"10a,CA","902":"10a,CA","903":"10a,CA","904":"10a,CA","905":"10a,CA","906":"10a,CA","907":"10a,CA","908":"10a,CA","909":"10a,CA","910":"10a,CA","911":"10a,CA","912":"10a,CA","913":"9b,CA","914":"9b,CA","915":"9b,CA","916":"9b,CA","917":"9b,CA","918":"9b,CA","919":"10a,CA","920":"10a,CA","921":"10a,CA","922":"9b,CA","923":"9b,CA","924":"9b,CA","925":"9b,CA","926":"9b,CA","927":"9b,CA","928":"9b,CA","929":"9b,CA","930":"9a,CA","931":"9a,CA","932":"9a,CA","933":"9a,CA","934":"9a,CA","935":"9a,CA","936":"9a,CA","937":"9a,CA","938":"9a,CA","939":"9a,CA","940":"9a,CA","941":"9b,CA","942":"9b,CA","943":"9b,CA","944":"9b,CA","945":"9b,CA","946":"9b,CA","947":"9b,CA","948":"9b,CA","949":"9b,CA","950":"9a,CA","951":"9a,CA","952":"9a,CA","953":"9a,CA","954":"9a,CA","955":"9a,CA","956":"8b,CA","957":"8b,CA","958":"8b,CA","959":"8b,CA","960":"8b,CA","961":"8b,CA","967":"12a,HI","968":"12b,HI","970":"8b,OR","971":"8b,OR","972":"8b,OR","973":"8a,OR","974":"8a,OR","975":"9a,OR","976":"9a,OR","977":"7a,OR","978":"6b,OR","979":"6a,OR","980":"8b,WA","981":"8b,WA","982":"8b,WA","983":"8b,WA","984":"8b,WA","985":"8b,WA","986":"9a,WA","987":"9a,WA","988":"6b,WA","989":"6b,WA","990":"6b,WA","991":"6b,WA","992":"7a,WA","993":"7a,WA","994":"7a,WA","995":"7a,AK","996":"1b,AK","997":"3a,AK","998":"2a,AK","999":"3b,AK","060":"6b,CT","061":"6b,CT","062":"6b,CT","063":"6b,CT","064":"6b,CT","065":"6b,CT","066":"6b,CT","067":"6b,CT","068":"6b,CT","069":"6b,CT","010":"5b,MA","011":"5b,MA","012":"5b,MA","013":"5b,MA","014":"5b,MA","015":"5b,MA","016":"6a,MA","017":"6a,MA","018":"6a,MA","019":"6a,MA","020":"6a,MA","021":"6b,MA","022":"6b,MA","023":"6b,MA","024":"6b,MA","025":"6b,MA","026":"6b,MA","027":"6b,MA","039":"6a,ME","040":"5b,ME","041":"5b,ME","042":"5b,ME","043":"4b,ME","044":"4b,ME","045":"4b,ME","046":"4b,ME","047":"4b,ME","048":"4b,ME","049":"5b,ME","030":"5b,NH","031":"5b,NH","032":"5b,NH","033":"5b,NH","034":"5b,NH","035":"4b,NH","036":"4b,NH","037":"4b,NH","038":"4b,NH","070":"7a,NJ","071":"7a,NJ","072":"7a,NJ","073":"7a,NJ","074":"7a,NJ","075":"6b,NJ","076":"6b,NJ","077":"6b,NJ","078":"6b,NJ","079":"6b,NJ","080":"7a,NJ","081":"7a,NJ","082":"7a,NJ","083":"7a,NJ","084":"7a,NJ","085":"7a,NJ","086":"7a,NJ","087":"7a,NJ","088":"7a,NJ","089":"7a,NJ","028":"6b,RI","029":"7a,RI","050":"4b,VT","051":"4b,VT","052":"4b,VT","053":"4b,VT","054":"4b,VT","055":"4b,VT","056":"5a,VT","057":"5a,VT","058":"5a,VT","059":"5a,VT"},"ext":{"AL":"Alabama Extension","AK":"UAF Extension","AZ":"AZ Cooperative Extension","AR":"U of A Extension","CA":"UC Cooperative Extension","CO":"CSU Extension","CT":"UConn Extension","DE":"UD Cooperative Extension","DC":"UMD Extension","FL":"UF/IFAS Extension","GA":"UGA Cooperative Extension","HI":"UH CTAHR","ID":"UI Extension","IL":"U of I Extension","IN":"Purdue Extension","IA":"ISU Extension","KS":"K-State Research & Extension","KY":"UK Cooperative Extension","LA":"LSU AgCenter","ME":"UMaine Cooperative Extension","MD":"UMD Extension","MA":"UMass Extension","MI":"MSU Extension","MN":"U of M Extension","MS":"MSU Extension","MO":"MU Extension","MT":"MSU Extension","NE":"Nebraska Extension","NV":"UNR Extension","NH":"UNH Cooperative Extension","NJ":"Rutgers NJAES","NM":"NMSU Extension","NY":"Cornell Cooperative Extension","NC":"NC State Extension","ND":"NDSU Extension","OH":"OSU Extension","OK":"OSU Extension","OR":"OSU Extension","PA":"Penn State Extension","RI":"URI Cooperative Extension","SC":"Clemson Extension","SD":"SDSU Extension","TN":"UT Extension","TX":"Texas A&M AgriLife","UT":"USU Extension","VT":"UVM Extension","VA":"Va Tech Extension","WA":"WSU Extension","WV":"WVU Extension","WI":"UW-Madison Extension","WY":"UW Extension"},"frost":{"3a":["May 25","Sep 15"],"3b":["May 15","Sep 20"],"4a":["May 5","Sep 30"],"4b":["Apr 25","Oct 5"],"5a":["Apr 15","Oct 15"],"5b":["Apr 5","Oct 20"],"6a":["Mar 30","Oct 30"],"6b":["Mar 20","Nov 5"],"7a":["Mar 10","Nov 15"],"7b":["Feb 28","Nov 25"],"8a":["Feb 15","Dec 1"],"8b":["Feb 1","Dec 10"],"9a":["Jan 20","Dec 20"],"9b":["Jan 10","Dec 28"],"10a":["Jan 1","Dec 31"]},"native":{"abies concolor":1,"acer rubrum":1,"acer saccharum":1,"amelanchier arborea":1,"amsonia hubrichtii":1,"amsonia tabernaemontana":1,"andropogon gerardii":1,"aquilegia canadensis":1,"armeria maritima":1,"aronia melanocarpa":1,"asarum canadense":1,"asclepias incarnata":1,"asclepias syriaca":1,"asclepias tuberosa":1,"asimina triloba":1,"baptisia alba":1,"baptisia australis":1,"betula nigra":1,"bouteloua curtipendula":1,"callicarpa americana":1,"calycanthus floridus":1,"carex plantaginea":1,"ceanothus americanus":1,"cephalanthus occidentalis":1,"cercis canadensis":1,"chasmanthium latifolium":1,"chelone lyonii":1,"chionanthus virginicus":1,"coreopsis lanceolata":1,"coreopsis verticillata":1,"cornus florida":1,"cornus racemosa":1,"cornus sericea":1,"dalea purpurea":1,"diervilla lonicera":1,"diospyros virginiana":1,"echinacea pallida":1,"echinacea purpurea":1,"eryngium yuccifolium":1,"fothergilla gardenii":1,"geum triflorum":1,"gleditsia triacanthos":1,"gymnocladus dioicus":1,"hamamelis virginiana":1,"helianthus angustifolius":1,"helianthus maximiliani":1,"heliopsis helianthoides":1,"hibiscus laevis":1,"hibiscus moscheutos":1,"hydrangea arborescens":1,"hydrangea quercifolia":1,"hydrangea radiata":1,"hypericum prolificum":1,"ilex verticillata":1,"iris versicolor":1,"itea virginica":1,"juniperus virginiana":1,"liatris aspera":1,"liatris pycnostachya":1,"liatris spicata":1,"lindera benzoin":1,"lobelia cardinalis":1,"lobelia siphilitica":1,"matteuccia struthiopteris":1,"mertensia virginica":1,"monarda didyma":1,"monarda fistulosa":1,"nyssa sylvatica":1,"oenothera lindheimeri":1,"oenothera macrocarpa":1,"panicum virgatum":1,"penstemon cobaea":1,"penstemon digitalis":1,"phlox divaricata":1,"phlox paniculata":1,"phlox subulata":1,"physostegia virginiana":1,"pinus strobus":1,"polygonatum biflorum":1,"polystichum acrostichoides":1,"pycnanthemum virginianum":1,"quercus bicolor":1,"quercus macrocarpa":1,"quercus muehlenbergii":1,"ratibida columnifera":1,"rhus aromatica":1,"rosa arkansana":1,"rosa blanda":1,"rosa carolina":1,"rosa setigera":1,"rudbeckia fulgida":1,"rudbeckia hirta":1,"rudbeckia subtomentosa":1,"ruellia humilis":1,"sambucus canadensis":1,"schizachyrium scoparium":1,"silphium laciniatum":1,"silphium perfoliatum":1,"solidago rugosa":1,"spiraea alba":1,"sporobolus heterolepis":1,"symphyotrichum laeve":1,"symphyotrichum novae-angliae":1,"symphyotrichum oblongifolium":1,"taxodium distichum":1,"thuja occidentalis":1,"tilia americana":1,"vaccinium corymbosum":1,"vernonia lettermannii":1,"veronicastrum virginicum":1,"viburnum dentatum":1,"viburnum trilobum":1,"acer palmatum":0,"achillea millefolium":0,"alcea rosea":0,"brunnera macrophylla":0,"buxus sempervirens":0,"cornus kousa":0,"euonymus alatus":0,"festuca glauca":0,"ginkgo biloba":0,"hakonechloa macra":0,"helleborus orientalis":0,"hemerocallis lilioasphodelus":0,"hydrangea paniculata":0,"hylotelephium spectabile":0,"iris sibirica":0,"kniphofia uvaria":0,"lamium maculatum":0,"lamprocapnos spectabilis":0,"lychnis coronaria":0,"magnolia stellata":0,"miscanthus sinensis":0,"paeonia lactiflora":0,"pennisetum alopecuroides":0,"picea abies":0,"platycodon grandiflorus":0,"polemonium caeruleum":0,"rosa rugosa":0,"rubus idaeus":0,"salvia nemorosa":0,"scabiosa columbaria":0,"spiraea japonica":0,"stachys byzantina":0,"syringa vulgaris":0,"tricyrtis hirta":0,"veronica spicata":0,"viburnum carlesii":0,"weigela florida":0}};
+/* Foxfield Plant Helper: smarter search + guided picker. Reads only the store's own catalog fields. */
+(function () {
+  "use strict";
+  if (window.__fxHelper) return; window.__fxHelper = 1;
+  if (window.FX_STORE && typeof window.FX_STORE === "object" && !window.FX_STORE.PLANT_HELPER) return;
+  var CFG = window.FX_HELPER || {};
+  var GROUPS = window.FX_HELPER_GROUPS || [];
+  var ASP = window.FX_HELPER_ASPCA || {};
+  var KN = window.FX_HELPER_KNOW || {};
+  var STORE_ZIP = String(CFG.zip || ((window.FX_STORE && typeof window.FX_STORE === "object" && window.FX_STORE.ZIP) || "")).slice(0, 3);
+  var TEAM = CFG.team || ((window.FX_STORE && window.FX_STORE.TEAM_NAME && typeof window.FX_STORE === "object") ? window.FX_STORE.TEAM_NAME + " team" : "nursery team");
+  var TEAM_ES = CFG.teamEs || ("equipo de " + ((window.FX_STORE && window.FX_STORE.TEAM_NAME && typeof window.FX_STORE === "object") || "la tienda"));
+  function isES() { return (document.documentElement.lang || "").slice(0, 2) === "es"; }
+  function g(name) { try { return (0, eval)(name); } catch (e) { return undefined; } }
+  function track(n, p) { try { if (typeof window.fxTrack === "function") window.fxTrack(n, p || {}); } catch (e) {} }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /* ---------- words ---------- */
+  var TXT = {
+    en: {
+      entry: "Plant Advisor",
+      title: "Plant Advisor",
+      lead: "Tap whatever matters. Skip the rest.",
+      rWhat: "Looking for", rSun: "Sun", rMust: "Must-haves", notSure: "Not sure?",
+      doorQ: "Your front door faces", idle: "Pick anything above and plants show up here.",
+      clear: "Clear", nudge: "Not finding it by name?",
+      rBloom: "Blooms in", b_spring: "Spring", b_summer: "Summer", b_fall: "Fall", typical: "typical for the plant type",
+      blooms: function (m) { return "Blooms " + m + " (typical)"; },
+      looseBloom: "Bloom times aren't on file for these, so I left that out.",
+      zoneHead: function (z) { return "About Zone " + z + " here."; },
+      frostLocal: function (l, f, p) { return "Average last frost around " + l + (f ? ", first frost around " + f : "") + (p ? " (" + p + " weather records)" : "") + ". That's an average, so frost can still show up after " + l + "; hold tender plants until the forecast is clear."; },
+      zoneFrost: function (l, f, safe) { return "Average frost-free window: about " + l + " to " + f + ". That's an average, so frost can still sneak in after " + l + (safe ? "; plan on " + safe + " for tender plants" : "; watch the forecast for tender plants") + "."; },
+      zoneBody: function (min, season) { if (!season) return "Winters down to " + min + "."; return "Winters down to " + min + "; " + (/^[A-Z][a-z]{2}\W/.test(season) ? season : season.charAt(0).toLowerCase() + season.slice(1)) + "."; },
+      zoneHelp: function (ext) { return "Local help: " + ext + "."; },
+      doorLight: { shade: "Shade plants are the safe bet.", part: "Part-sun plants fit best.", sun: "Sun lovers fit best." },
+      close: "Close", back: "Back", startOver: "Start over", showMe: "Show me plants", more: "Show more",
+      q1: "What are we planting?", s1: "Pick one. You can always come back for the rest.",
+      t_perennials: ["Perennials & flowers", "They come back every year"],
+      t_shrubs: ["Shrubs & roses", "Structure, color, a little privacy"],
+      t_trees: ["Trees", "Shade, blooms, fall color"],
+      t_grasses: ["Ornamental grasses", "Movement and winter interest"],
+      t_evergreens: ["Evergreens", "Green in January"],
+      t_any: ["Show me everything", "No commitment. I respect that."],
+      q2: "Where's it going?", s2: "The spot matters more than the plant. Ask anybody who's moved a hosta three times.",
+      p_front: ["Front of the house", "Foundation beds, by the door"],
+      p_back: ["Back yard", "Patio, fence line, beds"],
+      p_side: ["Side of the house", "That narrow strip"],
+      p_tree: ["Under a big tree", "Roots, shade, and competition"],
+      p_wet: ["A low spot that stays wet", "Where the water sits after a rain"],
+      p_dry: ["A hot, dry spot", "By the drive, a slope, the mailbox"],
+      p_open: ["Out in the open", "A bed out in the yard"],
+      q3: "How much sun does it really get?", s3: "Count the hours, not the vibes. Everybody thinks their yard is full sun.",
+      l_sun: ["Full sun", "6 or more hours"],
+      l_part: ["Part sun", "3 to 6 hours; morning sun counts"],
+      l_shade: ["Shade", "Under 3 hours"],
+      l_door: ["Not sure", "Tell me which way your front door faces"],
+      q3b: "Which way does your front door face?", s3b: "Stand at the front door and look out. Your phone's compass works, or remember the sun comes up in the east.",
+      d_N: "North", d_E: "East", d_S: "South", d_W: "West",
+      q4: "Anything it has to put up with or pull off?", s4: "Pick as many as you like, or none.",
+      x_pollinator: ["Bees & butterflies", "Pollinator friendly"],
+      x_deer: ["Deer resistant", "Deer resistant"],
+      x_drought: ["Low water", "Drought tolerant"],
+      x_wet: ["Wet spots", "Wet tolerant"],
+      x_birds: ["Birds", "Attracts birds"],
+      x_pets: ["Pet-friendly", "On the ASPCA non-toxic list"],
+      x_native: ["Native", "Native to the US (USDA)"],
+      x_none: ["Nothing special", "Just make it look good"],
+      door: {
+        "front-N": "North-facing front: that bed lives in the house's shadow. Shade plants it is.",
+        "front-E": "East-facing front: easy morning sun, shade by afternoon. The sweet spot for a lot of plants.",
+        "front-S": "South-facing front: sun all day, plus heat bouncing off the house. Tough, sun-loving stuff.",
+        "front-W": "West-facing front: shady mornings, then the hot afternoon sun. Sun lovers that don't mind heat.",
+        "back-N": "Front faces north, so the back yard faces south and soaks up the sun. Sun lovers.",
+        "back-E": "Front faces east, so the back catches the hot afternoon sun. Sun lovers that can take heat.",
+        "back-S": "Front faces south, so the back sits in the house's shadow. Shade plants.",
+        "back-W": "Front faces west, so the back gets the easy morning sun. Part-shade plants will be happy."
+      },
+      head: function (n) { return n === 1 ? "1 plant that fits." : n + " plants that fit."; },
+      headSome: function (n) { return "Nothing checks every box, so here are " + n + " that check the most."; },
+      headNone: function (n) { return "Nothing in this group is marked for those must-haves in our catalog, so here are " + n + " that fit the rest."; },
+      loose: "Nothing here is listed for that much light, so I loosened that up. Check the tag.",
+      none: function () { return "I came up empty on that one. Try a different plant type, or ask the " + TEAM + ". They've got opinions."; },
+      tips: {
+        pets: "Pet info comes from the ASPCA's plant lists. If your dog or cat eats something it shouldn't, call your vet or ASPCA Animal Poison Control at (888) 426-4435 (a fee may apply).",
+        deer: "Heads up: deer resistant isn't deer proof. A hungry deer in February will eat a stop sign.",
+        drought: "Water them in well the first season. After that they'll mostly fend for themselves.",
+        wet: "These handle wet feet. Standing water for weeks is a different conversation.",
+        pollinator: "Plant three or five of the same thing together. Bees shop in bulk.",
+        tree: "Under a tree is dry shade, the toughest spot in the yard. Water a little extra the first year; the tree drinks first.",
+        front: "Foundation tip: check the mature size on the tag. That cute little shrub has big plans.",
+        shade: "Shade isn't a problem, it's a plant list. Here's yours.",
+        trees: "Look up before you plant: power lines, gutters, the neighbor's patience.",
+        dry: "Hot and dry by the drive? These can take it once they're settled in.",
+        any: "Picked straight from the plant details in our catalog. When in doubt, ask the " + TEAM + "."
+      },
+      pet: { safe: "Pet-friendly (ASPCA)", safeOne: "Non-toxic to {who} (ASPCA)", toxic: "Toxic to {who} (ASPCA)", caution: "Some kinds toxic to {who} (ASPCA)", both: "dogs & cats", dogs: "dogs", cats: "cats" },
+      petSrc: "Pet info: ASPCA plant lists.",
+      petNoteHead: function (n, w) { return n === 1 ? "1 plant on the ASPCA non-toxic list for " + w + "." : n + " plants on the ASPCA non-toxic list for " + w + "."; },
+      petOther: function (names, w) { return "Heads up: some of these (" + names + ") are toxic to " + w + "."; },
+      petNoteBody: "Not being on the list doesn't make a plant toxic; it just isn't listed. If your pet eats something it shouldn't, call your vet or ASPCA Animal Poison Control at (888) 426-4435 (a fee may apply).",
+      see: "See where it is", fine: "Picks come from the plant details in our catalog. The " + TEAM + " is happy to give a second opinion.",
+      dym: "Did you mean", dymNot: function (a, b) { return "We don't list " + a + ", but we do carry " + b + "."; },
+      orTry: "Try"
+    },
+    es: {
+      entry: "Asesor de Plantas",
+      title: "Asesor de Plantas",
+      lead: "Toque lo que le importe. Omita lo demás.",
+      rWhat: "Busco", rSun: "Sol", rMust: "Indispensable", notSure: "¿No sabe?",
+      doorQ: "Su puerta principal mira al", idle: "Elija cualquier opción y aquí aparecen plantas.",
+      clear: "Borrar", nudge: "¿No lo encuentra por nombre?",
+      rBloom: "Florece en", b_spring: "Primavera", b_summer: "Verano", b_fall: "Otoño", typical: "típico del tipo de planta",
+      blooms: function (m) { return "Florece " + m + " (típico)"; },
+      looseBloom: "No hay fechas de floración para estas, así que omití ese filtro.",
+      zoneHead: function (z) { return "Aquí es aprox. Zona " + z + "."; },
+      frostLocal: function (l, f, p) { var M = { Jan: "ene", Feb: "feb", Mar: "mar", Apr: "abr", May: "may", Jun: "jun", Jul: "jul", Aug: "ago", Sep: "sep", Oct: "oct", Nov: "nov", Dec: "dic" }, t = function (x) { var q = x.split(" "); return q[1] + " " + (M[q[0]] || q[0]); }; return "Última helada promedio alrededor del " + t(l) + (f ? ", primera helada alrededor del " + t(f) : "") + (p ? " (registros del clima de " + p + ")" : "") + ". Es un promedio, así que puede helar después del " + t(l) + "; espere a que el pronóstico esté despejado para las plantas delicadas."; },
+      zoneFrost: function (l, f, safe) { var M = { Jan: "ene", Feb: "feb", Mar: "mar", Apr: "abr", May: "may", Jun: "jun", Jul: "jul", Aug: "ago", Sep: "sep", Oct: "oct", Nov: "nov", Dec: "dic" }, t = function (x) { var p = x.split(" "); return p[1] + " " + (M[p[0]] || p[0]); }, s = (safe || "").replace(/[A-Z][a-z]{2}/g, function (m) { return M[m] || m; }); return "Periodo promedio sin heladas: aprox. " + t(l) + " a " + t(f) + ". Es un promedio, así que puede helar después del " + t(l) + (s ? "; para plantas delicadas, cuente con " + s : "; revise el pronóstico para plantas delicadas") + "."; },
+      zoneBody: function (min, season) { return "Inviernos hasta " + String(min).replace(" to ", " a ") + "."; },
+      zoneHelp: function (ext) { return "Ayuda local: " + ext + "."; },
+      doorLight: { shade: "Las plantas de sombra son la opción segura.", part: "Lo mejor son plantas de sol parcial.", sun: "Lo mejor son plantas de pleno sol." },
+      close: "Cerrar", back: "Atrás", startOver: "Empezar de nuevo", showMe: "Ver plantas", more: "Ver más",
+      q1: "¿Qué vamos a plantar?", s1: "Elija una. Siempre puede volver por lo demás.",
+      t_perennials: ["Perennes y flores", "Regresan cada año"],
+      t_shrubs: ["Arbustos y rosas", "Estructura, color, algo de privacidad"],
+      t_trees: ["Árboles", "Sombra, flores, color de otoño"],
+      t_grasses: ["Pastos ornamentales", "Movimiento e interés en invierno"],
+      t_evergreens: ["Siempreverdes", "Verdes en enero"],
+      t_any: ["Muéstreme todo", "Sin compromiso. Lo respeto."],
+      q2: "¿Dónde va a ir?", s2: "El lugar importa más que la planta. Pregúntele a quien ha movido una hosta tres veces.",
+      p_front: ["Frente de la casa", "Junto a la entrada"],
+      p_back: ["Patio trasero", "Patio, cerca, camas"],
+      p_side: ["Costado de la casa", "Esa franja angosta"],
+      p_tree: ["Debajo de un árbol grande", "Raíces, sombra y competencia"],
+      p_wet: ["Un lugar bajo que se queda húmedo", "Donde se junta el agua después de llover"],
+      p_dry: ["Un lugar caliente y seco", "Junto a la entrada de autos, una pendiente"],
+      p_open: ["Al descubierto", "Una cama en medio del jardín"],
+      q3: "¿Cuánto sol le da de verdad?", s3: "Cuente las horas. Todos creen que su jardín es de pleno sol.",
+      l_sun: ["Pleno sol", "6 horas o más"],
+      l_part: ["Sol parcial", "De 3 a 6 horas; el sol de la mañana cuenta"],
+      l_shade: ["Sombra", "Menos de 3 horas"],
+      l_door: ["No estoy seguro", "Dígame hacia dónde mira su puerta principal"],
+      q3b: "¿Hacia dónde mira su puerta principal?", s3b: "Párese en la puerta y mire hacia afuera. La brújula del teléfono sirve, o recuerde que el sol sale por el este.",
+      d_N: "Norte", d_E: "Este", d_S: "Sur", d_W: "Oeste",
+      q4: "¿Algo que tenga que aguantar o lograr?", s4: "Elija las que quiera, o ninguna.",
+      x_pollinator: ["Abejas y mariposas", "Amigable con polinizadores"],
+      x_deer: ["Resistente a venados", "Resistente a venados"],
+      x_drought: ["Poca agua", "Tolerante a sequía"],
+      x_wet: ["Suelo húmedo", "Tolerante a humedad"],
+      x_birds: ["Aves", "Atrae aves"],
+      x_pets: ["Apta para mascotas", "En la lista no tóxica de la ASPCA"],
+      x_native: ["Nativa", "Nativa de EE. UU. (USDA)"],
+      x_none: ["Nada en especial", "Solo que se vea bien"],
+      door: {
+        "front-N": "Frente al norte: esa cama vive a la sombra de la casa. Plantas de sombra.",
+        "front-E": "Frente al este: sol suave en la mañana, sombra en la tarde. Ideal para muchas plantas.",
+        "front-S": "Frente al sur: sol todo el día y el calor que rebota de la casa. Plantas resistentes de sol.",
+        "front-W": "Frente al oeste: mañanas con sombra y sol fuerte en la tarde. Plantas de sol que aguanten calor.",
+        "back-N": "El frente mira al norte, así que el patio trasero mira al sur y recibe sol. Plantas de sol.",
+        "back-E": "El frente mira al este, así que atrás pega el sol fuerte de la tarde. Plantas de sol que aguanten calor.",
+        "back-S": "El frente mira al sur, así que atrás queda a la sombra de la casa. Plantas de sombra.",
+        "back-W": "El frente mira al oeste, así que atrás recibe el sol suave de la mañana. Plantas de sombra parcial."
+      },
+      head: function (n) { return n === 1 ? "1 planta que encaja." : n + " plantas que encajan."; },
+      headSome: function (n) { return "Ninguna cumple con todo, así que aquí hay " + n + " que cumplen con más."; },
+      headNone: function (n) { return "Nada en este grupo aparece con esas características en nuestro catálogo, así que aquí hay " + n + " que cumplen con lo demás."; },
+      loose: "Nada aparece para esa cantidad de luz, así que lo amplié. Revise la etiqueta.",
+      none: function () { return "No encontré nada. Pruebe otro tipo de planta, o pregúntele al " + TEAM_ES + "."; },
+      tips: {
+        pets: "La información sobre mascotas viene de las listas de plantas de la ASPCA. Si su perro o gato se come algo que no debe, llame a su veterinario o al Centro de Control de Envenenamiento Animal de la ASPCA al (888) 426-4435 (puede haber un cargo).",
+        deer: "Ojo: resistente a venados no es a prueba de venados. Un venado con hambre en febrero se come lo que sea.",
+        drought: "Riéguelas bien la primera temporada. Después se las arreglan casi solas.",
+        wet: "Estas aguantan suelo húmedo. Agua estancada por semanas ya es otra historia.",
+        pollinator: "Plante tres o cinco de la misma juntas. Las abejas compran al mayoreo.",
+        tree: "Debajo de un árbol hay sombra seca, el lugar más difícil del jardín. Riegue un poco más el primer año; el árbol bebe primero.",
+        front: "Consejo: revise el tamaño maduro en la etiqueta. Ese arbusto chiquito tiene grandes planes.",
+        shade: "La sombra no es un problema, es una lista de plantas. Aquí está la suya.",
+        trees: "Mire hacia arriba antes de plantar: cables, canaletas y la paciencia del vecino.",
+        dry: "¿Caliente y seco junto a la entrada? Estas lo aguantan una vez establecidas.",
+        any: "Elegidas directamente de los detalles de nuestro catálogo. Si tiene dudas, pregúntele al " + TEAM_ES + "."
+      },
+      pet: { safe: "Apta para mascotas (ASPCA)", safeOne: "No tóxica para {who} (ASPCA)", toxic: "Tóxica para {who} (ASPCA)", caution: "Algunas variedades son tóxicas para {who} (ASPCA)", both: "perros y gatos", dogs: "perros", cats: "gatos" },
+      petSrc: "Mascotas: listas de plantas de la ASPCA.",
+      petNoteHead: function (n, w) { return n === 1 ? "1 planta en la lista no tóxica de la ASPCA para " + w + "." : n + " plantas en la lista no tóxica de la ASPCA para " + w + "."; },
+      petOther: function (names, w) { return "Ojo: algunas de estas (" + names + ") son tóxicas para " + w + "."; },
+      petNoteBody: "Que una planta no esté en la lista no significa que sea tóxica; simplemente no aparece. Si su mascota se come algo que no debe, llame a su veterinario o al Control de Envenenamiento Animal de la ASPCA al (888) 426-4435 (puede haber un cargo).",
+      see: "Ver dónde está", fine: "Las sugerencias salen de los detalles de nuestro catálogo. El " + TEAM_ES + " con gusto le da una segunda opinión.",
+      dym: "¿Quiso decir", dymNot: function (a, b) { return "No tenemos " + a + ", pero sí tenemos " + b + "."; },
+      orTry: "Pruebe"
+    }
+  };
+  function T(k) { var L = isES() ? TXT.es : TXT.en; return L[k] != null ? L[k] : TXT.en[k]; }
+
+  /* ---------- text + alias index ---------- */
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function stem(w) { if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y"; if (w.length > 4 && /(ches|shes|xes|sses)$/.test(w)) return w.slice(0, -2); if (w.length > 3 && /[^s]s$/.test(w)) return w.slice(0, -1); return w; }
+  function stemPhrase(p) { return norm(p).split(" ").filter(Boolean).map(stem).join(" "); }
+  var G = GROUPS.map(function (grp) { return grp.map(stemPhrase); });
+  var PHRASES = []; // [stemmedPhrase, groupIndex]
+  G.forEach(function (grp, gi) { grp.forEach(function (p) { if (p) PHRASES.push([p, gi]); }); });
+  PHRASES.sort(function (a, b) { return b[0].length - a[0].length; });
+  function ngrams(words) { var s = {}; for (var n = 1; n <= 3; n++) for (var i = 0; i + n <= words.length; i++) s[words.slice(i, i + n).join(" ")] = 1; return s; }
+
+  var genusBySku = {}, GENUS_OK = {}, plantByName = null;
+  function plantRec(it) {
+    if (!plantByName) { plantByName = {}; try { (g("state").plants || []).forEach(function (p) { plantByName[norm(splitBase(p.name))] = p; if (p.sku) plantByName["#" + p.sku] = p; }); } catch (e) {} }
+    return (it.sku && plantByName["#" + it.sku]) || plantByName[norm(splitBase(it.name))] || null;
+  }
+  function prep(item, isPlant) {
+    if (item.__fxN) return item.__fxN;
+    var raw = isPlant ? (item.__searchBlob || item.name || "") : (item.searchBlob || item.name || "");
+    var extra = "";
+    if (isPlant) extra = [item.genus, item.species].join(" "); else if (item.sku && genusBySku[item.sku]) extra = genusBySku[item.sku];
+    var words = (norm(raw + " " + extra)).split(" ").filter(Boolean).map(stem);
+    var grams = ngrams(words), add = [], bestLen = 0, bestG = -1;
+    for (var gi = 0; gi < G.length; gi++) {
+      var grp = G[gi], hit = false;
+      for (var j = 0; j < grp.length; j++) if (grams[grp[j]]) { hit = true; if (grp[j].length > bestLen) { bestLen = grp[j].length; bestG = gi; } }
+      if (hit) add.push(GROUPS[gi].join(" "));
+    }
+    item.__fxBG = bestG;
+    if (add.length || extra) {
+      var addText = (extra + " " + add.join(" ")).toLowerCase();
+      if (isPlant) { if (item.__searchBlob) item.__searchBlob += " " + addText; }
+      else if (item.searchBlob) item.searchBlob += " " + addText;
+      words = words.concat(norm(addText).split(" ").filter(Boolean).map(stem));
+    }
+    item.__fxN = " " + words.join(" ") + " ";
+    return item.__fxN;
+  }
+
+  /* ---------- plain-language query parsing ---------- */
+  var TRAIT_RX = [
+    [/\b(deer\s*(resistant|proof|tolerant|resist\w*)?|deer won t eat|rabbits?)\b/, "deer"],
+    [/\b(pollinat\w*|bees?|bee plants?|butterfl\w*|hummingbirds?|monarchs?)\b/, "pollinator"],
+    [/\b(drought\w*(\s+tolerant)?|dry\s+(spot|shade|soil|area)?|low water|xeric|little water)\b/, "drought"],
+    [/\b(wet\s*(tolerant|spot|soil|feet|area)?|rain gardens?|boggy|soggy|damp|standing water)\b/, "wet"],
+    [/\b(birds?|songbirds?)\b/, "birds"],
+    [/\b((dog|puppy|puppie)\s*(safe|friendly|proof)|safe (for|around|with) (dog|puppy|puppie)|(non\s*toxic|not toxic|nontoxic) (to|for) (dog|puppy|puppie))\b/, "petsD"],
+    [/\b((cat|kitten)\s*(safe|friendly|proof)|safe (for|around|with) (cat|kitten)|(non\s*toxic|not toxic|nontoxic) (to|for) (cat|kitten))\b/, "petsC"],
+    [/\b((pet|animal)\s*(safe|friendly|proof)|safe (for|around|with) (pet|animal|kid)|non\s*toxic|not toxic|nontoxic)\b/, "pets"],
+    [/\b(full sun|sunny|lots of sun|hot sun)\b/, "sun"],
+    [/\b(shad(e|y|ed)(\s+tolerant)?|part shade|partial shade|no sun|low light)\b/, "shade"]
+  ];
+  var STOP = { a: 1, an: 1, the: 1, for: 1, to: 1, of: 1, in: 1, on: 1, and: 1, or: 1, with: 1, that: 1, i: 1, my: 1, me: 1, need: 1, want: 1, looking: 1, something: 1, some: 1, any: 1, good: 1, best: 1, plant: 1, plants: 1, what: 1, which: 1, will: 1, can: 1, is: 1, are: 1, it: 1, resistant: 1, tolerant: 1, friendly: 1, proof: 1, attracts: 1, attract: 1, likes: 1, like: 1, loving: 1, lover: 1, lovers: 1, grows: 1, grow: 1, spot: 1, area: 1, yard: 1, garden: 1, under: 1, near: 1, by: 1, type: 1, kind: 1 };
+  var FT = { deer: "deer-resistant", pollinator: "pollinator-friendly", drought: "drought-tolerant", wet: "wet-tolerant", birds: "attracts-birds", sun: "sun", shade: "shade" };
+  var PT = { deer: "deer resistant", pollinator: "pollinator", drought: "drought", wet: "wet", birds: "birds", sun: "sun", shade: "shade" };
+  var pcache = {};
+  function parse(q) {
+    if (pcache[q]) return pcache[q];
+    var terms = [], traits = [];
+    var rest = " " + norm(q).split(" ").filter(Boolean).map(stem).join(" ") + " ";
+    PHRASES.forEach(function (ph) {
+      if (rest.indexOf(" " + ph[0] + " ") >= 0) { terms.push(G[ph[1]]); rest = rest.replace(" " + ph[0] + " ", " "); }
+    });
+    var s = rest;
+    TRAIT_RX.forEach(function (tr) { if (tr[0].test(s)) { traits.push(tr[1]); s = s.replace(new RegExp(tr[0].source, "g"), " "); } });
+    if (HAS_NATIVE && /\b(natives?|native plants?|native to \w+)\b/.test(s)) { traits.push("native"); s = s.replace(/\b(natives?|native plants?|native to \w+)\b/g, " "); }
+    s.split(" ").filter(function (w) { return w && !STOP[w]; }).forEach(function (w) { terms.push([w]); });
+    var out = { traits: traits, terms: terms, ok: traits.length > 0 || terms.length > 0 };
+    pcache[q] = out; return out;
+  }
+  function termsMatch(n, terms) {
+    for (var i = 0; i < terms.length; i++) {
+      var alts = terms[i], ok = false;
+      for (var j = 0; j < alts.length; j++) if (n.indexOf(" " + alts[j]) >= 0) { ok = true; break; }
+      if (!ok) return false;
+    }
+    return true;
+  }
+
+  /* ---------- pet safety (ASPCA lists) ---------- */
+  function petInfo(it, isPlant) {
+    if (it.__fxPet) return it.__fxPet;
+    prep(it, isPlant);
+    var gs = "", rec = isPlant ? it : plantRec(it);
+    if (rec && rec.genus) { var spf = norm(rec.species || ""), gn = norm(rec.genus); if (spf.indexOf(gn + " ") === 0) spf = spf.slice(gn.length + 1); gs = rec.genus + " " + spf; }
+    else if (it.sku && genusBySku[it.sku]) gs = genusBySku[it.sku];
+    var w = norm(gs).split(" "), genus = w[0] || "", sp = w[1] || "";
+    if (genus && !sp && !ASP[genus] && !GENUS_OK[genus]) genus = "";
+    if (!genus && it.__fxBG >= 0) {
+      GROUPS[it.__fxBG].some(function (m) { var mw = norm(m).split(" "); if (ASP[mw[0]]) { genus = mw[0]; sp = mw[1] || ""; return true; } return false; });
+    }
+    var a = ASP[genus], out = { s: "unknown", tox: [] };
+    if (a) {
+      var gen = false, exact = [], safe = true, safeFor = [];
+      ["d", "c"].forEach(function (k) {
+        var e = a[k] || { T: [], N: [] };
+        if (e.T.length) gen = true;
+        if (e.T.indexOf("*") >= 0 || (sp && e.T.indexOf(sp) >= 0)) exact.push(k);
+        var ok = (e.N.indexOf("*") >= 0 || (sp && e.N.indexOf(sp) >= 0)) && !e.T.length;
+        if (ok) safeFor.push(k); else safe = false;
+      });
+      var cautionFor = ["d", "c"].filter(function (k) { return (a[k] || { T: [] }).T.length; });
+      if (exact.length) out = { s: "toxic", tox: exact, safeFor: safeFor };
+      else if (gen) out = { s: "caution", tox: cautionFor, safeFor: safeFor };
+      else if (safe) out = { s: "safe", tox: [], safeFor: safeFor };
+      else out = { s: "unknown", tox: [], safeFor: safeFor };
+    }
+    it.__fxPet = out; return out;
+  }
+  function petSafe(it, isPlant, who) {
+    var p = petInfo(it, isPlant);
+    if (!who || who === "pets") return p.s === "safe";
+    var k = who === "petsD" ? "d" : "c"; return (p.safeFor || []).indexOf(k) >= 0 && p.tox.indexOf(k) < 0;
+  }
+  function isPet(t) { return t === "pets" || t === "petsD" || t === "petsC"; }
+  function petBadge(it) {
+    var p = petInfo(it, false), L = T("pet");
+    if (p.s === "safe") return '<span class="fxh-pet ok">' + esc(L.safe) + "</span>";
+    var okFor = (p.safeFor || []).filter(function (k) { return p.tox.indexOf(k) < 0; });
+    var safeLine = okFor.length === 1 ? '<span class="fxh-pet ok">' + esc(L.safeOne.replace("{who}", okFor[0] === "d" ? L.dogs : L.cats)) + "</span>" : "";
+    if (p.s === "toxic" || p.s === "caution") {
+      var who = p.tox.length === 2 ? L.both : (p.tox[0] === "c" ? L.cats : L.dogs);
+      return safeLine + '<span class="fxh-pet bad">' + esc((p.s === "toxic" ? L.toxic : L.caution).replace("{who}", who)) + "</span>";
+    }
+    return safeLine;
+  }
+
+  /* ---------- hook the existing search (adds matches, never removes) ---------- */
+  function hook() {
+    var origF = g("finderMatches"), origM = g("matchesSearch");
+    if (typeof origF === "function" && !origF.__fx) {
+      var wf = function (item, query, category, activeTraits) {
+        if (origF(item, query, category, activeTraits)) return true;
+        if (!query || query.length < 3) return false;
+        var p = parse(query); if (!p.ok) return false;
+        var tr = new Set(activeTraits || []); p.traits.forEach(function (t) { if (!isPet(t) && t !== "native") tr.add(FT[t]); });
+        if (!origF(item, "", category, tr)) return false;
+        for (var pi = 0; pi < p.traits.length; pi++) if (isPet(p.traits[pi]) && !petSafe(item, false, p.traits[pi])) return false;
+        if (p.traits.indexOf("native") >= 0 && !isNative(item)) return false;
+        return termsMatch(prep(item, false), p.terms);
+      };
+      wf.__fx = 1; window.finderMatches = wf;
+    }
+    if (typeof origM === "function" && !origM.__fx) {
+      var wm = function (plant, q) {
+        if (origM(plant, q)) return true;
+        if (!q || q.length < 3) return false;
+        var p = parse(q); if (!p.ok) return false;
+        var inf = g("inferTraits"), tr = typeof inf === "function" ? inf(plant) : (plant.__traits || {});
+        for (var i = 0; i < p.traits.length; i++) { if (p.traits[i] === "native") { if (!isNative(plant)) return false; continue; } if (isPet(p.traits[i])) { if (!petSafe(plant, true, p.traits[i])) return false; continue; } if (!tr[PT[p.traits[i]]]) return false; }
+        return termsMatch(prep(plant, true), p.terms);
+      };
+      wm.__fx = 1; window.matchesSearch = wm;
+    }
+    [["renderResults", "browse", "searchInput", function (st) { return (st.filtered || []).length; }],
+     ["renderFinderResults", "finder", "finderSearch", function (st) { return (st.finderResults || []).length; }],
+     ["renderKioskResults", "kiosk", "kioskSearch", function (st) { return (st.kioskResults || []).length; }]].forEach(function (d) {
+      var orig = g(d[0]); if (typeof orig !== "function" || orig.__fx) return;
+      var w = function () {
+        var r = orig.apply(this, arguments);
+        try { var inp = document.getElementById(d[2]), st = g("state"), q = inp ? inp.value.trim() : ""; petNote(d[1], q, d[3](st)); if (q.length >= 3 && !d[3](st)) { suggest(q, d[1]); emptyNudge(d[1]); } } catch (e) {}
+        return r;
+      };
+      w.__fx = 1; window[d[0]] = w;
+    });
+  }
+
+  /* ---------- note above results for pet-safety searches ---------- */
+  function petNote(context, q, n) {
+    var box = { browse: "results", finder: "finderResults", kiosk: "kioskResults" }[context];
+    var host = document.getElementById(box); if (!host) return;
+    var id = "fxhPetNote-" + context, el = document.getElementById(id);
+    var p = q.length >= 3 ? parse(q) : { traits: [] }, who = null;
+    p.traits.forEach(function (t) { if (isPet(t)) who = t; });
+    if (!who) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = id; el.className = "fxh-petnote"; el.setAttribute("data-no-i18n", ""); host.parentNode.insertBefore(el, host); }
+    var L = T("pet"), w = who === "petsD" ? L.dogs : who === "petsC" ? L.cats : L.both;
+    var other = "", st = g("state"), list = context === "browse" ? st.filtered : context === "finder" ? st.finderResults : st.kioskResults;
+    if (who === "petsD" || who === "petsC") {
+      var k = who === "petsD" ? "c" : "d", names = {};
+      (list || []).forEach(function (it) { var pi = petInfo(it, context === "browse"); if (pi.tox.indexOf(k) >= 0) { var nm = prettyGroup(it); if (nm) names[nm] = 1; } });
+      var ks = Object.keys(names);
+      if (ks.length) other = " " + T("petOther")(ks.slice(0, 3).join(", "), k === "c" ? L.cats : L.dogs);
+    }
+    el.innerHTML = "<b>" + esc(T("petNoteHead")(n, w)) + "</b>" + (other ? ' <b class="fxh-warn">' + esc(other) + "</b>" : "") + " " + esc(T("petNoteBody")) + ' <a href="https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants" target="_blank" rel="noopener">' + esc(T("petSrc")) + "</a>";
+  }
+
+  function prettyGroup(it) { prep(it, false); return it.__fxBG >= 0 ? GROUPS[it.__fxBG][0] : ""; }
+
+  /* ---------- "did you mean" on empty results ---------- */
+  var VOCAB = null;
+  function buildVocab() {
+    var seen = {}, list = [];
+    function add(w, disp) { if (w.length >= 4 && !seen[w]) { seen[w] = 1; list.push([w, disp || w]); } }
+    GROUPS.forEach(function (grp) { grp.forEach(function (p) { add(norm(p), p); }); });
+    allItems().forEach(function (it) { norm(splitBase(it.name)).split(" ").forEach(function (w) { add(w); }); });
+    VOCAB = list;
+  }
+  function dist(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  function countFor(context, q) {
+    var p = parse(q), items = context === "browse" ? (g("state").plants || []) : allItems();
+    var n = 0;
+    for (var i = 0; i < items.length && n < 1; i++) {
+      var it = items[i], blob = prep(it, context === "browse");
+      if (blob.indexOf(" " + stemPhrase(q)) >= 0 || (p.terms.length && termsMatch(blob, p.terms))) n++;
+    }
+    return n;
+  }
+  function suggest(term, context) {
+    var q = norm(term); if (!q) return;
+    if (parse(term).traits.length) return;
+    if (!VOCAB) buildVocab();
+    var words = q.split(" "), fixed = [], changed = false;
+    words.forEach(function (w) {
+      if (w.length < 4 || VOCAB.some(function (v) { return v[0] === w; })) { fixed.push(w); return; }
+      var best = null, bd = 9, lim = w.length >= 7 ? 2 : 1;
+      VOCAB.forEach(function (v) { if (v[0].indexOf(" ") >= 0) return; var dd = dist(w, v[0]); if (dd < bd) { bd = dd; best = v[0]; } });
+      if (best && bd <= lim && stem(best) !== stem(w)) { fixed.push(best); changed = true; } else fixed.push(w);
+    });
+    var html = "";
+    var cand = fixed.join(" ");
+    if (changed && countFor(context, cand)) {
+      html = esc(T("dym")) + ' <button type="button" class="fxh-dym" data-q="' + esc(cand) + '">' + esc(prettyAlias(cand)) + "</button>" + (isES() ? "?" : "?");
+    } else if (words.length > 1) {
+      for (var k = 0; k < words.length && !html; k++) {
+        var sub = words.filter(function (_, i) { return i !== k; }).join(" ");
+        if (sub.length >= 4 && countFor(context, sub)) html = esc(T("dymNot")(q, "")).replace(/\.$/, "") + '<button type="button" class="fxh-dym" data-q="' + esc(sub) + '">' + esc(prettyAlias(sub)) + "</button>.";
+      }
+    }
+    if (!html) return;
+    var view = context === "browse" ? "browserView" : context === "kiosk" ? "kioskView" : "finderView";
+    var root = document.getElementById(view) || document;
+    var empty = root.querySelector(".empty, .empty-state, .no-results");
+    if (!empty || empty.querySelector(".fxh-dymbox")) return;
+    var box = document.createElement("div"); box.className = "fxh-dymbox"; box.setAttribute("data-no-i18n", "");
+    box.innerHTML = html; empty.appendChild(box);
+    box.querySelector(".fxh-dym").addEventListener("click", function () {
+      var input = document.getElementById(context === "browse" ? "searchInput" : context === "kiosk" ? "kioskSearch" : "finderSearch");
+      if (!input) return;
+      input.value = this.getAttribute("data-q");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      var fn = g(context === "browse" ? "applyFilters" : context === "kiosk" ? "applyKioskFilters" : "applyFinderFilters");
+      if (typeof fn === "function") fn();
+      track("search_suggestion_used", { search_term: q, search_context: context || "" });
+    });
+  }
+  function prettyAlias(q) {
+    var s = stemPhrase(q);
+    for (var gi = 0; gi < G.length; gi++) if (G[gi].indexOf(s) >= 0) {
+      var grp = GROUPS[gi], alt = norm(grp[0]) === norm(q) ? grp[grp.length - 1] : grp[0];
+      return alt && norm(alt) !== norm(q) ? q + " (" + alt + ")" : q;
+    }
+    return q;
+  }
+
+  /* ---------- catalog helpers ---------- */
+  function allItems() { var f = g("getKioskItems") || g("getFinderItems"); try { return (typeof f === "function" ? f() : (g("state").kioskCatalogItems || [])).filter(function (it) { return !/^n\d+$/.test(String(it.id)) && !it.isArea; }); } catch (e) { return []; } }
+  function splitBase(name) { var f = g("splitSize"); if (typeof f === "function") { try { return f(name).base || name; } catch (e) {} } return String(name || "").replace(/\s+(#?\d+(\.\d+)?\s*(g|gal|gallon|qt|in|ft|')\.?|\d+'\s*-?\s*\d*'?|b&b|bb)\s*$/i, ""); }
+  function isTS(it) { var f = g("isTreeOrShrub"); return typeof f === "function" ? f(it) : /^(tree|shrub)/i.test(it.category || ""); }
+  function hasT(it, t) { return (it.traits || []).indexOf(t) >= 0; }
+  var TYPE = {
+    perennials: function (it) { return /^(Perennials|Native Perennials|Clematis|Peonies|Ground Covers|Hardy Vining)/.test(it.browserGroup || "") || (/^plant$/i.test(it.category || "") && !/Grass|Roses|Grapes|Bamboo/.test(it.browserGroup || "")); },
+    shrubs: function (it) { return (/^shrub/i.test(it.category || "") && it.browserGroup !== "Evergreen Shrubs") || it.browserGroup === "Roses"; },
+    trees: function (it) { return /^tree/i.test(it.category || "") && it.browserGroup !== "Conifers"; },
+    grasses: function (it) { return /Grass/.test(it.browserGroup || ""); },
+    evergreens: function (it) { return it.browserGroup === "Conifers" || it.browserGroup === "Evergreen Shrubs"; },
+    any: function () { return true; }
+  };
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  function pick(ans) {
+    var base = allItems().filter(TYPE[ans.type || "any"]);
+    var light = ans.light, items = base;
+    if (light === "sun") items = base.filter(function (it) { return hasT(it, "sun"); });
+    else if (light === "shade") items = base.filter(function (it) { return hasT(it, "shade"); });
+    else if (light === "part") { var both = base.filter(function (it) { return hasT(it, "sun") && hasT(it, "shade"); }); items = both.length >= 6 ? both : base.filter(function (it) { return hasT(it, "shade") || hasT(it, "sun"); }); }
+    var looseLight = false;
+    if (!items.length && light) { items = base; looseLight = true; }
+    var looseBloom = false;
+    if (ans.bloom && SEASON[ans.bloom]) {
+      var sm = SEASON[ans.bloom], bl = items.filter(function (it) { var b = bloomOf(it); return b && b.months.some(function (m) { return sm.indexOf(m) >= 0; }); });
+      if (bl.length) items = bl; else looseBloom = true;
+    }
+    var must = (ans.musts || []).slice();
+    if (ans.spot === "wet" && must.indexOf("wet") < 0) must.push("wet");
+    if (ans.spot === "dry" && must.indexOf("drought") < 0) must.push("drought");
+    function mt(it, m) { return m === "pets" ? petSafe(it, false) : (m === "native" ? isNative(it) : hasT(it, FT[m])); }
+    var scored = items.map(function (it) { var s = 0; must.forEach(function (m) { if (mt(it, m)) s++; }); return [s, it]; });
+    var max = 0; scored.forEach(function (x) { if (x[0] > max) max = x[0]; });
+    if (must.length && max === 0 && !looseLight && light) {
+      var wider = base.map(function (it) { var s = 0; must.forEach(function (m) { if (mt(it, m)) s++; }); return [s, it]; });
+      var wmax = 0; wider.forEach(function (x) { if (x[0] > wmax) wmax = x[0]; });
+      if (wmax > 0) { scored = wider; max = wmax; looseLight = true; }
+    }
+    var keep = (must.length && max > 0) ? scored.filter(function (x) { return x[0] === max; }) : scored;
+    var seen = {}, out = [];
+    keep.sort(function (a, b) {
+      return (b[1].img ? 1 : 0) - (a[1].img ? 1 : 0) || (b[1].flagColor ? 1 : 0) - (a[1].flagColor ? 1 : 0) || hash(a[1].name) - hash(b[1].name);
+    }).forEach(function (x) { var k = norm(splitBase(x[1].name)); if (!seen[k]) { seen[k] = 1; out.push(x[1]); } });
+    var state = !must.length || max === must.length ? "full" : (max > 0 ? "some" : "noneFlag");
+    return { list: out, full: state === "full", state: state, must: must, looseLight: looseLight, looseBloom: looseBloom };
+  }
+
+  /* ---------- knowledge pack: zone, 8 directions, bloom (typical) ---------- */
+  var DIRS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+  var DIR_LIGHT = { N: "shade", NE: "part", E: "part", SE: "sun", S: "sun", SW: "sun", W: "sun", NW: "part" };
+  function binomOf(it) {
+    var rec = plantRec(it); if (!rec || !rec.genus) return "";
+    var gn = norm(rec.genus).split(" ")[0], sp = norm(rec.species || "");
+    if (sp.indexOf(gn + " ") === 0) sp = sp.slice(gn.length + 1);
+    sp = sp.split(" ")[0] || "";
+    return sp && /^[a-z-]+$/.test(sp) && sp !== "x" ? gn + " " + sp : "";
+  }
+  var HAS_NATIVE = !!(KN.native && Object.keys(KN.native).length);
+  function isNative(it) { if (!HAS_NATIVE) return false; if (it.__fxNat === undefined) it.__fxNat = KN.native[binomOf(it)] === 1; return it.__fxNat; }
+  function dirInfo(d) { var x = (KN.dirs || {})[d]; if (!x) return null; return x[isES() ? "es" : "en"] || x.en; }
+  function zoneInfo() {
+    if (!STORE_ZIP || !KN.zip) return null;
+    var z = KN.zip[STORE_ZIP]; if (!z) return null;
+    var parts = z.split(","), code = parts[0], st = parts[1], meta = (KN.zones || {})[code] || [];
+    var fr = (KN.frost || {})[code] || [];
+    var LX = window.FX_LOCAL && window.FX_LOCAL.frost, LF = (LX && LX.last) ? { last: LX.last, first: LX.first, place: String(LX.station || "").replace(/, [A-Z]{2} US$/, "").split(" ").map(function (w) { return /\d/.test(w) ? w.toUpperCase() : w.charAt(0) + w.slice(1).toLowerCase(); }).join(" ") } : ((CFG.frost) || (window.FX_STORE && typeof window.FX_STORE === "object" && window.FX_STORE.FROST) || null);
+    if (LF && LF.last) return { code: code, state: st, min: meta[0] || "", season: "", ext: (KN.ext || {})[st] || "", last: LF.last, first: LF.first || "", place: LF.place || "", local: true };
+    return { code: code, state: st, min: meta[0] || "", season: meta[1] || "", ext: (KN.ext || {})[st] || "", last: fr[0] || "", first: fr[1] || "" };
+  }
+  var BLOOM_KEYS = null;
+  function bloomOf(it) {
+    if (it.__fxBloom !== undefined) return it.__fxBloom;
+    var B = KN.bloom || {}; if (!BLOOM_KEYS) BLOOM_KEYS = Object.keys(B).sort(function (a, b) { return b.length - a.length; });
+    var n = " " + norm(splitBase(it.name)).split(" ").map(stem).join(" ") + " ", hit = null;
+    var gen = (binomOf(it) || (plantRec(it) || {}).genus || "").toString().toLowerCase().split(" ")[0];
+    if (gen === "hylotelephium") gen = "sedum";
+    if (gen && B[gen]) hit = gen;
+    var OWN = { coneflower: "echinacea", "blue star": "amsonia", "blazing star": "liatris", "black-eyed susan": "rudbeckia", stonecrop: "sedum", "autumn joy": "sedum", catmint: "nepeta", "shasta daisy": "leucanthemum" };
+    for (var i = 0; i < BLOOM_KEYS.length && !hit; i++) { var k = stemPhrase(BLOOM_KEYS[i]); if (n.indexOf(" " + k + " ") >= 0 && !(gen && OWN[BLOOM_KEYS[i]] && OWN[BLOOM_KEYS[i]] !== gen)) hit = BLOOM_KEYS[i]; }
+    if (!hit) { prep(it, false); if (it.__fxBG >= 0) GROUPS[it.__fxBG].some(function (m) { if (B[norm(m)]) { hit = norm(m); return true; } return false; }); }
+    it.__fxBloom = hit ? { key: hit, months: B[hit][0], color: B[hit][1] } : null;
+    return it.__fxBloom;
+  }
+  var MON = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] };
+  function monthSpan(ms) { var M = MON[isES() ? "es" : "en"], a = ms.slice().sort(function (x, y) { return x - y; }); return a.length === 1 ? M[a[0]] : M[a[0]] + "–" + M[a[a.length - 1]]; }
+  var SEASON = { spring: [2, 3, 4], summer: [5, 6, 7], fall: [8, 9, 10] };
+
+  /* ---------- UI: one screen, everything optional ---------- */
+  var root, ans = { musts: [] }, shown = 12, lastFocus = null, tmr = null;
+  function imgFor(it) {
+    if (it.img || it.image) return it.img || it.image;
+    var p = plantRec(it);
+    if (!p) return "";
+    var f = g("imageFor"); try { return (typeof f === "function" ? f(p) : "") || p.image || p.img || ""; } catch (e) { return p.image || ""; }
+  }
+  function chip(k, v, label, on) { return '<button type="button" class="fxh-chip' + (on ? " on" : "") + '" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>"; }
+  function build() {
+    root = document.createElement("div");
+    root.id = "fxHelper"; root.className = "fxh"; root.hidden = true; root.setAttribute("data-no-i18n", "");
+    root.innerHTML = '<div class="fxh-scrim" data-close></div><div class="fxh-sheet" role="dialog" aria-modal="true" aria-labelledby="fxhTitle"><div class="fxh-top"><div class="fxh-ttl" id="fxhTitle"></div><button type="button" class="fxh-x" data-close aria-label="Close">&#215;</button></div><div class="fxh-body"><div class="fxh-pick"></div><div class="fxh-out" aria-live="polite"></div></div></div>';
+    document.body.appendChild(root);
+    root.addEventListener("click", function (e) {
+      if (e.target.closest("[data-close]")) { close(); return; }
+      var c = e.target.closest(".fxh-chip"); if (c) { toggle(c.getAttribute("data-k"), c.getAttribute("data-v")); return; }
+      if (e.target.closest(".fxh-more")) { shown += 12; results(); return; }
+      if (e.target.closest(".fxh-restart")) { ans = { musts: [] }; shown = 12; picks(); results(); return; }
+      var cd = e.target.closest(".fxh-card"); if (cd) goTo(cd.getAttribute("data-id"));
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root && !root.hidden) close(); });
+  }
+  function toggle(k, v) {
+    if (k === "musts") { var i = ans.musts.indexOf(v); if (i >= 0) ans.musts.splice(i, 1); else ans.musts.push(v); }
+    else if (k === "door") { if (ans.door === v) { delete ans.door; ans.light = ""; } else { ans.door = v; ans.light = DIR_LIGHT[v]; } }
+    else if (k === "bloom") { ans.bloom = ans.bloom === v ? "" : v; }
+    else if (k === "light" && v === "door") { ans.showDoor = !ans.showDoor; if (!ans.showDoor) { delete ans.door; if (ans.light && !ans.lightPicked) ans.light = ""; } }
+    else { ans[k] = ans[k] === v ? "" : v; if (k === "light") { ans.lightPicked = !!ans.light; delete ans.door; ans.showDoor = false; } }
+    shown = 12; picks(); clearTimeout(tmr); tmr = setTimeout(results, 60);
+  }
+  function picks() {
+    var h = '<p class="fxh-lead">' + esc(T("lead")) + "</p>";
+    var zi = zoneInfo();
+    if (zi) h += '<p class="fxh-zone"><b>' + esc(T("zoneHead")(zi.code)) + "</b> " + esc(T("zoneBody")(zi.min, zi.last ? "" : zi.season)) + (zi.last ? " " + esc(zi.local ? T("frostLocal")(zi.last, zi.first, zi.place) : T("zoneFrost")(zi.last, zi.first, (zi.season || "").split(" ")[0])) : "") + (zi.ext ? ' <span>' + esc(T("zoneHelp")(zi.ext)) + "</span>" : "") + "</p>";
+    h += '<div class="fxh-row"><span class="fxh-lab">' + esc(T("rWhat")) + '</span><div class="fxh-chips">' + ["perennials", "shrubs", "trees", "grasses", "evergreens"].map(function (v) { return chip("type", v, pair("t_" + v)[0], ans.type === v); }).join("") + "</div></div>";
+    h += '<div class="fxh-row"><span class="fxh-lab">' + esc(T("rSun")) + '</span><div class="fxh-chips">' + ["sun", "part", "shade"].map(function (v) { return chip("light", v, pair("l_" + v)[0], ans.light === v && !ans.door); }).join("") + chip("light", "door", T("notSure"), !!ans.showDoor) + "</div></div>";
+    if (ans.showDoor) {
+      var ds = KN.dirs ? DIRS : ["N", "E", "S", "W"];
+      h += '<div class="fxh-row fxh-door"><span class="fxh-lab">' + esc(T("doorQ")) + '</span><div class="fxh-chips">' + ds.map(function (v) { var di = dirInfo(v); return chip("door", v, di ? di[0] : T("d_" + v), ans.door === v); }).join("") + "</div>";
+      if (ans.door) { var dd = dirInfo(ans.door); h += '<p class="fxh-note">' + esc(dd ? dd[1] + " " + T("doorLight")[DIR_LIGHT[ans.door]] : T("door")["front-" + ans.door]) + "</p>"; }
+      h += "</div>";
+    }
+    h += '<div class="fxh-row"><span class="fxh-lab">' + esc(T("rMust")) + '</span><div class="fxh-chips">' + ["pollinator", "deer", "drought", "wet", "birds", "pets"].concat(HAS_NATIVE ? ["native"] : []).map(function (v) { return chip("musts", v, pair("x_" + v)[0], ans.musts.indexOf(v) >= 0); }).join("") + "</div></div>";
+    if (KN.bloom) h += '<div class="fxh-row"><span class="fxh-lab">' + esc(T("rBloom")) + '</span><div class="fxh-chips">' + ["spring", "summer", "fall"].map(function (v) { return chip("bloom", v, T("b_" + v), ans.bloom === v); }).join("") + '<span class="fxh-typ">' + esc(T("typical")) + "</span></div></div>";
+    root.querySelector(".fxh-pick").innerHTML = h;
+  }
+  function results() {
+    var out = root.querySelector(".fxh-out");
+    if (!ans.type && !ans.light && !ans.musts.length && !ans.bloom) { out.innerHTML = '<p class="fxh-empty">' + esc(T("idle")) + "</p>"; return; }
+    var r = pick(ans);
+    if (shown === 12) track("helper_results", { results_count: r.list.length, advisor_type: ans.type || "", advisor_light: ans.light || "", advisor_musts: (r.must || []).join(","), advisor_bloom: ans.bloom || "" });
+    var head = !r.list.length ? T("none")() : (r.state === "full" ? T("head")(r.list.length) : r.state === "some" ? T("headSome")(r.list.length) : T("headNone")(r.list.length));
+    if (r.list.length && r.looseLight) head += " " + T("loose");
+    if (r.list.length && r.looseBloom) head += " " + T("looseBloom");
+    var tip = tipFor(r);
+    var h = '<div class="fxh-res"><h3 class="fxh-q">' + esc(head) + '</h3><button type="button" class="fxh-restart">' + esc(T("clear")) + "</button></div>" + (tip ? '<p class="fxh-tip">' + esc(tip) + "</p>" : "");
+    h += '<div class="fxh-cards">' + r.list.slice(0, shown).map(card).join("") + "</div>";
+    if (r.list.length > shown) h += '<div class="fxh-morebar"><button type="button" class="fxh-more">' + esc(T("more")) + "</button></div>";
+    h += '<p class="fxh-fine">' + esc(T("fine")) + ' <a href="https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants" target="_blank" rel="noopener">' + esc(T("petSrc")) + "</a></p>";
+    out.innerHTML = h;
+  }
+  function pair(k) { return T(k) || ["", ""]; }
+  function tipFor(r) {
+    var tips = T("tips"), m = r.must || [];
+    if (!r.list.length) return "";
+    if (r.state === "noneFlag") return tips.any;
+    if (m.indexOf("pets") >= 0) return tips.pets;
+    if (m.indexOf("deer") >= 0) return tips.deer;
+    if (m.indexOf("wet") >= 0) return tips.wet;
+    if (m.indexOf("drought") >= 0) return tips.drought;
+    if (m.indexOf("pollinator") >= 0) return tips.pollinator;
+    if (ans.type === "trees") return tips.trees;
+    if (ans.light === "shade") return tips.shade;
+    return "";
+  }
+  var FLAGHEX = { red: "#d64545", orange: "#e8892e", yellow: "#e9c53a", green: "#3fa35b", blue: "#3a78d6", purple: "#8a52c9", pink: "#e472b4", magenta: "#d0399c", brown: "#8b5a2b", black: "#222", white: "#f4f4f4", teal: "#2aa198" };
+  function card(it) {
+    var fc = it.flagColor ? (((g("FLAG_COLORS") || {})[it.flagColor]) || FLAGHEX[it.flagColor] || it.flagColor) : "";
+    var name = splitBase(it.name), meta = [it.size || "", it.price || ""].filter(Boolean).join(" · ") || it.notes || "";
+    var img = imgFor(it);
+    var traits = (it.traits || []).filter(function (t) { return t !== "sun" && t !== "shade"; }).slice(0, 3).map(function (t) { var k = { "deer-resistant": "x_deer", "pollinator-friendly": "x_pollinator", "drought-tolerant": "x_drought", "wet-tolerant": "x_wet", "attracts-birds": "x_birds" }[t]; return k ? "<em>" + esc(pair(k)[1]) + "</em>" : ""; }).join("");
+    return '<button type="button" class="fxh-card" data-id="' + esc(it.id) + '"><span class="fxh-ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "") + '</span><span class="fxh-ci"><b>' + esc(name) + "</b>" + (meta ? "<small>" + esc(meta) + "</small>" : "") + '<span class="fxh-loc">' + (fc ? '<i style="background:' + esc(fc) + '"></i>' : "") + esc(it.locationLabel || "") + "</span>" + (traits ? '<span class="fxh-tr">' + traits + "</span>" : "") + bloomLine(it) + (isNative(it) ? '<span class="fxh-nat">' + esc(pair("x_native")[1]) + "</span>" : "") + petBadge(it) + "</span></button>";
+  }
+  function bloomLine(it) {
+    var b = bloomOf(it); if (!b) return "";
+    return '<span class="fxh-bloom"><i style="background:' + esc(b.color) + '"></i>' + esc(T("blooms")(monthSpan(b.months))) + "</span>";
+  }
+  function goTo(id) {
+    var it = allItems().filter(function (x) { return String(x.id) === String(id); })[0]; if (!it) return;
+    track("helper_pick", { item_name: it.name });
+    close();
+    var sv = g("showView"), st = g("state");
+    var kiosk = document.body.classList.contains("kiosk-mode") || (st && st.view === "kiosk");
+    try {
+      if (kiosk && typeof g("selectKioskItem") === "function") { if (st.view !== "kiosk") sv("kiosk"); var ki = document.getElementById("kioskSearch"); if (ki) { ki.value = splitBase(it.name); var ak = g("applyKioskFilters"); if (ak) ak(); } g("selectKioskItem")(it.id); return; }
+      if (isTS(it) && typeof g("selectFinderItem") === "function") {
+        sv("finder");
+        var fs = document.getElementById("finderSearch"); if (fs) { fs.value = splitBase(it.name); var af = g("applyFinderFilters"); if (af) af(); }
+        g("selectFinderItem")(it.id, true); return;
+      }
+      sv("browser");
+      var si = document.getElementById("searchInput"); if (si) { si.value = splitBase(it.name); var ap = g("applyFilters"); if (ap) ap(); }
+      var tgt = document.getElementById("resultsGrid") || document.getElementById("results") || si;
+      if (tgt) setTimeout(function () { tgt.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    } catch (e) {}
+  }
+  function open() {
+    if (!root) build(); lastFocus = document.activeElement; root.hidden = false; document.documentElement.classList.add("fxh-lock");
+    root.querySelector(".fxh-ttl").textContent = T("title"); root.querySelector(".fxh-x").setAttribute("aria-label", T("close"));
+    shown = 12; picks(); results(); track("helper_open", {});
+    try { root.querySelector(".fxh-chip").focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close() { if (!root) return; root.hidden = true; document.documentElement.classList.remove("fxh-lock"); if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  function render() { if (root && !root.hidden) { root.querySelector(".fxh-ttl").textContent = T("title"); picks(); results(); } }
+  window.fxHelperOpen = open; window.__fxPetInfo = function (it) { return petInfo(it, false); };
+
+  function entries() {
+    ["searchInput", "finderSearch", "kioskSearch"].forEach(function (id) {
+      var input = document.getElementById(id); if (!input) return;
+      var panel = input.closest("section, .panel, .controls, form") || input.parentElement;
+      if (!panel || panel.querySelector(".fxh-entry")) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "fxh-entry"; b.setAttribute("data-no-i18n", "");
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-6 2-10 8-12-1 6-4 9-8 9M12 21c0-5-2-8-7-9 1 4 3 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
+      b.querySelector("span").textContent = T("entry");
+      b.addEventListener("click", open);
+      var chips = panel.querySelector(CFG.entryAfter || ".trait-chips, .chip-row, #traitChips, #finderTraitChips, .kiosk-actions, #kioskActions");
+      if (chips && chips.parentElement) chips.parentElement.insertBefore(b, chips.nextSibling); else panel.appendChild(b);
+    });
+  }
+  function emptyNudge(context) {
+    var view = context === "browse" ? "browserView" : context === "kiosk" ? "kioskView" : "finderView";
+    var root2 = document.getElementById(view) || document;
+    var empty = root2.querySelector(".empty, .empty-state, .no-results");
+    if (!empty || empty.querySelector(".fxh-nudge")) return;
+    var d = document.createElement("div"); d.className = "fxh-nudge"; d.setAttribute("data-no-i18n", "");
+    d.innerHTML = esc(T("nudge")) + ' <button type="button" class="fxh-dym">' + esc(T("title")) + "</button>";
+    d.querySelector("button").addEventListener("click", open);
+    empty.appendChild(d);
+  }
+  function heroJump() {
+    var hero = Array.prototype.slice.call(document.querySelectorAll('input[type="search"]')).filter(function (i) { return !i.id && i.closest(".fx-store-hero, .pilot-hero, [class*=hero]"); })[0];
+    if (!hero) return;
+    function go() {
+      setTimeout(function () {
+        if (!hero.value.trim()) return;
+        var t = document.getElementById("fxhPetNote-browse") || document.getElementById("results"); if (!t) return;
+        var y = t.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }, 450);
+    }
+    hero.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+    var btn = hero.parentElement && hero.parentElement.querySelector("button[type=submit], button:not([aria-label*=lear])");
+    var form = hero.closest("form"); if (form) form.addEventListener("submit", go);
+    if (btn) btn.addEventListener("click", go);
+  }
+  function relabel() { document.querySelectorAll(".fxh-entry span").forEach(function (s) { s.textContent = T("entry"); }); render(); }
+
+  /* ---------- boot ---------- */
+  var tries = 0;
+  function boot() {
+    var st = g("state");
+    if (!st || !(st.kioskCatalogItems || []).length) { if (++tries < 200) return setTimeout(boot, 300); }
+    try { (st.plants || []).forEach(function (p) { if (p.sku && p.genus) genusBySku[p.sku] = (p.genus + " " + (p.species || "")).trim(); if (p.genus && p.species) GENUS_OK[norm(p.genus).split(" ")[0]] = 1; }); } catch (e) {}
+    hook(); entries(); heroJump();
+    setTimeout(function () { try { allItems().forEach(function (it) { prep(it, false); }); (st.plants || []).forEach(function (p) { prep(p, true); }); } catch (e) {} }, 400);
+    new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    if (/[?&#]helper(=1)?\b/.test(location.search + location.hash)) open();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+
+<script id="fx-track-search">
+(function(){
+  if(!(window.FX_STORE&&typeof FX_STORE==="object"&&FX_STORE.TRACK_SEARCH)) return;
+  var last="", t=null;
+  function g(n){ try{ return (0,eval)(n); }catch(e){ return undefined; } }
+  function send(term,results,context){
+    term=String(term||"").trim().toLowerCase();
+    if(term.length<3||term===last) return;
+    clearTimeout(t);
+    t=setTimeout(function(){
+      last=term;
+      if(typeof fxTrack!=="function") return;
+      fxTrack("search",{search_term:term.slice(0,100),results_count:results,search_context:context});
+      if(!results) fxTrack("search_no_results",{search_term:term.slice(0,100),search_context:context});
+    },900);
+  }
+  var hooks=[["renderResults","searchInput","browse",function(st){return (st.filtered||[]).length;}],
+             ["renderFinderResults","finderSearch","finder",function(st){return (st.finderResults||[]).length;}],
+             ["renderKioskResults","kioskSearch","kiosk",function(st){return (st.kioskResults||[]).length;}]];
+  var tries=0;
+  (function wrap(){
+    var done=0;
+    hooks.forEach(function(h){
+      var f=g(h[0]); if(typeof f!=="function"){ return; }
+      if(f.__fxTs){ done++; return; }
+      var w=function(){ var r=f.apply(this,arguments); try{ var el=document.getElementById(h[1]), st=g("state"); if(el&&st) send(el.value,h[3](st),h[2]); }catch(e){} return r; };
+      for(var k in f){ try{ w[k]=f[k]; }catch(e){} }
+      w.__fxTs=1; window[h[0]]=w; done++;
+    });
+    if(done<hooks.length&&tries++<40) setTimeout(wrap,250);
+  })();
+})();
+</script>
+
+<style id="fx-local-css">.fxl{margin:14px 0 4px;border:1px solid var(--border);border-radius:14px;background:var(--panel);color:var(--text);overflow:hidden}
+.fxl-sum{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;min-height:44px;padding:10px 16px;cursor:pointer;font-size:.92rem;line-height:1.35}
+.fxl-sum:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:14px}
+.fxl-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.fxl-sum b{font-weight:700}
+.fxl-sep{opacity:.5}
+.fxl-bits{color:var(--text-muted)}
+.fxl-more{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--accent);font-size:.85rem}
+.fxl-more svg{width:12px;height:12px;transition:transform .15s}
+.fxl-sum[aria-expanded="true"] .fxl-more svg{transform:rotate(180deg)}
+.fxl-body{padding:4px 16px 14px;border-top:1px solid var(--border)}
+.fxl-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.fxl-tile{border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--bg-soft,transparent)}
+.fxl-tile span{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.fxl-tile b{display:block;margin-top:2px;font-size:1.05rem}
+.fxl-tile--rain{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:end}
+.fxl-tile--rain>span{grid-column:1}.fxl-tile--rain>b{grid-column:1;grid-row:2}
+.fxl-spark{grid-column:2;grid-row:1 / span 2;min-width:0}
+.fxl-spark-bars{display:flex;align-items:flex-end;gap:2px;height:26px}
+.fxl-spark-bars i{flex:1;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--accent) 28%,transparent)}
+.fxl-spark-bars i.cur{background:var(--accent)}
+.fxl-spark-cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:3px;font-size:.62rem;color:var(--text-muted);letter-spacing:.04em}
+.fxl-spark-cap em{font-style:normal;color:var(--accent);font-weight:700}
+@media (max-width:520px){.fxl-tile--rain{grid-column:1 / -1}}
+.fxl-tip{margin:10px 0 0;font-size:.92rem}
+.fxl-src{margin:8px 0 0;font-size:.76rem;color:var(--text-muted)}
+.fxl-frost{margin:0 0 10px;padding:10px 14px;border-radius:10px;border:1px solid rgba(91,143,214,.45);background:rgba(91,143,214,.12);font-size:.9rem;line-height:1.4}
+.fxl--cold{border-color:rgba(91,143,214,.6)}.fxl--cold .fxl-dot{background:#5b8fd6;box-shadow:0 0 0 3px rgba(91,143,214,.25)}
+.fxl--heat{border-color:rgba(214,120,60,.6)}.fxl--heat .fxl-dot{background:#d6783c;box-shadow:0 0 0 3px rgba(214,120,60,.25)}
+.fxl-weed{margin:0 0 10px;padding:10px 14px;border-radius:10px;border:1px solid rgba(201,150,40,.5);background:rgba(201,150,40,.12);font-size:.9rem;line-height:1.4}
+body.kiosk-mode .fxl{display:none}
+@media (max-width:520px){.fxl-sep{display:none}.fxl-bits{flex-basis:100%}}
+</style>
+<script id="fx-local">/* Foxfield local conditions: slim expandable bar under the hero + frost note on tender-plant results.
+   Opt-in per store: FX_STORE.LOCAL_CONDITIONS = { zip: "66062", worker: "https://…workers.dev" } */
+(function () {
+  var S = window.FX_STORE;
+  if (!S || typeof S !== "object" || !S.LOCAL_CONDITIONS) return;
+  var C = S.LOCAL_CONDITIONS, ZIP = String(C.zip || "").slice(0, 5), W = String(C.worker || "").replace(/\/$/, "");
+  if (!/^\d{5}$/.test(ZIP) || !W) return;
+  var KEY = "fx-local:" + ZIP, TTL = 30 * 60 * 1000;
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  function isES() { return (document.documentElement.lang || "").slice(0, 2) === "es"; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function track(n, p) { try { if (typeof window.fxTrack === "function") window.fxTrack(n, p || {}); } catch (e) {} }
+  function today() {
+    var q = new URLSearchParams(location.search).get("fxdate");
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return new Date(q + "T12:00:00");
+    return new Date();
+  }
+  function dayOf(md, year) { var p = String(md || "").split(" "), m = MON.indexOf(p[0]); return m < 0 ? null : new Date(year, m, +p[1], 12); }
+  function fmt(md) { if (!isES() || !md) return md; var p = md.split(" "), m = MON.indexOf(p[0]); return m < 0 ? md : p[1] + " " + MES[m]; }
+  function inch(n) { return (Math.round(n * 100) / 100).toFixed(2) + "″"; }
+
+  var T = {
+    en: {
+      zone: "Zone", last: "Last frost", first: "First frost", season: "Growing season", days: "days", rain24: "Rain, last 24h",
+      yearRain: "Average yearly rain", details: "Details", hide: "Hide", lastShort: "Last frost ~", noRain: "not enough reports today",
+      frostSeason: "Frost season", growing: "Growing season", dormant: "Dormant season",
+      tipSoak: "A good soaking in the last day. Most beds can skip watering today.",
+      tipLight: "A light rain. Check the soil an inch down before you water.",
+      tipDry: "Little or no rain in the last day. New plantings will want water.",
+      tipDormantDry: "Dormant season. On a mild, dry day, new trees and evergreens still appreciate a drink.",
+      tipDormantWet: "Rain did the work. Nothing to water today.",
+      src: function (f, r) { return "Frost dates and rain averages: NOAA 1991–2020 normals" + (f ? ", " + f : "") + ". Rain: National Weather Service" + (r ? ", " + r : "") + "."; },
+      help: "Local help: ", frostNote: function (d) { return "Frost-tender plants in these results: the last frost here is usually around " + d + ". Wait until then to plant them outside, or cover them on cold nights."; },
+      label: "Local growing conditions", typical: "typical",
+      until: "until", drought: "Drought, this county", monthly: "Average rain by month", inMonth: "in",
+      mi: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+      dr: { D0: "Abnormally dry", D1: "Moderate drought", D2: "Severe drought", D3: "Extreme drought", D4: "Exceptional drought" },
+      tipCold: "Cover tender plants tonight and bring hanging baskets and pots inside. Water dry beds before the cold arrives; moist soil holds heat.",
+      tipHeat: "Water early in the morning, give containers an extra drink, and hold off on new planting until it cools.",
+      tipDrought: "This county is in drought. New plantings need a deep, slow soak once or twice a week, and mulch helps hold it in.",
+      srcAlerts: "Alerts: National Weather Service.", srcDrought: "Drought data courtesy of NDMC, via droughtmonitor.unl.edu.", srcGeo: "Location: GeoNames.",
+      weed: function (n, alt) { return n + " is on the Kansas noxious weed list (Kansas Department of Agriculture)." + (alt ? " Good native alternatives: " + alt + "." : ""); }
+    },
+    es: {
+      zone: "Zona", last: "Última helada", first: "Primera helada", season: "Temporada de cultivo", days: "días", rain24: "Lluvia, últimas 24 h",
+      yearRain: "Lluvia anual promedio", details: "Detalles", hide: "Ocultar", lastShort: "Última helada ~", noRain: "no hay suficientes reportes hoy",
+      frostSeason: "Temporada de heladas", growing: "Temporada de cultivo", dormant: "Temporada de reposo",
+      tipSoak: "Buena lluvia en el último día. La mayoría de los canteros no necesitan riego hoy.",
+      tipLight: "Lluvia ligera. Revise la tierra a una pulgada de profundidad antes de regar.",
+      tipDry: "Poca o ninguna lluvia en el último día. Las plantas nuevas necesitarán agua.",
+      tipDormantDry: "Temporada de reposo. En un día templado y seco, los árboles nuevos y los siempreverdes agradecen un riego.",
+      tipDormantWet: "La lluvia hizo el trabajo. No hay que regar hoy.",
+      src: function (f, r) { return "Fechas de helada y promedios de lluvia: normales NOAA 1991–2020" + (f ? ", " + f : "") + ". Lluvia: Servicio Meteorológico Nacional" + (r ? ", " + r : "") + "."; },
+      help: "Ayuda local: ", frostNote: function (d) { return "Plantas sensibles a la helada en estos resultados: aquí la última helada suele ser alrededor del " + d + ". Espere hasta entonces para plantarlas afuera, o cúbralas en noches frías."; },
+      label: "Condiciones locales de cultivo", typical: "típico",
+      until: "hasta", drought: "Sequía, este condado", monthly: "Lluvia promedio por mes", inMonth: "en",
+      mi: ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+      dr: { D0: "Anormalmente seco", D1: "Sequía moderada", D2: "Sequía severa", D3: "Sequía extrema", D4: "Sequía excepcional" },
+      tipCold: "Cubra las plantas sensibles esta noche y entre las canastas colgantes y macetas. Riegue los canteros secos antes del frío; la tierra húmeda guarda el calor.",
+      tipHeat: "Riegue temprano en la mañana, dé agua extra a las macetas y espere a que refresque para plantar.",
+      tipDrought: "Este condado está en sequía. Las plantas nuevas necesitan un riego lento y profundo una o dos veces por semana, y el mantillo ayuda a conservarlo.",
+      srcAlerts: "Alertas: Servicio Meteorológico Nacional.", srcDrought: "Datos de sequía cortesía de NDMC, vía droughtmonitor.unl.edu.", srcGeo: "Ubicación: GeoNames.",
+      weed: function (n, alt) { return n + " está en la lista de malezas nocivas de Kansas (Departamento de Agricultura de Kansas)." + (alt ? " Buenas alternativas nativas: " + alt + "." : ""); }
+    }
+  };
+  function t(k) { var L = T[isES() ? "es" : "en"]; return L[k]; }
+
+  var data = null, open = false;
+  try { var c = JSON.parse(localStorage.getItem(KEY) || "null"); if (c && Date.now() - c.at < TTL) data = c.d; } catch (e) {}
+  if (!data && S.FROST) data = { frost: { last: S.FROST.last, first: S.FROST.first, station: S.FROST.place }, fallback: true };
+
+  function zoneCode() {
+    try { var K = window.FX_HELPER_KNOW, z = K && K.zip && K.zip[ZIP.slice(0, 3)]; return z ? z.split(",")[0] : ""; } catch (e) { return ""; }
+  }
+  function extName(st) { try { var K = window.FX_HELPER_KNOW; return (K && K.ext && K.ext[st]) || ""; } catch (e) { return ""; } }
+
+  function season(d) {
+    var now = today(), y = now.getFullYear(), lf = d && d.frost && dayOf(d.frost.last, y), ff = d && d.frost && dayOf(d.frost.first, y);
+    if (!lf || !ff) return null;
+    var days = Math.round((ff - lf) / 86400000);
+    var phase = now < lf ? "frost" : (now <= ff ? "grow" : "dormant");
+    return { days: days, phase: phase, lf: lf, ff: ff };
+  }
+  function tip(d, s) {
+    var r = d && d.rain24;
+    if (!r || !r.reliable) return "";
+    if (!s || s.phase !== "grow") return r.inches >= 0.1 ? t("tipDormantWet") : t("tipDormantDry");
+    return r.inches >= 0.5 ? t("tipSoak") : (r.inches >= 0.1 ? t("tipLight") : t("tipDry"));
+  }
+
+  var QS = new URLSearchParams(location.search);
+  var ALERT_ES = { "Frost Advisory": "Aviso de helada", "Freeze Watch": "Vigilancia de congelación", "Freeze Warning": "Advertencia de congelación",
+    "Hard Freeze Watch": "Vigilancia de congelación severa", "Hard Freeze Warning": "Advertencia de congelación severa", "Heat Advisory": "Aviso de calor",
+    "Excessive Heat Watch": "Vigilancia de calor extremo", "Excessive Heat Warning": "Advertencia de calor extremo", "Extreme Heat Watch": "Vigilancia de calor extremo", "Extreme Heat Warning": "Advertencia de calor extremo" };
+  function activeAlert(d) {
+    var q = QS.get("fxalert");
+    if (q) return { event: q, kind: /heat/i.test(q) ? "heat" : "cold", ends: new Date(Date.now() + 15 * 3600000).toISOString() };
+    var now = Date.now();
+    return ((d && d.alerts) || []).filter(function (a) { return !a.ends || Date.parse(a.ends) > now; })[0] || null;
+  }
+  function alertText(a) {
+    var name = isES() ? (ALERT_ES[a.event] || a.event) : a.event, when = "";
+    try { if (a.ends) when = new Date(a.ends).toLocaleString(isES() ? "es-US" : "en-US", { weekday: "short", hour: "numeric" }); } catch (e) {}
+    return name + (when ? " " + t("until") + " " + when : "");
+  }
+  function droughtOf(d) {
+    var q = QS.get("fxdrought");
+    if (q && /^D[0-4]$/.test(q)) return { level: q };
+    var x = d && d.drought;
+    return x && /^D[0-4]$/.test(x.level || "") ? x : null;
+  }
+
+  /* Upgrade: monthly rain sparkline inside the yearly-rain tile (FX_STORE.LOCAL_CONDITIONS.monthlyRain) */
+  function sparkline(d) {
+    var m = d && d.rainMonthly;
+    if (!m || m.length !== 12) return "";
+    var cur = today().getMonth(), max = Math.max.apply(null, m) || 1, names = isES() ? MES : MON, mi = t("mi");
+    var label = t("monthly") + ": " + m.map(function (v, i) { return names[i] + " " + v.toFixed(1) + "″"; }).join(", ");
+    return '<div class="fxl-spark" role="img" aria-label="' + esc(label) + '"><div class="fxl-spark-bars">' +
+      m.map(function (v, i) { return '<i' + (i === cur ? ' class="cur"' : "") + ' style="height:' + Math.max(10, Math.round(v / max * 100)) + '%" title="' + esc(names[i] + " " + v.toFixed(1) + "″") + '"></i>'; }).join("") +
+      '</div><div class="fxl-spark-cap"><span>' + mi[0] + '</span><em>' + esc(names[cur] + " " + m[cur].toFixed(1) + "″") + '</em><span>' + mi[11] + '</span></div></div>';
+  }
+
+  var bar = null;
+  function render() {
+    if (!bar || !data) return;
+    var d = data, s = season(d), z = zoneCode(), r = d.rain24;
+    var bits = [];
+    if (z) bits.push(t("zone") + " " + z);
+    if (d.frost && d.frost.last) bits.push(t("lastShort") + fmt(d.frost.last));
+    if (r && r.reliable) bits.push(t("rain24") + " " + inch(r.inches));
+    var phase = s ? ({ frost: t("frostSeason"), grow: t("growing"), dormant: t("dormant") })[s.phase] : "";
+    var al = activeAlert(d), dr = droughtOf(d);
+    if (al) phase = alertText(al);
+    bar.className = "fxl" + (al ? " fxl--" + al.kind : "");
+    var h = '<button type="button" class="fxl-sum" aria-expanded="' + open + '" aria-controls="fxlBody">' +
+      '<span class="fxl-dot" aria-hidden="true"></span>' +
+      (phase ? '<b>' + esc(phase) + '</b><span class="fxl-sep" aria-hidden="true">·</span>' : "") +
+      '<span class="fxl-bits">' + esc(bits.join(" · ")) + '</span>' +
+      '<span class="fxl-more">' + esc(open ? t("hide") : t("details")) + '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button>';
+    if (open) {
+      var tiles = [];
+      if (d.frost) {
+        tiles.push([t("last"), fmt(d.frost.last)]);
+        tiles.push([t("first"), fmt(d.frost.first)]);
+        if (s) tiles.push([t("season"), s.days + " " + t("days")]);
+      }
+      tiles.push([t("rain24"), r && r.reliable ? inch(r.inches) : t("noRain")]);
+      if (d.rainNormal) { var spark = C.monthlyRain ? sparkline(d) : ""; tiles.push([t("yearRain"), d.rainNormal.inches + "″", spark, spark ? "fxl-tile--rain" : ""]); }
+      if (dr) tiles.push([t("drought"), t("dr")[dr.level]]);
+      var tp = tip(d, s);
+      if (dr && dr.level !== "D0" && (!s || s.phase === "grow")) tp = t("tipDrought");
+      if (al) tp = t(al.kind === "heat" ? "tipHeat" : "tipCold");
+      var ext = extName(d.state || (window.FX_HELPER_KNOW && window.FX_HELPER_KNOW.zip && (window.FX_HELPER_KNOW.zip[ZIP.slice(0, 3)] || "").split(",")[1]));
+      var fsrc = d.frost && d.frost.station ? titleCase(d.frost.station) + (d.frost.miles != null ? " (" + d.frost.miles + " mi)" : "") : "";
+      var rsrc = r && r.station ? r.station + (r.miles != null ? " (" + r.miles + " mi)" : "") : "";
+      h += '<div class="fxl-body" id="fxlBody"><div class="fxl-tiles">' + tiles.map(function (x) { return '<div class="fxl-tile' + (x[3] ? " " + x[3] : "") + '"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b>' + (x[2] || "") + '</div>'; }).join("") + '</div>' +
+
+        (tp ? '<p class="fxl-tip">' + esc(tp) + '</p>' : "") +
+        '<p class="fxl-src">' + esc(t("src")(fsrc, rsrc)) + (al ? " " + esc(t("srcAlerts")) : "") + (dr ? " " + esc(t("srcDrought")) : "") + " " + esc(t("srcGeo")) +
+        (ext ? " " + esc(t("help")) + esc(ext) + "." : "") + '</p></div>';
+    }
+    bar.innerHTML = h;
+  }
+  function titleCase(s) { return String(s).replace(/, [A-Z]{2} US$/, "").split(" ").map(function (w) { return /\d/.test(w) ? w.toUpperCase() : w.charAt(0) + w.slice(1).toLowerCase(); }).join(" "); }
+
+  function mount() {
+    if (bar && document.body.contains(bar)) return true;
+    var hero = document.querySelector(".fx-store-hero");
+    if (!hero) return false;
+    bar = document.createElement("section");
+    bar.className = "fxl"; bar.id = "fxLocal"; bar.setAttribute("aria-label", t("label")); bar.setAttribute("data-no-i18n", "");
+    hero.parentNode.insertBefore(bar, hero.nextSibling);
+    bar.addEventListener("click", function (e) {
+      if (!e.target.closest(".fxl-sum")) return;
+      open = !open; render();
+      if (open) track("local_conditions_open", { zip: ZIP });
+    });
+    render();
+    return true;
+  }
+
+  function fetchData() {
+    fetch(W + "/local?zip=" + ZIP).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || d.error) return;
+      data = d;
+      try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), d: d })); } catch (e) {}
+      window.FX_LOCAL = d;
+      render();
+      try { window.dispatchEvent(new CustomEvent("fx-local", { detail: d })); } catch (e) {}
+    }).catch(function () {});
+  }
+  if (data && !data.fallback) window.FX_LOCAL = data;
+
+  /* Frost note above results when frost-tender plants show up before the last frost */
+  var TENDER = /\b(annuals?|tropical|tropicals|tomato(es)?|peppers?|basil|vegetables?|herbs?|mandevilla|fig|figs|citrus|banana|canna|elephant ear|dahlias?|begonias?|coleus|impatiens|petunias?|lantana|sweet potato vine)\b/i;
+  var NOT_TENDER = /\b(wild petunia|annual (blue ?grass|rye ?grass))\b/i;
+  var TENDER_CATS = (C.tender || []).map(function (x) { return String(x).toLowerCase(); });
+  function tenderIn(list) {
+    for (var i = 0; i < Math.min((list || []).length, 60); i++) {
+      var it = list[i] || {};
+      if (it.tender === true) return true;   // catalog flag wins when a store provides it
+      if (it.tender === false) continue;
+      var cats = [it.category, it.plant_group, it.section, it.item_type, it.group, it.dept].map(function (x) { return String(x || "").toLowerCase(); });
+      if (TENDER_CATS.length && cats.some(function (c) { return c && TENDER_CATS.indexOf(c) >= 0; })) return true;
+      var txt = [it.name, it.category, it.plant_group, it.item_type].join(" ");
+      if (TENDER.test(txt) && !NOT_TENDER.test(txt)) return true;
+    }
+    return false;
+  }
+  function frostNote(context, list) {
+    var box = { browse: "results", finder: "finderResults", kiosk: "kioskResults" }[context];
+    var host = document.getElementById(box); if (!host) return;
+    var id = "fxlFrost-" + context, el = document.getElementById(id);
+    var s = season(data), m = today().getMonth();
+    var show = s && s.phase === "frost" && m >= 1 && data.frost && tenderIn(list);
+    if (!show) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = id; el.className = "fxl-frost"; el.setAttribute("data-no-i18n", ""); host.parentNode.insertBefore(el, host); }
+    el.textContent = t("frostNote")(fmt(data.frost.last));
+  }
+  /* Kansas noxious weed list (K.A.R. 4-8-44, updated May 2026). Note appears only when a search names one. */
+  var WEEDS = { KS: [
+    [/\bamur honeysuckle|lonicera maackii/i, "Amur honeysuckle", "northern bush honeysuckle, coral honeysuckle, gray dogwood"],
+    [/\bkudzu|pueraria/i, "Kudzu", "Virginia creeper, trumpet creeper"],
+    [/\bteasel|dipsacus/i, "Teasel", "rattlesnake master, purple coneflower"],
+    [/\b(spotted|diffuse|russian) knapweed|\bknapweed|centaurea (stoebe|diffusa)|rhaponticum repens/i, "Knapweed", "blazing star, purple prairie clover"],
+    [/\bsericea|lespedeza cuneata/i, "Sericea lespedeza", "roundhead bush clover, purple prairie clover"],
+    [/\bjohnson ?grass|sorghum halepense/i, "Johnsongrass", "switchgrass, Indiangrass"],
+    [/\bquack ?grass|elymus repens|agropyron repens/i, "Quackgrass", "little bluestem, prairie dropseed"],
+    [/\bfield bindweed|convolvulus arvensis/i, "Field bindweed", ""],
+    [/\bmusk thistle|carduus nutans/i, "Musk thistle", ""],
+    [/\bcanada thistle|cirsium arvense/i, "Canada thistle", ""],
+    [/\bleafy spurge|euphorbia (esula|virgata)/i, "Leafy spurge", ""],
+    [/\bhoary cress|cardaria draba|lepidium draba/i, "Hoary cress", ""],
+    [/\bbur ragweed|ambrosia grayi/i, "Bur ragweed", ""]
+  ] };
+  function storeState() {
+    if (data && data.state) return data.state;
+    try { return ((window.FX_HELPER_KNOW.zip[ZIP.slice(0, 3)] || "").split(",")[1] || "").trim(); } catch (e) { return ""; }
+  }
+  var _wl = null, _wlFrom = null;
+  function weedList() {
+    var w = data && data.weeds;
+    if (w && w.list && w.list.length) {
+      if (_wlFrom !== w) { _wlFrom = w; _wl = w.list.map(function (x) { try { return [new RegExp(x[0], "i"), x[1], x[2]]; } catch (e) { return null; } }).filter(Boolean); }
+      return _wl;
+    }
+    return WEEDS[storeState()] || [];
+  }
+  function weedNote(context) {
+    var box = { browse: "results", finder: "finderResults", kiosk: "kioskResults" }[context];
+    var inp = document.getElementById({ browse: "searchInput", finder: "finderSearch", kiosk: "kioskSearch" }[context]);
+    var host = document.getElementById(box); if (!host) return;
+    var id = "fxlWeed-" + context, el = document.getElementById(id);
+    var q = String((inp && inp.value) || "").trim(), list = weedList(), hit = null;
+    if (q.length >= 4) for (var i = 0; i < list.length; i++) if (list[i][0].test(q)) { hit = list[i]; break; }
+    if (!hit) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = id; el.className = "fxl-weed"; el.setAttribute("data-no-i18n", ""); el.setAttribute("role", "note"); host.parentNode.insertBefore(el, host); }
+    var txt = t("weed")(hit[1], hit[2]);
+    if (el.textContent !== txt) { el.textContent = txt; track("noxious_weed_note", { search_term: q.toLowerCase().slice(0, 100), item_name: hit[1], search_context: context }); }
+  }
+  function g(n) { try { return (0, eval)(n); } catch (e) { return undefined; } }
+  var hooks = [["renderResults", "browse", function (st) { return st.filtered; }], ["renderFinderResults", "finder", function (st) { return st.finderResults; }], ["renderKioskResults", "kiosk", function (st) { return st.kioskResults; }]];
+  var tries = 0;
+  (function wrap() {
+    var done = 0;
+    hooks.forEach(function (h) {
+      var f = g(h[0]); if (typeof f !== "function") return;
+      if (f.__fxLocal) { done++; return; }
+      var w = function () { var r = f.apply(this, arguments); try { var st = g("state"); if (st) frostNote(h[1], h[2](st)); } catch (e) {} try { weedNote(h[1]); } catch (e) {} return r; };
+      for (var k in f) { try { w[k] = f[k]; } catch (e) {} }
+      w.__fxLocal = 1; window[h[0]] = w; done++;
+    });
+    if (done < hooks.length && tries++ < 40) setTimeout(wrap, 250);
+  })();
+
+  var mt = 0;
+  (function tryMount() { if (!mount() && mt++ < 40) setTimeout(tryMount, 250); })();
+  fetchData();
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-lang],.lang-btn,.fx-lang button")) setTimeout(render, 50); });
+  try { new MutationObserver(function () { render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
 })();
 </script>
 </body>
