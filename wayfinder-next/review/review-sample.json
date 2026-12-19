@@ -1,0 +1,522 @@
+[
+ {
+  "name": "Echinacea purpurea 'Cheyenne Spirit'",
+  "genus": "Echinacea",
+  "species": "Echinacea purpurea",
+  "cultivar": "Cheyenne Spirit",
+  "common": "Coneflower",
+  "sizes": [
+   {
+    "sku": "CED-41110",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "ECHINACEA CHEYENNE SPIRIT",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "pollinator": true,
+  "drought": true,
+  "deer": true
+ },
+ {
+  "name": "Heuchera 'Forever Purple'",
+  "genus": "Heuchera",
+  "species": "Heuchera",
+  "cultivar": "Forever Purple",
+  "common": "Coral Bells",
+  "sizes": [
+   {
+    "sku": "CED-41120",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "HEUCHERA FOREVER PURPLE",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": true,
+  "light": "Part Sun",
+  "deer": true
+ },
+ {
+  "name": "Salvia nemorosa 'Blue Marvel'",
+  "genus": "Salvia",
+  "species": "Salvia nemorosa",
+  "cultivar": "Blue Marvel",
+  "common": "Meadow Sage",
+  "sizes": [
+   {
+    "sku": "CED-41130",
+    "size": "QT"
+   }
+  ],
+  "source_desc": "SALVIA BLUE MARVEL",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "pollinator": true,
+  "deer": true,
+  "drought": true
+ },
+ {
+  "name": "Hosta 'Rainforest Sunrise'",
+  "genus": "Hosta",
+  "species": "Hosta",
+  "cultivar": "Rainforest Sunrise",
+  "common": "Hosta",
+  "sizes": [
+   {
+    "sku": "CED-41140",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "HOSTA RAINFOREST SUNRISE",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": true,
+  "light": "Shade"
+ },
+ {
+  "name": "Rudbeckia 'American Gold Rush'",
+  "genus": "Rudbeckia",
+  "species": "Rudbeckia",
+  "cultivar": "American Gold Rush",
+  "common": "Black-eyed Susan",
+  "sizes": [
+   {
+    "sku": "CED-41150",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "RUDBECKIA AMERICAN GOLD RUSH",
+  "match": null,
+  "native_flag": true,
+  "native": true,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "pollinator": true,
+  "drought": true
+ },
+ {
+  "name": "Phlox paniculata 'Jeana'",
+  "genus": "Phlox",
+  "species": "Phlox paniculata",
+  "cultivar": "Jeana",
+  "common": "Garden Phlox",
+  "sizes": [
+   {
+    "sku": "CED-41160",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "PHLOX JEANA",
+  "match": null,
+  "native_flag": true,
+  "native": true,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "pollinator": true
+ },
+ {
+  "name": "Nepeta 'Cat's Pajamas'",
+  "genus": "Nepeta",
+  "species": "Nepeta",
+  "cultivar": "Cat's Pajamas",
+  "common": "Catmint",
+  "sizes": [
+   {
+    "sku": "CED-41170",
+    "size": "QT"
+   }
+  ],
+  "source_desc": "NEPETA CAT'S PAJAMAS",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "pollinator": true,
+  "deer": true,
+  "drought": true
+ },
+ {
+  "name": "Astilbe 'Fanal'",
+  "genus": "Astilbe",
+  "species": "Astilbe",
+  "cultivar": "Fanal",
+  "common": "Astilbe",
+  "sizes": [
+   {
+    "sku": "CED-41180",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "ASTILBE FANAL",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": true,
+  "light": "Shade",
+  "deer": true
+ },
+ {
+  "name": "Sporobolus heterolepis 'Tara'",
+  "genus": "Sporobolus",
+  "species": "Sporobolus heterolepis",
+  "cultivar": "Tara",
+  "common": "Prairie Dropseed",
+  "sizes": [
+   {
+    "sku": "CED-41190",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "SPOROBOLUS TARA",
+  "match": null,
+  "native_flag": true,
+  "native": true,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "drought": true
+ },
+ {
+  "name": "Hydrangea paniculata 'Little Lime Punch'",
+  "genus": "Hydrangea",
+  "species": "Hydrangea paniculata",
+  "cultivar": "Little Lime Punch",
+  "common": "Panicle Hydrangea",
+  "sizes": [
+   {
+    "sku": "CED-41200",
+    "size": "3G"
+   }
+  ],
+  "source_desc": "HYDRANGEA LITTLE LIME PUNCH",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": true,
+  "light": "Part Sun"
+ },
+ {
+  "name": "Physocarpus opulifolius 'Tiny Wine Gold'",
+  "genus": "Physocarpus",
+  "species": "Physocarpus opulifolius",
+  "cultivar": "Tiny Wine Gold",
+  "common": "Ninebark",
+  "sizes": [
+   {
+    "sku": "CED-41210",
+    "size": "3G"
+   }
+  ],
+  "source_desc": "PHYSOCARPUS TINY WINE GOLD",
+  "match": null,
+  "native_flag": true,
+  "native": true,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "pollinator": true,
+  "drought": true
+ },
+ {
+  "name": "Amsonia 'Storm Cloud'",
+  "genus": "Amsonia",
+  "species": "Amsonia",
+  "cultivar": "Storm Cloud",
+  "common": "Bluestar",
+  "sizes": [
+   {
+    "sku": "CED-41220",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "AMSONIA STORM CLOUD",
+  "match": null,
+  "native_flag": true,
+  "native": true,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "deer": true
+ },
+ {
+  "name": "Agastache 'Blue Boa'",
+  "genus": "Agastache",
+  "species": "Agastache",
+  "cultivar": "Blue Boa",
+  "common": "Hyssop",
+  "sizes": [
+   {
+    "sku": "CED-41230",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "AGASTACHE BLUE BOA",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "pollinator": true,
+  "drought": true,
+  "deer": true
+ },
+ {
+  "name": "Brunnera macrophylla 'Jack Frost'",
+  "genus": "Brunnera",
+  "species": "Brunnera macrophylla",
+  "cultivar": "Jack Frost",
+  "common": "Siberian Bugloss",
+  "sizes": [
+   {
+    "sku": "CED-41240",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "BRUNNERA JACK FROST",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": true,
+  "light": "Shade",
+  "deer": true
+ },
+ {
+  "name": "Baptisia 'Lemon Meringue'",
+  "genus": "Baptisia",
+  "species": "Baptisia",
+  "cultivar": "Lemon Meringue",
+  "common": "False Indigo",
+  "sizes": [
+   {
+    "sku": "CED-41250",
+    "size": "2G"
+   }
+  ],
+  "source_desc": "BAPTISIA LEMON MERINGUE",
+  "match": null,
+  "native_flag": true,
+  "native": true,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "drought": true,
+  "deer": true
+ },
+ {
+  "name": "Coreopsis 'Uptick Gold & Bronze'",
+  "genus": "Coreopsis",
+  "species": "Coreopsis",
+  "cultivar": "Uptick Gold & Bronze",
+  "common": "Tickseed",
+  "sizes": [
+   {
+    "sku": "CED-41260",
+    "size": "QT"
+   }
+  ],
+  "source_desc": "COREOPSIS UPTICK GOLD & BRONZE",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": true,
+  "light": "Sun",
+  "pollinator": true,
+  "drought": true
+ },
+ {
+  "name": "Ilex verticillata 'Berry Poppins'",
+  "genus": "Ilex",
+  "species": "Ilex verticillata",
+  "cultivar": "Berry Poppins",
+  "common": "Winterberry",
+  "sizes": [
+   {
+    "sku": "CED-41270",
+    "size": "3G"
+   }
+  ],
+  "source_desc": "ILEX BERRY POPPINS",
+  "match": null,
+  "native_flag": true,
+  "native": true,
+  "traits_inferred_from_genus": true,
+  "light": "Sun"
+ },
+ {
+  "name": "Pachysandra terminalis",
+  "genus": "Pachysandra",
+  "species": "Pachysandra terminalis",
+  "cultivar": "",
+  "common": "Japanese Spurge",
+  "sizes": [
+   {
+    "sku": "CED-41280",
+    "size": "Flat"
+   }
+  ],
+  "source_desc": "PACHYSANDRA",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": false,
+  "light": null
+ },
+ {
+  "name": "Liriope muscari 'Big Blue'",
+  "genus": "Liriope",
+  "species": "Liriope muscari",
+  "cultivar": "Big Blue",
+  "common": "Lilyturf",
+  "sizes": [
+   {
+    "sku": "CED-41290",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "LIRIOPE BIG BLUE",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": false,
+  "light": null
+ },
+ {
+  "name": "Lamium maculatum 'Purple Dragon'",
+  "genus": "Lamium",
+  "species": "Lamium maculatum",
+  "cultivar": "Purple Dragon",
+  "common": "Spotted Deadnettle",
+  "sizes": [
+   {
+    "sku": "CED-41300",
+    "size": "QT"
+   }
+  ],
+  "source_desc": "LAMIUM PURPLE DRAGON",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": false,
+  "light": null
+ },
+ {
+  "name": "Carex 'Everillo'",
+  "genus": "Carex",
+  "species": "Carex",
+  "cultivar": "Everillo",
+  "common": "Sedge",
+  "sizes": [
+   {
+    "sku": "CED-41310",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "CAREX EVERILLO",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": false,
+  "light": null
+ },
+ {
+  "name": "Pulmonaria 'Raspberry Splash'",
+  "genus": "Pulmonaria",
+  "species": "Pulmonaria",
+  "cultivar": "Raspberry Splash",
+  "common": "Lungwort",
+  "sizes": [
+   {
+    "sku": "CED-41320",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "PULMONARIA RASPBERRY SPLASH",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": false,
+  "light": null
+ },
+ {
+  "name": "Tiarella 'Spring Symphony'",
+  "genus": "Tiarella",
+  "species": "Tiarella",
+  "cultivar": "Spring Symphony",
+  "common": "Foamflower",
+  "sizes": [
+   {
+    "sku": "CED-41330",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "TIARELLA SPRING SYMPHONY",
+  "match": null,
+  "native_flag": true,
+  "native": true,
+  "traits_inferred_from_genus": false,
+  "light": null
+ },
+ {
+  "name": "Mazus reptans",
+  "genus": "Mazus",
+  "species": "Mazus reptans",
+  "cultivar": "",
+  "common": "Creeping Mazus",
+  "sizes": [
+   {
+    "sku": "CED-41340",
+    "size": "Flat"
+   }
+  ],
+  "source_desc": "MAZUS",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": false,
+  "light": null
+ },
+ {
+  "name": "Sesleria autumnalis",
+  "genus": "Sesleria",
+  "species": "Sesleria autumnalis",
+  "cultivar": "",
+  "common": "Autumn Moor Grass",
+  "sizes": [
+   {
+    "sku": "CED-41350",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "SESLERIA",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": false,
+  "light": null
+ },
+ {
+  "name": "Geum 'Totally Tangerine'",
+  "genus": "Geum",
+  "species": "Geum",
+  "cultivar": "Totally Tangerine",
+  "common": "Avens",
+  "sizes": [
+   {
+    "sku": "CED-41360",
+    "size": "1G"
+   }
+  ],
+  "source_desc": "GEUM TOTALLY TANGERINE",
+  "match": null,
+  "native_flag": false,
+  "native": null,
+  "traits_inferred_from_genus": false,
+  "light": null
+ }
+]
