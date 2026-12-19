@@ -265,6 +265,23 @@ html[data-theme="light"] .form-field input,html[data-theme="light"] .form-field 
 .tw .w{white-space:nowrap}
 @keyframes twIn{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.tw.armed .c{opacity:1}.tw.run .c{animation:none}}
+
+/* 40-second tour */
+.tour{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));box-shadow:var(--shadow);padding:clamp(12px,1.6vw,16px);padding-right:clamp(16px,3vw,36px);margin:0 0 clamp(22px,4vh,36px)}
+.tour-media{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000;border:1px solid color-mix(in srgb,var(--wf) 30%,var(--line))}
+.tour-media video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.tour-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55));font:inherit}
+.tour-play span.btn{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--wf) 88%,#000);box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .18s}
+.tour-play:hover span.btn,.tour-play:focus-visible span.btn{transform:scale(1.07)}
+.tour-play span.btn svg{width:26px;height:26px;margin-left:4px;fill:#fff}
+.tour-play .len{position:absolute;left:14px;bottom:12px;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.08em;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:999px}
+.tour-media.playing .tour-play{display:none}
+.tour-copy .kicker{font-family:"Spline Sans Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--wf)}
+.tour-copy h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(1.35rem,2.1vw,1.7rem);line-height:1.12;letter-spacing:-.015em;margin:10px 0 10px;max-width:16ch;text-wrap:balance;color:var(--ink)}
+.tour-copy p{color:var(--muted);font-size:.98rem;line-height:1.55;max-width:40ch}
+.tour-copy .cta{margin-top:18px}
+.tour-copy .note{margin-top:14px;font-size:.78rem;color:color-mix(in srgb,var(--muted) 80%,transparent)}
+@media(max-width:820px){.tour{grid-template-columns:1fr;padding:12px 12px 20px}.tour-copy{padding:0 6px}.tour-copy h2{max-width:none}}
 </style>
 </head>
 <body>
@@ -305,6 +322,23 @@ html[data-theme="light"] .form-field input,html[data-theme="light"] .form-field 
     <div class="hero-actions reveal d4">
       <a class="cta primary" href="#products" data-i18n="heroCta">View working demos →</a>
       <a class="cta" href="#contact" data-i18n="contactCta">Start a conversation</a>
+    </div>
+  </section>
+
+
+  <section class="tour reveal d4" id="tour" aria-label="Wayfinder 40-second tour">
+    <div class="tour-media" id="tourMedia">
+      <video id="tourVideo" preload="none" playsinline poster="/media/wayfinder-tour-poster.jpg" aria-label="Wayfinder tour: shoppers search, follow the colored flag and find their plants">
+        <source src="/media/wayfinder-tour.mp4" type="video/mp4">
+      </video>
+      <button class="tour-play" id="tourPlay" type="button" aria-label="Play the 40-second Wayfinder tour"><span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span><span class="len">0:40</span></button>
+    </div>
+    <div class="tour-copy">
+      <div class="kicker" data-i18n="tourK">Wayfinder · 40-second tour</div>
+      <h2 data-i18n="tourH">Search it. Follow the flag. Find it.</h2>
+      <p data-i18n="tourP">Shoppers search your catalog on a kiosk or their phone, see the zone and flag color, and walk straight to the plant. Fewer “where is it?” questions for your staff.</p>
+      <a class="cta primary" id="tourDemo" href="/wayfinder/?utm_source=home&amp;utm_campaign=tour" data-i18n="tourCta">Try the live demo →</a>
+      <p class="note" data-i18n="tourNote">Shown with Cedarwood Garden Center, a fictional demo nursery.</p>
     </div>
   </section>
 
@@ -488,6 +522,11 @@ html[data-theme="light"] .form-field input,html[data-theme="light"] .form-field 
     'st-d':['Launch videos, explainers, pitch visuals, brand stories, and seasonal promos for garden centers. I tell the product story, then I build the product.','Videos de lanzamiento, explicativos, visuales para inversionistas, historias de marca y promociones de temporada para centros de jardinería. Cuento la historia del producto y luego construyo el producto.'],
     'st-go':['Watch the reel','Ver el video'],
     'contactCta':['Start a conversation','Iniciar conversación'],
+    'tourK':['Wayfinder · 40-second tour','Wayfinder · Recorrido de 40 segundos'],
+    'tourH':['Search it. Follow the flag. Find it.','Búsquela. Siga la bandera. Encuéntrela.'],
+    'tourP':['Shoppers search your catalog on a kiosk or their phone, see the zone and flag color, and walk straight to the plant. Fewer “where is it?” questions for your staff.','Los clientes buscan en su catálogo desde un quiosco o su teléfono, ven la zona y el color de la bandera, y llegan directo a la planta. Menos preguntas de “¿dónde está?” para su personal.'],
+    'tourCta':['Try the live demo →','Probar la demo en vivo →'],
+    'tourNote':['Shown with Cedarwood Garden Center, a fictional demo nursery.','Se muestra con Cedarwood Garden Center, un vivero ficticio de demostración.'],
     'loop1k':['Discover','Descubrir'],
     'loop1':['Guide shoppers to the right plants.','Guía a clientes hacia las plantas correctas.'],
     'loop2k':['Operate','Operar'],
@@ -682,6 +721,19 @@ html[data-theme="light"] .form-field input,html[data-theme="light"] .form-field 
   }
 
 
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('tourVideo'),b=document.getElementById('tourPlay'),m=document.getElementById('tourMedia');
+  if(!v||!b)return;
+  var started=false,half=false;
+  function ev(n,p){try{if(window.gtag)gtag('event',n,Object.assign({page:'home',video:'wayfinder_tour'},p||{}));}catch(e){}}
+  b.addEventListener('click',function(){m.classList.add('playing');v.controls=true;v.play();});
+  v.addEventListener('play',function(){m.classList.add('playing');v.controls=true;if(!started){started=true;ev('video_play');}});
+  v.addEventListener('timeupdate',function(){if(!half&&v.duration&&v.currentTime/v.duration>=.5){half=true;ev('video_progress',{percent:50});}});
+  v.addEventListener('ended',function(){ev('video_complete');});
+  var d=document.getElementById('tourDemo'); if(d)d.addEventListener('click',function(){ev('tour_demo_click');});
 })();
 </script>
 </body>
