@@ -7,6 +7,8 @@ window.FX_STORE = {
   HIDE_EMPTY_FLAG: true,
   FLAG_INDEX: true,
   JUMP_TO_MAP: true,
+  TIER: "plus",
+  CHECKOUT: { always: true },
   KIOSK_MODE: true,
   PLANT_HELPER: true,
   LIST_DEC_REMOVES: true,
@@ -270,3 +272,4 @@ FX_STORE.PLACEHOLDERS = {
   finderSearch: "Try hydrangea, Japanese maple, boxwood, redbud, hosta...",
   kioskSearch: "Search roses, hydrangeas, Japanese maples, hostas..."
 };
+;window.FX_TIER={"tier": "plus", "features": {"aerialMap": true, "localConditions": true, "plantAdvisor": true, "checkout": true}};

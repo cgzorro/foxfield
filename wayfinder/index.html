@@ -2740,6 +2740,64 @@ body.kiosk-mode #kioskView .flag-nav-chip{min-height:48px;font-size:1rem}
 body.kiosk-mode #kioskView .flag-index-item{font-size:1.08rem;padding:4px 0}
 body.kiosk-mode main,body.kiosk-mode #kioskView{padding-bottom:96px}
 </style>
+<style id="checkout-style">
+#fxCheckout { position:fixed; inset:0; z-index:9500; background:#fff; color:#111; overflow-y:auto; display:none; font-family:Inter, "Segoe UI", Arial, sans-serif; }
+#fxCheckout.open { display:block; }
+#fxCheckout .co-wrap { max-width:640px; margin:0 auto; padding:18px 18px 40px; }
+#fxCheckout .co-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; position:sticky; top:0; background:#fff; padding:6px 0 12px; border-bottom:1px solid #e5e5e5; z-index:1; }
+#fxCheckout h2 { margin:0; font:600 1.4rem/1.15 Georgia, serif; }
+#fxCheckout .co-sub { margin:4px 0 0; color:#555; font-size:.9rem; }
+#fxCheckout .co-close { border:1px solid #ccc; background:#fff; color:#111; border-radius:999px; padding:9px 16px; font:700 .95rem Inter, sans-serif; cursor:pointer; flex:none; }
+#fxCheckout .co-item { padding:16px 0; border-bottom:1px solid #eee; }
+#fxCheckout .co-row { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+#fxCheckout .co-name { font-weight:700; font-size:1.05rem; }
+#fxCheckout .co-meta { color:#555; font-size:.88rem; margin-top:2px; }
+#fxCheckout .co-qty { font-weight:800; font-size:1.5rem; white-space:nowrap; }
+#fxCheckout .co-qty small { font-size:.75rem; font-weight:700; color:#555; margin-right:4px; }
+#fxCheckout .co-code { margin-top:10px; display:flex; flex-direction:column; align-items:flex-start; }
+#fxCheckout .co-code svg { max-width:100%; height:64px; width:auto; }
+#fxCheckout .co-sku { font:700 1rem/1 "Courier New", monospace; letter-spacing:.12em; margin-top:6px; }
+#fxCheckout .co-foot { margin-top:16px; display:flex; justify-content:space-between; font-weight:700; }
+#fxCheckout .co-note { margin-top:10px; color:#666; font-size:.85rem; line-height:1.4; }
+</style>
+<script id="code128">
+/* Code 128 (set B) barcode as inline SVG, for register scanners */
+/* Checkout barcodes are hidden until a device opts in with ?checkout=1 (?checkout=0 hides them again) */
+(function () {
+  var optIn = false;
+  try {
+    var v = new URLSearchParams(location.search).get("checkout");
+    if (v === "1") localStorage.setItem("fx-checkout", "1");
+    if (v === "0") localStorage.removeItem("fx-checkout");
+    optIn = localStorage.getItem("fx-checkout") === "1";
+  } catch (e) {}
+  // Read store settings when asked, so store.js can load after this script
+  Object.defineProperty(window, "FX_CHECKOUT", { configurable: true, get: function () {
+    var S = window.FX_STORE || {}, T = window.FX_TIER || {};
+    if (T.features && T.features.checkout === false) return false;
+    return !!((S.CHECKOUT && S.CHECKOUT.always) || optIn);
+  } });
+})();
+window.fxCode128Svg = function (text, opts) {
+  opts = opts || {};
+  var P = ["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
+  text = String(text || "").replace(/[^\x20-\x7E]/g, "");
+  var codes = [104], sum = 104;
+  for (var i = 0; i < text.length; i++) { var v = text.charCodeAt(i) - 32; codes.push(v); sum += v * (i + 1); }
+  codes.push(sum % 103); codes.push(106);
+  var m = opts.module || 2, h = opts.height || 64, quiet = 10 * m, x = quiet, bars = "";
+  codes.forEach(function (c) {
+    var pat = P[c];
+    for (var k = 0; k < pat.length; k++) {
+      var w = parseInt(pat[k], 10) * m;
+      if (k % 2 === 0) bars += '<rect x="' + x + '" y="0" width="' + w + '" height="' + h + '"/>';
+      x += w;
+    }
+  });
+  var W = x + quiet;
+  return '<svg xmlns="http://www.w3.org/2000/svg" class="fx-barcode" viewBox="0 0 ' + W + ' ' + h + '" width="' + W + '" height="' + h + '" role="img" aria-label="Barcode ' + text + '"><rect width="' + W + '" height="' + h + '" fill="#fff"/><g fill="#000">' + bars + '</g></svg>';
+};
+</script>
 </head>
 <body>
   <div class="container">
@@ -3056,7 +3114,7 @@ body.kiosk-mode main,body.kiosk-mode #kioskView{padding-bottom:96px}
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="/wayfinder/store.js?v=88f78eae70"></script>
+  <script src="/wayfinder/store.js?v=fa9e064e83"></script>
   <script>
     (function(){var S=window.FX_STORE||{},slots=S.SLOTS||{},ph=S.PLACEHOLDERS||{};
       document.querySelectorAll("[data-store-slot]").forEach(function(el){var k=el.getAttribute("data-store-slot");if(k in slots)el.innerHTML=slots[k];});
@@ -5464,10 +5522,28 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
       }).join("");
       panel.innerHTML='<h2>My List</h2><p class="fx-sub">Show this at the counter, print it, or save it for later.</p>'+items+
         '<div id="fxQrWrap"><img alt="Scan to open this list"><div class="fx-qr-cap">Scan with a phone to open the list \u2014 staff can scan to pull it</div></div>'+
-        '<div class="fx-actions"><button type="button" class="fx-qr-btn fx-primary">Show QR</button><button type="button" class="fx-print-btn">Print</button><button type="button" class="fx-save-btn">Save list</button><button type="button" class="fx-clear-btn">Clear</button><button type="button" class="fx-close-btn">Close</button></div>'+savedListsHtml();
+        '<div class="fx-actions">'+(window.FX_CHECKOUT?'<button type="button" class="fx-checkout-btn fx-primary">Checkout barcodes</button><button type="button" class="fx-qr-btn">Show QR</button>':'<button type="button" class="fx-qr-btn fx-primary">Show QR</button>')+'<button type="button" class="fx-print-btn">Print</button><button type="button" class="fx-save-btn">Save list</button><button type="button" class="fx-clear-btn">Clear</button><button type="button" class="fx-close-btn">Close</button></div>'+savedListsHtml();
     }
     function openPanel(){ renderPanel(); overlay.classList.add("open"); track("list_view",{list_count:count()}); }
     function closePanel(){ overlay.classList.remove("open"); }
+    function openCheckout(){
+      if(!list.length) return;
+      var co=document.getElementById("fxCheckout");
+      if(!co){ co=document.createElement("div"); co.id="fxCheckout"; co.setAttribute("role","dialog"); co.setAttribute("aria-modal","true"); document.body.appendChild(co);
+        co.addEventListener("click",function(e){ if(e.target.closest(".co-close")){ co.classList.remove("open"); document.body.style.overflow=""; } }); }
+      function esc(x){ return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+      var total=0, units=0;
+      var rows=list.map(function(i){
+        var q=i.qty||1, pr=parseFloat(String(i.price||"").replace(/[^0-9.]/g,""))||0; total+=pr*q; units+=q;
+        return '<div class="co-item"><div class="co-row"><div><div class="co-name">'+esc(i.name||i.sku)+'</div><div class="co-meta">'+esc([i.size,i.price].filter(Boolean).join(" \u00b7 "))+'</div></div><div class="co-qty"><small>QTY</small>'+q+'</div></div>'
+          +(i.sku?'<div class="co-code">'+window.fxCode128Svg(i.sku,{module:2,height:64})+'<div class="co-sku">'+esc(i.sku)+'</div></div>':'<div class="co-meta">No SKU on file. Ask a team member.</div>')+'</div>';
+      }).join("");
+      co.innerHTML='<div class="co-wrap"><div class="co-head"><div><h2>Checkout</h2><p class="co-sub">Show this to the cashier. Each barcode is the item\u2019s SKU.</p></div><button type="button" class="co-close">Done</button></div>'+rows
+        +'<div class="co-foot"><span>'+units+' item'+(units===1?"":"s")+'</span><span>'+(total?"Est. $"+total.toFixed(2):"")+'</span></div>'
+        +'<p class="co-note">Turn your screen brightness up for scanning. Prices are catalog prices; the register total is final.</p></div>';
+      co.classList.add("open"); co.scrollTop=0; document.body.style.overflow="hidden";
+      track("list_checkout_view",{list_count:count()});
+    }
     function printList(){ track("list_print",{list_count:count()});
       var w; try{ w=window.open("","_blank"); }catch(e){}
       if(!w){ flash("Allow pop-ups to print"); return; }
@@ -5510,6 +5586,7 @@ html[data-theme="dark"] .map-flag-base[fill="${dark}"] { stroke: #f4f6ef; stroke
       else if(t.classList.contains("fx-step")){ var sk=t.getAttribute("data-key"), sd=t.classList.contains("fx-inc")?1:-1, si, sit=null; for(si=0;si<list.length;si++){ if(keyOf(list[si])===sk){ sit=list[si]; break; } } if(sit&&sd<0&&(sit.qty||1)<=1&&window.FX_STORE&&typeof FX_STORE==="object"&&FX_STORE.LIST_DEC_REMOVES){ remove(sk); return; } if(sit){ sit.qty=Math.max(1,(sit.qty||1)+sd); save(); syncFab(); track("list_qty_change",{item_sku:sk,qty:sit.qty}); var qn=t.parentNode&&t.parentNode.querySelector(".fx-qn"); if(qn) qn.textContent=sit.qty; var qw=document.getElementById("fxQrWrap"); if(qw&&qw.classList.contains("show")){ var qim=qw.querySelector("img"); if(qim) qim.src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data="+encodeURIComponent(listUrl()); } } }
       else if(t.classList.contains("fx-clear-btn")) clearAll();
       else if(t.classList.contains("fx-print-btn")) printList();
+      else if(t.classList.contains("fx-checkout-btn")) openCheckout();
       else if(t.classList.contains("fx-save-btn")) saveCurrentAs();
       else if(t.classList.contains("fx-saved-open")) loadList(t.getAttribute("data-id"));
       else if(t.classList.contains("fx-saved-del")) deleteSaved(t.getAttribute("data-id"));
