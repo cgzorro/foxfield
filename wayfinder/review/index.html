@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Catalog review</title>
+<script src="../store.js"></script>
+<style>
+:root{--bg:#101510;--bg-elev:#141a14;--bg-soft:#212a20;--panel:#171e17;--text:#eef1e6;--text-muted:#a5b09a;--border:#2d382b;--accent:#9cc27a;--accent-rgb:156,194,122;--brass:#c9b37e;--warn:#d8a24a;--new:#e08a5f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px clamp(14px,4vw,32px) 12px}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.logo{height:42px;width:auto;flex:none;background:#f3eddc;border-radius:10px;padding:4px 8px}
+.logo svg{height:34px;width:auto;display:block}
+.ttl{font-weight:700;font-size:1.05rem}
+.ttl small{display:block;font-weight:400;color:var(--text-muted);font-size:.82rem}
+.prog{flex:1;min-width:200px;max-width:360px}
+.bar{height:10px;border-radius:99px;background:var(--bg-soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog span{font-size:.82rem;color:var(--text-muted)}
+.send{background:var(--accent);color:#10150e;border:0;border-radius:12px;padding:10px 16px;font-weight:700}
+.send:disabled{opacity:.45;cursor:default}
+.acts{display:flex;gap:8px;align-items:center}
+.lang{border:1px solid var(--border);background:var(--panel);border-radius:12px;padding:9px 12px;font-size:.88rem}
+.sync{display:block;font-size:.8rem;color:var(--text-muted)}
+.sync.ok{color:var(--accent)}
+.sync.err{color:var(--new)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:1080px;margin:12px auto 0}
+.tab{border:1px solid var(--border);background:var(--panel);border-radius:99px;padding:7px 14px;font-size:.9rem}
+.tab[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.demo{max-width:1080px;margin:14px auto 0;padding:0 clamp(14px,4vw,32px);color:var(--brass);font-size:.85rem}
+main{max-width:1080px;margin:0 auto;padding:14px clamp(14px,4vw,32px) 90px;display:grid;gap:14px}
+.intro{color:var(--text-muted);margin:4px 0 2px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px 18px;display:grid;gap:14px}
+.card.done{border-color:rgba(var(--accent-rgb),.55);background:color-mix(in srgb,var(--panel) 88%,var(--accent))}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.nm{font-size:1.15rem;font-weight:700}
+.cm{color:var(--text-muted)}
+.tag{font-size:.75rem;padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:600}
+.tag.new{background:rgba(224,138,95,.16);color:var(--new)}
+.tag.inf{background:rgba(216,162,74,.16);color:var(--warn)}
+.tag.ok{background:rgba(var(--accent-rgb),.18);color:var(--accent)}
+.meta{font-size:.8rem;color:var(--text-muted);font-family:ui-monospace,Menlo,monospace;margin-top:3px}
+.q{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px}
+.seg button,.chips button{min-height:48px;border-radius:12px;border:1px solid var(--border);background:var(--bg-elev);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--accent);color:#10150e;border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:0 14px;font-weight:500}
+.chips button[aria-pressed=true]{background:rgba(var(--accent-rgb),.2);border-color:var(--accent);color:var(--text)}
+.chips button[aria-pressed=true]::before{content:"✓ ";color:var(--accent)}
+.inf-note{font-size:.8rem;color:var(--warn)}
+.foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.foot input{flex:1;min-width:180px;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);padding:0 12px;font:inherit}
+.ok-btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--text);color:var(--bg);font-weight:700}
+.card.done .ok-btn{background:transparent;color:var(--text-muted);border:1px solid var(--border)}
+.empty{text-align:center;color:var(--text-muted);padding:40px 10px}
+.power{text-align:center;color:var(--text-muted);font-size:.78rem;padding:20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;font-size:.9rem}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="row">
+    <div class="brand"><div class="logo" id="logo"></div><div class="ttl" id="ttl">Catalog review<small id="sub"></small></div></div>
+    <div class="prog"><div class="bar"><i id="fill"></i></div><span id="ptxt"></span></div>
+    <div class="acts"><button class="lang" id="lang" type="button">Español</button><button class="send" id="send" disabled>Send updates</button></div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab" data-f="todo" aria-pressed="true">To review <span id="c1"></span></button>
+    <button class="tab" data-f="done" aria-pressed="false">Confirmed <span id="c2"></span></button>
+    <button class="tab" data-f="all" aria-pressed="false">All <span id="c3"></span></button>
+  </div>
+</div>
+<p class="demo" id="demo" hidden></p>
+<main id="list"></main>
+<p class="power">Powered by Foxfield Studio</p>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var S=window.FX_STORE||{},B=S.BRAND||{},pal=(B.palette||{}).dark||{};
+  Object.keys(pal).forEach(function(k){if(typeof pal[k]==='string')document.documentElement.style.setProperty('--'+k,pal[k]);});
+  var store=B.name||(S.STORE&&S.STORE.name)||'Your store', team=S.TEAM_NAME||store, SID=S.LIST_KEY||'store';
+  var API=((S.LOCAL_CONDITIONS&&S.LOCAL_CONDITIONS.worker)||'https://api.foxfield.studio').replace(/\/$/,'');
+  if(B.logoHtml)document.getElementById('logo').innerHTML=B.logoHtml;else document.getElementById('logo').hidden=true;
+  var $=function(id){return document.getElementById(id);};
+
+  // Private staff link: #k=<token>. The hash never reaches a server log or analytics.
+  var KEYK='fx-review-key-'+SID, key=null;
+  var hm=/[#&]k=([A-Za-z0-9_-]{8,80})/.exec(location.hash);
+  if(hm){key=hm[1];try{localStorage.setItem(KEYK,key);}catch(e){}history.replaceState(null,'',location.pathname+location.search);}
+  else{try{key=localStorage.getItem(KEYK);}catch(e){}}
+  var live=!!key;
+
+  // Language: English / Spanish
+  var T={
+    en:{title:'Catalog review',todo:'To review',done:'Confirmed',all:'All',send:'Send updates',lang:'Español',light:'Light',good:'Good to know',
+      Sun:'Sun','Part Sun':'Part Sun',Shade:'Shade',deer:'Deer resistant',pollinator:'Pollinator friendly',drought:'Drought tolerant',native:'Native',
+      note:'Note for shoppers (optional)',ok:'Looks right',again:'Edit again',tagNew:'New to us',tagInf:'Please check',tagOk:'Confirmed',
+      leadInf:'We filled these in from similar plants. Fix anything that’s off.',leadNew:'We couldn’t find this one. Tell us about it.',
+      intro:'These plants came in with your latest order and aren’t in the {team} plant finder yet. Check each one, then tap <b>Looks right</b>. It takes about 20 seconds a plant.',
+      empty:'All caught up. Nice work.',none:'Nothing here yet.',nothing:'Nothing to review right now.',prog:'{d} of {n} plants confirmed',
+      plants:'{n} new plants',confirmed:'{p} confirmed',saving:'Saving…',saved:'Saved',saveErr:'Not saved. Check the connection; we’ll retry.',
+      demo:'Interactive demo · Fictional nursery and sample catalog · Changes stay on this device',
+      sentDemo:'Demo: {n} plants ready. In a live store they save automatically.',sentLive:'All {n} confirmed plants are saved. They’ll appear in your plant finder after the next update.',
+      noaccess:'This review link has expired or isn’t valid. Ask Foxfield for a new staff link.'},
+    es:{title:'Revisión del catálogo',todo:'Por revisar',done:'Confirmadas',all:'Todas',send:'Enviar cambios',lang:'English',light:'Luz',good:'Datos útiles',
+      Sun:'Sol','Part Sun':'Sol parcial',Shade:'Sombra',deer:'Resiste venados',pollinator:'Atrae polinizadores',drought:'Tolera sequía',native:'Nativa',
+      note:'Nota para clientes (opcional)',ok:'Está bien',again:'Editar de nuevo',tagNew:'Nueva para nosotros',tagInf:'Por favor revisa',tagOk:'Confirmada',
+      leadInf:'Completamos estos datos con plantas parecidas. Corrige lo que no esté bien.',leadNew:'No encontramos esta planta. Cuéntanos sobre ella.',
+      intro:'Estas plantas llegaron con tu último pedido y todavía no están en el buscador de plantas de {team}. Revisa cada una y toca <b>Está bien</b>. Toma unos 20 segundos por planta.',
+      empty:'Todo al día. ¡Buen trabajo!',none:'Aún no hay nada aquí.',nothing:'No hay nada que revisar por ahora.',prog:'{d} de {n} plantas confirmadas',
+      plants:'{n} plantas nuevas',confirmed:'{p} confirmada',saving:'Guardando…',saved:'Guardado',saveErr:'No se guardó. Revisa la conexión; lo intentaremos de nuevo.',
+      demo:'Demostración interactiva · Vivero ficticio y catálogo de ejemplo · Los cambios se quedan en este dispositivo',
+      sentDemo:'Demostración: {n} plantas listas. En una tienda real se guardan solas.',sentLive:'Las {n} plantas confirmadas están guardadas. Aparecerán en tu buscador después de la próxima actualización.',
+      noaccess:'Este enlace de revisión venció o no es válido. Pide a Foxfield un nuevo enlace para el personal.'}
+  };
+  var LK='fx-review-lang', lang='en';
+  try{lang=localStorage.getItem(LK)||((navigator.language||'').slice(0,2)==='es'?'es':'en');}catch(e){}
+  if(/[?&]lang=es/.test(location.search))lang='es';
+  function t(k,v){var s=(T[lang]&&T[lang][k])||T.en[k]||k;if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
+
+  var KEY='fx-review-'+SID+(live?'-live':''), data=[], filt='todo', queue={}, timer=null;
+  function toast(m){var e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show');},2600);}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function keyOf(p){return String((p.sizes&&p.sizes[0]&&p.sizes[0].sku)||p.name||'');}
+  function sync(state){var e=$('sync');if(!e)return;e.className='sync '+(state==='ok'?'ok':state==='err'?'err':'');e.textContent=state==='ok'?'✓ '+t('saved'):state==='err'?t('saveErr'):state==='busy'?t('saving'):'';}
+
+  // Live: push changed plants to the store's review storage, a second after the last tap
+  function push(p){if(!live)return;queue[keyOf(p)]=p;clearTimeout(timer);timer=setTimeout(flush,900);sync('busy');}
+  function flush(){
+    var list=Object.keys(queue).map(function(k){return queue[k];});if(!list.length)return;queue={};
+    fetch(API+'/review?store='+encodeURIComponent(SID)+'&k='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plants:list})})
+      .then(function(r){if(!r.ok)throw new Error(r.status);sync('ok');})
+      .catch(function(){list.forEach(function(p){queue[keyOf(p)]=p;});sync('err');clearTimeout(timer);timer=setTimeout(flush,8000);});
+  }
+
+  var TRAITS=['deer','pollinator','drought','native'];
+  function card(p,i){
+    var tag=p.confirmed?'<span class="tag ok">'+t('tagOk')+'</span>':(p.traits_inferred_from_genus?'<span class="tag inf">'+t('tagInf')+'</span>':'<span class="tag new">'+t('tagNew')+'</span>');
+    var lead=p.confirmed?'':(p.traits_inferred_from_genus?'<div class="inf-note">'+t('leadInf')+'</div>':'<div class="inf-note" style="color:var(--new)">'+t('leadNew')+'</div>');
+    var L=['Sun','Part Sun','Shade'].map(function(v){return '<button type="button" data-k="light" data-v="'+v+'" aria-pressed="'+(p.light===v)+'">'+t(v)+'</button>';}).join('');
+    var C=TRAITS.map(function(k){return '<button type="button" data-k="'+k+'" aria-pressed="'+(p[k]===true)+'">'+t(k)+'</button>';}).join('');
+    var sz=(p.sizes||[]).map(function(s){return esc(s.size)+' · '+esc(s.sku);}).join('  ·  ');
+    return '<section class="card'+(p.confirmed?' done':'')+'" data-i="'+i+'"><div class="head"><div><div class="nm">'+esc(p.name)+'</div><div class="cm">'+esc(p.common||'')+'</div><div class="meta">'+sz+'</div></div>'+tag+'</div>'+lead+
+      '<div><div class="q">'+t('light')+'</div><div class="seg">'+L+'</div></div><div><div class="q">'+t('good')+'</div><div class="chips">'+C+'</div></div>'+
+      '<div class="foot"><input type="text" data-k="note" placeholder="'+esc(t('note'))+'" value="'+esc(p.note)+'"><button type="button" class="ok-btn" data-act="ok">'+(p.confirmed?t('again'):t('ok'))+'</button></div></section>';
+  }
+  function chrome(){
+    document.documentElement.lang=lang;document.title=t('title')+' · '+store;
+    $('ttl').firstChild.nodeValue=t('title');$('lang').textContent=t('lang');$('send').textContent=t('send');
+    var tb=document.querySelectorAll('.tab');tb[0].firstChild.nodeValue=t('todo')+' ';tb[1].firstChild.nodeValue=t('done')+' ';tb[2].firstChild.nodeValue=t('all')+' ';
+    var demo=!live;$('demo').hidden=!demo;$('demo').textContent=t('demo');
+  }
+  function render(){
+    chrome();
+    var todo=data.filter(function(p){return !p.confirmed;}).length, done=data.length-todo;
+    $('c1').textContent=todo;$('c2').textContent=done;$('c3').textContent=data.length;
+    $('ptxt').textContent=t('prog',{d:done,n:data.length});$('fill').style.width=(data.length?done/data.length*100:0)+'%';
+    $('sub').textContent=store+' · '+t('plants',{n:data.length});
+    $('send').disabled=!done;
+    var list=data.map(function(p,i){return [p,i];}).filter(function(x){return filt==='all'||(filt==='done')===!!x[0].confirmed;});
+    var intro=filt==='todo'&&todo?'<p class="intro">'+t('intro',{team:esc(team)})+'</p>':'';
+    $('list').innerHTML=intro+(list.length?list.map(function(x){return card(x[0],x[1]);}).join(''):'<div class="empty">'+(filt==='todo'?t('empty'):t('none'))+'</div>');
+  }
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var c=b.closest('.card'),p=data[+c.dataset.i];
+    if(b.dataset.act==='ok'){p.confirmed=!p.confirmed;if(p.confirmed){p.traits_inferred_from_genus=false;toast(p.name+' · '+t('tagOk'));}save();push(p);render();return;}
+    var k=b.dataset.k;if(!k)return;
+    if(k==='light')p.light=b.dataset.v;else p[k]=!(p[k]===true);
+    save();push(p);
+    if(k==='light')c.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});else b.setAttribute('aria-pressed',String(p[k]));
+  });
+  $('list').addEventListener('change',function(e){var c=e.target.closest('.card');if(!c||e.target.dataset.k!=='note')return;var p=data[+c.dataset.i];p.note=e.target.value||null;save();push(p);});
+  $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;filt=b.dataset.f;document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});render();});
+  $('lang').addEventListener('click',function(){lang=lang==='es'?'en':'es';try{localStorage.setItem(LK,lang);}catch(e){}render();});
+  $('send').addEventListener('click',function(){
+    var done=data.filter(function(p){return p.confirmed;});
+    if(live){done.forEach(function(p){queue[keyOf(p)]=p;});flush();toast(t('sentLive',{n:done.length}));}
+    else toast(t('sentDemo',{n:done.length}));
+  });
+  window.addEventListener('pagehide',flush);
+  var s=document.createElement('span');s.id='sync';s.className='sync';$('ptxt').parentNode.appendChild(s);
+
+  function fail(msg){$('list').innerHTML='<div class="empty">'+esc(msg)+'</div>';chrome();}
+  if(live){
+    fetch(API+'/review?store='+encodeURIComponent(SID)+'&k='+encodeURIComponent(key),{cache:'no-store'})
+      .then(function(r){if(r.status===401){try{localStorage.removeItem(KEYK);}catch(e){}throw new Error('auth');}if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(j){
+        var ed=j.edits||{};
+        data=(j.pending||[]).map(function(p){var e=ed[keyOf(p)];return e?Object.assign({},p,e,e.confirmed?{traits_inferred_from_genus:false}:{}):p;});
+        save();if(!data.length){fail(t('nothing'));return;}render();
+      })
+      .catch(function(err){
+        if(String(err&&err.message)==='auth'){fail(t('noaccess'));return;}
+        var c=null;try{c=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+        if(c&&c.length){data=c;render();sync('err');}else fail(t('saveErr'));
+      });
+  } else {
+    var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+    if(saved&&saved.length){data=saved;render();}
+    else fetch('review-sample.json').then(function(r){return r.json();}).then(function(d){data=d;save();render();}).catch(function(){fail(t('nothing'));});
+  }
+})();
+</script>
+</body>
+</html>
