@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfinder in 40 seconds · Foxfield Studio</title>
+<meta name="description" content="Wayfinder helps shoppers find plants in your nursery on their own, so your staff stays on the floor.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Wayfinder in 40 seconds">
+<meta property="og:description" content="A plant finder for independent garden centers, branded to your store.">
+<meta property="og:image" content="https://foxfield.studio/media/wayfinder-tour-thumbnail.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NFMZDY1SL0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NFMZDY1SL0');
+</script>
+<style>
+  :root{
+    --soil:#10150E; --panel:#1A2016; --panel2:#202819; --cream:#ECE6D8;
+    --amber:#D8A24A; --moss:#88BB6A; --terra:#CB6F45; --muted:#928F79;
+    --hair:rgba(236,230,216,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--soil);color:var(--cream);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 24px 64px}
+  header{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--hair)}
+  .brand{font:500 18px/1 "Cinzel",serif;letter-spacing:.14em;text-decoration:none}
+  .brand small{display:block;font:400 10px/1 "Space Mono",monospace;letter-spacing:.2em;color:var(--amber);margin-top:6px}
+  header nav a{font:400 12px/1 "Space Mono",monospace;letter-spacing:.08em;color:var(--muted);text-decoration:none}
+  header nav a:hover{color:var(--cream)}
+  .eyebrow{font:400 12px/1 "Space Mono",monospace;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin:44px 0 14px}
+  h1{font:600 clamp(28px,4.4vw,44px)/1.15 "Hanken Grotesk",sans-serif;letter-spacing:-.01em;max-width:24ch}
+  h1 em{font-style:normal;color:var(--moss)}
+  .video{margin:30px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--hair);background:#000;aspect-ratio:16/9}
+  .video video{display:block;width:100%;height:100%}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0;align-items:center}
+  .btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
+  .btn.primary{background:var(--amber);color:var(--soil)}
+  .btn.primary:hover{background:#e4b25e}
+  .btn.ghost{border:1px solid rgba(236,230,216,.25)}
+  .btn.ghost:hover{border-color:var(--cream)}
+  .cta .note{color:var(--muted);font-size:14px}
+  .points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:48px 0 0}
+  .point{background:var(--panel);border:1px solid var(--hair);border-radius:12px;padding:20px}
+  .point b{display:block;font:400 11px/1 "Space Mono",monospace;letter-spacing:.16em;color:var(--moss);text-transform:uppercase;margin-bottom:10px}
+  .point p{font-size:16px;color:#d9d3c5}
+  .founder{margin:40px 0 0;padding:22px 0 0;border-top:1px solid var(--hair);color:var(--muted);font-size:15px;max-width:62ch}
+  .founder strong{color:var(--cream);font-weight:600}
+  @media (max-width:720px){ .points{grid-template-columns:1fr} .eyebrow{margin-top:32px} }
+  .forstore{display:none}
+  body.personal .forstore{display:block}
+  body.personal .yourdemo,body.personal .plants{display:grid}
+  body.personal header{flex-wrap:wrap;gap:12px}
+  body.personal .generic{display:none}
+  .cobrand{display:flex;align-items:center;gap:14px}
+  .cobrand .x{color:var(--muted);font:400 12px/1 "Space Mono",monospace}
+  .cobrand .logo{background:#fff;border-radius:8px;padding:6px 10px;display:flex;align-items:center;height:44px}
+  .cobrand .logo img{max-height:34px!important;height:auto!important;max-width:150px;width:auto!important;display:block}
+  .cobrand .logo svg{height:30px;width:auto}
+  .lead{color:#d9d3c5;font-size:18px;max-width:60ch;margin:14px 0 0}
+  .yourdemo{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:30px 0 0}
+  .demo-card{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--hair);min-height:220px;text-decoration:none;background:radial-gradient(120% 120% at 80% 10%,rgba(136,187,106,.35),transparent 60%),var(--panel2)}
+  .demo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+  .demo-card span{position:absolute;left:16px;bottom:16px;background:rgba(16,21,14,.85);border:1px solid var(--hair);padding:10px 14px;border-radius:999px;font-weight:600}
+  .setup{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:20px}
+  .setup b{display:block;font:400 11px/1 "Space Mono",monospace;letter-spacing:.16em;color:var(--moss);text-transform:uppercase;margin-bottom:12px}
+  .setup ul{list-style:none}
+  .setup li{padding:7px 0;border-top:1px solid var(--hair);font-size:15px;color:#d9d3c5}
+  .setup li:first-of-type{border-top:0}
+  .plants{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0 0}
+  .plant{background:var(--panel);border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+  .plant .ph{aspect-ratio:4/3;background:var(--panel2)}
+  .plant .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .plant div.t{padding:12px 14px}
+  .plant strong{display:block;font-size:16px}
+  .plant small{color:var(--muted);font-size:13px}
+  .sect{font:400 12px/1 "Space Mono",monospace;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin:44px 0 0}
+  @media (max-width:720px){ .yourdemo,.plants{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://foxfield.studio/">FOXFIELD.STUDIO<small>NURSERY SOFTWARE STUDIO</small></a>
+    <nav class="generic"><a href="https://foxfield.studio/wayfinder" data-cta="nav_demo">Live demo →</a></nav>
+    <div class="cobrand forstore" style="display:none" id="cobrand"><span class="x">MADE FOR</span><span class="logo" id="storeLogo"></span></div>
+  </header>
+
+  <p class="eyebrow" id="eyebrow">Wayfinder · 40-second tour</p>
+  <h1>Your customers ask “where is it?” all day. <em>Wayfinder answers for you.</em></h1>
+  <p class="lead forstore" id="lead"></p>
+
+  <section class="yourdemo forstore">
+    <a class="demo-card" id="demoCard" href="#" data-cta="tour_store_demo"><span>Open your demo →</span></a>
+    <div class="setup"><b>Already set up for you</b><ul id="setupList"></ul></div>
+  </section>
+  <p class="sect forstore" id="plantsHead">From your catalog</p>
+  <section class="plants forstore" id="plantCards"></section>
+  <p class="sect forstore" id="videoHead">How it works · 40 seconds</p>
+
+  <div class="video">
+    <video id="tour" controls playsinline preload="metadata" poster="https://foxfield.studio/media/wayfinder-tour-poster.jpg">
+      <source src="https://foxfield.studio/media/wayfinder-tour.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="cta">
+    <a class="btn primary" href="https://foxfield.studio/#contact" data-cta="tour_conversation">Start a conversation</a>
+    <a class="btn ghost" id="demoBtn" href="https://foxfield.studio/wayfinder" data-cta="tour_demo">Try the live demo</a>
+    <span class="note">A short call about your store. Nothing to prepare.</span>
+  </div>
+
+  <section class="points">
+    <div class="point"><b>Shoppers</b><p>Search your catalog, see the plant, and follow the flag to it, on a kiosk or their own phone.</p></div>
+    <div class="point"><b>Staff</b><p>Fewer “can you show me where…” walks, so your people stay on the floor selling.</p></div>
+    <div class="point"><b>Your store</b><p>Your name, your plants, your lot map. Set up from your existing catalog.</p></div>
+  </section>
+
+  <p class="founder"><strong>Built on the floor.</strong> I'm Chris Fox, a two-time ag-tech founder who works the floor at a Kansas City garden center. I built Wayfinder to answer the questions I get asked every shift.</p>
+</div>
+
+<script>
+  // Personal version: foxfield.studio/tour?s=southwood reads /southwood/store.js and /southwood/plants.json.
+  // Optional per-store block in store.js:
+  //   window.FX_OUTREACH = { video: "https://…mp4", poster: "https://…jpg", note: "One line from Chris", featured: ["SKU1","SKU2","SKU3"] };
+  (function(){
+    var slug=(new URLSearchParams(location.search).get('s')||'').toLowerCase();
+    if(!/^[a-z0-9-]{2,40}$/.test(slug)) return;
+    var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+    var sc=document.createElement('script'); sc.src='/'+slug+'/store.js';
+    sc.onload=function(){
+      var S=window.FX_STORE; if(!S||!S.BRAND) return;
+      var B=S.BRAND, H=B.hero||{}, O=window.FX_OUTREACH||{}, demo='/'+slug+'/';
+      var name=(S.STORE&&S.STORE.name)||B.name, place=B.location||'';
+      document.body.classList.add('personal');
+      document.title='Wayfinder for '+name+' · Foxfield Studio';
+      document.getElementById('cobrand').style.display='flex';
+      document.getElementById('storeLogo').innerHTML=B.logoHtml?B.logoHtml.replace(/src="(?!https?:|\/)/g,'src="'+demo):esc(name);
+      document.getElementById('eyebrow').textContent='Made for '+name+(place?' · '+place:'');
+      document.getElementById('lead').innerHTML=esc(O.note||('I set up a working Wayfinder demo for '+name+', with plants from your catalog and a sample layout of your property. Take a look, then tell me what I got wrong.'));
+      var dc=document.getElementById('demoCard'); dc.href=demo;
+      if(H.image){ var im=new Image(); im.alt=''; im.onerror=function(){im.remove();}; im.src=H.image; dc.insertBefore(im,dc.firstChild); }
+      var db=document.getElementById('demoBtn'); db.href=demo; db.textContent='Open your demo';
+      var L=[];
+      L.push('Your name, logo and colors');
+      if(S.FROST&&S.FROST.place) L.push('Frost dates for '+(place||S.FROST.place)+' (last ~'+S.FROST.last+', first ~'+S.FROST.first+')');
+      if(S.I18N&&S.I18N.es) L.push('English and Spanish, one tap');
+      if(S.KIOSK_MODE) L.push('Kiosk mode for a screen in the store');
+      if(S.PLANT_HELPER) L.push('Plant Helper for “what grows in shade?” questions');
+      if(S.PRODUCT_LINK&&S.PRODUCT_LINK.demo===false) L.push('Links to your own online store');
+      document.getElementById('setupList').innerHTML=L.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
+      if(O.video){ var v=document.getElementById('tour'); v.querySelector('source').src=O.video; if(O.poster) v.poster=O.poster; v.load(); document.getElementById('videoHead').textContent='A quick walkthrough of your demo'; }
+      fetch('/'+slug+'/plants.json').then(function(r){return r.json();}).then(function(P){
+        if(!Array.isArray(P)) return; var pick=[];
+        (O.featured||[]).forEach(function(k){var p=P.find(function(x){return x.sku===k;}); if(p) pick.push(p);});
+        var seen={}; pick.forEach(function(p){seen[(p.common||p.name)]=1;});
+        P.forEach(function(p){ var k=p.common||p.name; if(pick.length<4 && p.image && !seen[k]){ seen[k]=1; pick.push(p);} });
+        if(!H.image && pick[3]){ var fi=new Image(); fi.alt=''; fi.onerror=function(){fi.remove();}; fi.src=pick[3].image; dc.insertBefore(fi,dc.firstChild); }
+        document.getElementById('plantsHead').textContent='From your catalog · '+P.length+' plants in the demo';
+        document.getElementById('plantCards').innerHTML=pick.slice(0,3).map(function(p){
+          var loc=p.place&&(p.place.locationLabel||p.place.area); var price=(S.SHOW_PRICE&&p.price)?' · '+esc(p.price):'';
+          return '<a class="plant" href="'+demo+'" data-cta="tour_plant" style="text-decoration:none"><div class="ph"><img loading="lazy" alt="" src="'+esc(p.image)+'" onerror="this.remove()"></div><div class="t"><strong>'+esc(p.common||p.name)+'</strong><small>'+(loc?'Find it: '+esc(loc):'')+price+'</small></div></a>';
+        }).join('');
+      }).catch(function(){ document.getElementById('plantsHead').style.display='none'; });
+    };
+    document.head.appendChild(sc);
+  })();
+</script>
+<script>
+  // Which email or store sent the visitor: foxfield.studio/tour?s=store-name
+  var src = new URLSearchParams(location.search).get('s') || 'direct';
+  function track(name, extra){ try{ gtag('event', name, Object.assign({tour_source: src}, extra||{})); }catch(e){} }
+  var v = document.getElementById('tour'), started=false, half=false, done=false;
+  v.addEventListener('play', function(){ if(!started){ started=true; track('tour_video_start'); }});
+  v.addEventListener('timeupdate', function(){ if(!half && v.duration && v.currentTime/v.duration>=0.5){ half=true; track('tour_video_50'); }});
+  v.addEventListener('ended', function(){ if(!done){ done=true; track('tour_video_complete'); }});
+  document.querySelectorAll('[data-cta]').forEach(function(a){
+    a.addEventListener('click', function(){ track('tour_cta_click', {cta: a.getAttribute('data-cta')}); });
+  });
+</script>
+</body>
+</html>
