@@ -6,5 +6,7 @@ Disallow: /grimms
 Disallow: /grimms.html
 Disallow: /lenexa-pilot
 Disallow: /wayfinder-next
+Disallow: /southwood
+Disallow: /johnsons
 
 Sitemap: https://foxfield.studio/sitemap.xml
